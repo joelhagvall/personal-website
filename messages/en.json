@@ -116,7 +116,7 @@
           "No ports open to the internet."
         ],
         "proof": [
-          "Album cover at a track change: 3 s to under 0.15 s, measured on the screen.",
+          "Album cover when skipping with the panel's buttons: 3 s to under 0.15 s, measured on the screen.",
           "Boot: 10.2 s to 7.7 s.",
           "AI agents flash every build and test it on the real hardware: they tap the screen over Wi-Fi, take screenshots and stop a build that got slower.",
           "1,100+ automated tests run before every install."
