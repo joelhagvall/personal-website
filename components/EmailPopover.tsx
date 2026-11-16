@@ -5,6 +5,7 @@ import { MailIcon, X } from "lucide-react";
 import { SOCIAL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { LABELS, EMAIL_POPOVER } from "@/data/content";
+import { useClipboard } from "@/hooks/useClipboard";
 
 type Variant = "bubble" | "muted";
 type MailMode = "open" | "copy";
@@ -20,8 +21,8 @@ export function EmailPopover({
   mailMode = "open",
   className,
 }: EmailPopoverProps) {
-  const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const { status: copyState, copy } = useClipboard();
+  const copyFeedback = copyState === "copied" ? LABELS.copied : copyState === "failed" ? LABELS.copyFailed : null;
   const [isOpen, setIsOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -36,20 +37,7 @@ export function EmailPopover({
     "text-muted-foreground hover:text-primary transition-colors flex items-center justify-center";
   const buttonClass = variant === "bubble" ? baseBubble : baseMuted;
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SOCIAL.email);
-      setCopyState("copied");
-      setCopyFeedback("Email copied to clipboard");
-    } catch {
-      setCopyState("failed");
-      setCopyFeedback("Failed to copy email");
-    }
-    setTimeout(() => {
-      setCopyState("idle");
-      setCopyFeedback(null);
-    }, 2000);
-  };
+  const handleCopyEmail = () => copy(SOCIAL.email);
 
   // Close on click outside
   useEffect(() => {

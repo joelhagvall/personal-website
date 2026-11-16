@@ -1,0 +1,7 @@
+{
+  "components/Age.tsx": { "effect": 1, "timer": 1 },
+  "components/Astronaut3D.tsx": { "effect": 1, "timer": 2 },
+  "components/EmailPopover.tsx": { "effect": 1 },
+  "components/home/GitHubCalendarLive.tsx": { "effect": 1 },
+  "components/home/ProfileAvatar.tsx": { "effect": 1 }
+}

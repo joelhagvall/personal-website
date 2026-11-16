@@ -2,8 +2,19 @@
 import js from '@eslint/js';
 import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
+import { readFileSync } from 'node:fs';
+import { uiPatterns } from './scripts/ui-patterns.mjs';
+
+const uiBaseline = JSON.parse(readFileSync(new URL('./scripts/ui-pattern-baseline.json', import.meta.url), 'utf8'));
 
 export default [
+  { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
+  {
+    files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx'],
+    plugins: { local: { rules: { 'ui-patterns': uiPatterns(uiBaseline) } } },
+    rules: { 'local/ui-patterns': 'error' },
+  },
   {
     ignores: ['node_modules', '.next', '.vercel', 'dist', 'build', 'out', '**/*.config.*'],
   },
@@ -56,8 +67,8 @@ export default [
       ...js.configs.recommended.rules,
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
-      'jsx-a11y/alt-text': 'warn',
+      'react-hooks/exhaustive-deps': 'error',
+      'jsx-a11y/alt-text': 'error',
       // Forbid explicit `any` (parser is @typescript-eslint/parser)
       'no-restricted-syntax': [
         'error',

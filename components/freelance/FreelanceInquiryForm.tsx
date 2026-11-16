@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useClipboard } from "@/hooks/useClipboard";
 import { CalendarClock, Check, Copy, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,18 +13,8 @@ import {
 import { FREELANCE } from "@/data/freelance";
 
 export function FreelanceInquiryForm() {
-  const [copyEmailState, setCopyEmailState] = useState<"idle" | "copied" | "error">("idle");
-
-  async function handleCopyEmail() {
-    try {
-      await navigator.clipboard.writeText(FREELANCE.contact.email);
-      setCopyEmailState("copied");
-      window.setTimeout(() => setCopyEmailState("idle"), 2000);
-    } catch {
-      setCopyEmailState("error");
-      window.setTimeout(() => setCopyEmailState("idle"), 2000);
-    }
-  }
+  const { status: copyEmailState, copy } = useClipboard();
+  const handleCopyEmail = () => copy(FREELANCE.contact.email);
 
   return (
     <Card className="overflow-hidden border-white/10 bg-white/4 text-foreground">
@@ -92,7 +82,7 @@ export function FreelanceInquiryForm() {
               )}
               {copyEmailState === "copied"
                 ? FREELANCE.contact.copiedLabel
-                : copyEmailState === "error"
+                : copyEmailState === "failed"
                   ? FREELANCE.contact.copyFailedLabel
                   : FREELANCE.contact.copyEmailLabel}
             </Button>
