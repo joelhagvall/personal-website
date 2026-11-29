@@ -59,7 +59,7 @@ export const LABELS = {
 export const HOME_CONTENT = {
   introduction: {
     heading: LABELS.introduction,
-    text: `Hi, I'm ${PERSON.name}. Software engineer from ${PERSON.location.city}, ${PERSON.location.country}. I automate everything possible and build privacy-first AI products. Get the full story on the`,
+    text: "I automate everything possible and build privacy-first AI products. Get the full story on the",
     linkText: LABELS.aboutMe,
     linkSuffix: "page.",
   },
@@ -78,7 +78,6 @@ export const HOME_CONTENT = {
   },
   githubActivity: {
     heading: "GitHub Activity",
-    description: "A live contribution heatmap from the last 12 months.",
     totalSuffix: "contributions in the last year",
     viewProfile: "View profile",
     swipeHint: "Swipe to explore",
@@ -173,8 +172,7 @@ export const RESUME_CONTENT = {
 // ============================================
 export const CONTACT_CONTENT = {
   pageTitle: "Contact",
-  subtitle: `Get in touch with ${PERSON.name}`,
-  intro: `The fastest way to reach me is email. I'm based in ${PERSON.location.city}, ${PERSON.location.country} (CET/CEST), and I usually reply within one or two business days. Whether you have a freelance project in mind, a question about something I've built or written, or just want to say hi, my inbox is open.`,
+  intro: `The fastest way to reach me is email. I'm based in ${PERSON.location.city}, ${PERSON.location.country} (CET/CEST), and I usually reply within one or two business days.`,
   channels: {
     heading: "Channels",
     email: {
@@ -197,14 +195,17 @@ export const CONTACT_CONTENT = {
   },
   freelance: {
     heading: "Hiring me for a project?",
-    text: "Have a look at the Work With Me page first. It describes the kind of AI and SaaS product work I take on, how I work and what you get. Then send an email with your idea and timeline.",
+    prefix: "Have a look at the ",
     linkLabel: "Work with me",
+    suffix:
+      " page first. It describes the kind of AI and SaaS product work I take on, how I work and what you get. Then send an email with your idea and timeline.",
     linkHref: "/work-with-me",
   },
   security: {
     heading: "Reporting a security issue?",
-    text: "Please follow the responsible disclosure guidelines on the security policy page.",
-    linkLabel: "Security policy",
+    prefix: "Please follow the responsible disclosure guidelines in the ",
+    linkLabel: "security policy",
+    suffix: ".",
     linkHref: "/security-policy",
   },
 } as const;
@@ -214,9 +215,7 @@ export const CONTACT_CONTENT = {
 // ============================================
 export const PRIVACY_CONTENT = {
   pageTitle: "Privacy Policy",
-  subtitle: "What this site collects, and what it doesn't",
   updated: "Last updated: August 2026",
-  intro: `This is the personal website of ${PERSON.name}. It's a static site, a portfolio and blog, built to collect as little data about you as possible. This page explains exactly what happens when you visit.`,
   sections: [
     {
       heading: "What is collected",
@@ -264,7 +263,5 @@ export const FOOTER_CONTENT = {
 // ============================================
 export const EMAIL_POPOVER = {
   openMailTitle: "Open Mail App?",
-  openMailDescription: (email: string) =>
-    `This will open your default email application to send a message to: ${email}`,
   emailLabel: "Email",
 } as const;

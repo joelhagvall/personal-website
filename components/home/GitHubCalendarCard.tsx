@@ -18,15 +18,10 @@ export async function GitHubCalendarCard() {
       className="col-span-full"
       cardClassName="flex flex-col gap-4 sm:gap-5"
     >
-      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-        <div className="space-y-2">
-          <h2 id="github-activity-heading" className="text-xl font-semibold sm:text-2xl">
-            {HOME_CONTENT.githubActivity.heading}
-          </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {HOME_CONTENT.githubActivity.description}
-          </p>
-        </div>
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <h2 id="github-activity-heading" className="text-xl font-semibold sm:text-2xl">
+          {HOME_CONTENT.githubActivity.heading}
+        </h2>
         <a
           href={SOCIAL.github.url}
           target="_blank"

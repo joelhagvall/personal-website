@@ -48,17 +48,12 @@ export default async function Projects() {
               aria-labelledby="selected-case-studies"
               className="space-y-6"
             >
-              <div className="max-w-3xl space-y-2">
-                <h2
-                  id="selected-case-studies"
-                  className="text-3xl font-semibold tracking-tight"
-                >
-                  {PROJECTS_CONTENT.page.featuredTitle}
-                </h2>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  {PROJECTS_CONTENT.page.featuredDescription}
-                </p>
-              </div>
+              <h2
+                id="selected-case-studies"
+                className="text-3xl font-semibold tracking-tight"
+              >
+                {PROJECTS_CONTENT.page.featuredTitle}
+              </h2>
               <div className="space-y-6">
                 {featuredProjects.map((project) => (
                   <ProjectCard key={project.repo ?? project.title} {...project} />
@@ -67,17 +62,12 @@ export default async function Projects() {
             </section>
 
             <section aria-labelledby="technical-work" className="space-y-6">
-              <div className="max-w-3xl space-y-2">
-                <h2
-                  id="technical-work"
-                  className="text-3xl font-semibold tracking-tight"
-                >
-                  {PROJECTS_CONTENT.page.supportingTitle}
-                </h2>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  {PROJECTS_CONTENT.page.supportingDescription}
-                </p>
-              </div>
+              <h2
+                id="technical-work"
+                className="text-3xl font-semibold tracking-tight"
+              >
+                {PROJECTS_CONTENT.page.supportingTitle}
+              </h2>
               <div className="space-y-6">
                 {supportingProjects.map((project) => (
                   <ProjectCard key={project.repo ?? project.title} {...project} />
@@ -86,17 +76,12 @@ export default async function Projects() {
             </section>
 
             <section aria-labelledby="earlier-projects" className="space-y-6">
-              <div className="max-w-3xl space-y-2">
-                <h2
-                  id="earlier-projects"
-                  className="text-3xl font-semibold tracking-tight"
-                >
-                  {PROJECTS_CONTENT.page.earlierTitle}
-                </h2>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  {PROJECTS_CONTENT.page.earlierDescription}
-                </p>
-              </div>
+              <h2
+                id="earlier-projects"
+                className="text-3xl font-semibold tracking-tight"
+              >
+                {PROJECTS_CONTENT.page.earlierTitle}
+              </h2>
               <div className="grid gap-6 lg:grid-cols-2">
                 {earlierProjects.map((project) => (
                   <ProjectCard key={project.repo ?? project.title} {...project} />

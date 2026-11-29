@@ -76,7 +76,7 @@ export function buildPages(): Record<string, string> {
 
 ## Work with me
 
-${FREELANCE.page.intro} ${FREELANCE.page.summary} See [Work With Me](${SITE.url}/work-with-me) or email ${SOCIAL.freelanceEmail}.
+${FREELANCE.page.intro} See [Work With Me](${SITE.url}/work-with-me) or email ${SOCIAL.freelanceEmail}.
 
 ## Featured project
 
@@ -171,7 +171,7 @@ ${RESUME_CONTENT.education.degree}, ${RESUME_CONTENT.education.school} (${RESUME
 
   pages["work-with-me.md"] = pageMd(
     FREELANCE.page.title,
-    `${FREELANCE.page.intro} ${FREELANCE.page.summary}`,
+    FREELANCE.page.intro,
     `- **Stack:** ${FREELANCE.page.techStack.items.join(", ")}
 - **Value:** ${FREELANCE.page.availability.value}
 - **How:** ${FREELANCE.page.responseTime.value}
@@ -215,10 +215,8 @@ Email ${SOCIAL.freelanceEmail} with a short description of what you're building,
 
   pages["contact.md"] = pageMd(
     `Contact ${PERSON.name}`,
-    CONTACT_CONTENT.subtitle,
-    `${CONTACT_CONTENT.intro}
-
-## ${CONTACT_CONTENT.channels.heading}
+    CONTACT_CONTENT.intro,
+    `## ${CONTACT_CONTENT.channels.heading}
 
 - **Email:** ${SOCIAL.email}. ${CONTACT_CONTENT.channels.email.description}
 - **GitHub:** ${SOCIAL.github.url}. ${CONTACT_CONTENT.channels.github.description}
@@ -226,21 +224,19 @@ Email ${SOCIAL.freelanceEmail} with a short description of what you're building,
 
 ## ${CONTACT_CONTENT.freelance.heading}
 
-${CONTACT_CONTENT.freelance.text} See [Work With Me](${SITE.url}/work-with-me).
+${CONTACT_CONTENT.freelance.prefix}[${CONTACT_CONTENT.freelance.linkLabel}](${SITE.url}${CONTACT_CONTENT.freelance.linkHref})${CONTACT_CONTENT.freelance.suffix}
 
 ## ${CONTACT_CONTENT.security.heading}
 
-${CONTACT_CONTENT.security.text} See the [security policy](${SITE.url}/security-policy).`
+${CONTACT_CONTENT.security.prefix}[${CONTACT_CONTENT.security.linkLabel}](${SITE.url}${CONTACT_CONTENT.security.linkHref})${CONTACT_CONTENT.security.suffix}`
   );
 
   pages["privacy.md"] = pageMd(
     PRIVACY_CONTENT.pageTitle,
-    `${PRIVACY_CONTENT.subtitle}. ${PRIVACY_CONTENT.updated}.`,
-    `${PRIVACY_CONTENT.intro}
-
-${PRIVACY_CONTENT.sections
-  .map((s) => `## ${s.heading}\n\n${s.paragraphs.join("\n\n")}`)
-  .join("\n\n")}`
+    PRIVACY_CONTENT.updated,
+    PRIVACY_CONTENT.sections
+      .map((s) => `## ${s.heading}\n\n${s.paragraphs.join("\n\n")}`)
+      .join("\n\n")
   );
 
   pages["404.md"] = pageMd(
@@ -283,10 +279,8 @@ ${footer}
 
   pages["security-policy.md"] = pageMd(
     SECURITY_CONTENT.page.title,
-    SECURITY_CONTENT.page.subtitle,
-    `${SECURITY_CONTENT.responsibleDisclosure.intro}
-
-## ${SECURITY_CONTENT.responsibleDisclosure.whatToReport.title}
+    SECURITY_CONTENT.responsibleDisclosure.intro,
+    `## ${SECURITY_CONTENT.responsibleDisclosure.whatToReport.title}
 
 ${SECURITY_CONTENT.responsibleDisclosure.whatToReport.items.map((i) => `- ${i}`).join("\n")}
 
@@ -302,7 +296,11 @@ ${SECURITY_CONTENT.howToReport.steps
 
 ## ${SECURITY_CONTENT.whatToExpect.title}
 
-${SECURITY_CONTENT.whatToExpect.timeline.map((t) => `- **${t.time}:** ${t.description}`).join("\n")}`
+${SECURITY_CONTENT.whatToExpect.timeline.map((t) => `- **${t.time}:** ${t.description}`).join("\n")}
+
+## ${SECURITY_CONTENT.guidelines.title}
+
+${SECURITY_CONTENT.guidelines.items.map((i) => `- ${i}`).join("\n")}`
   );
 
   return pages;

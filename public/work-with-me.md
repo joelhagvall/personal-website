@@ -1,6 +1,6 @@
 # AI SaaS features people can use.
 
-> I build RAG assistants, embeddings/vector search, document ingestion, AI reports, recommender flows, and the SaaS layer around them. Useful AI, connected to real data, shipped with auth, billing, audit logs, tests, and deployment.
+> I build RAG assistants, vector search, document ingestion, AI reports, and recommender flows, shipped with auth, billing, audit logs, tests, and deployment.
 
 - **Stack:** React, Next.js, TypeScript, Supabase, PostgreSQL, AI SDK, Auth, Stripe
 - **Value:** One owner across product, frontend, backend, AI, and release.

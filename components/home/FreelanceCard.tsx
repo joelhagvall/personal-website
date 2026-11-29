@@ -21,9 +21,6 @@ export function FreelanceCard() {
             <h2 id="work-with-me-heading" className="text-2xl font-semibold text-foreground md:text-3xl">
               {FREELANCE.homeCard.heading}
             </h2>
-            <p className="text-lg text-foreground/90">
-              {FREELANCE.homeCard.availability}
-            </p>
             <p className="max-w-2xl text-muted-foreground text-lg">
               {FREELANCE.homeCard.description}
             </p>

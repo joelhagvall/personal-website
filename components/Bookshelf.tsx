@@ -149,9 +149,7 @@ export function Bookshelf({ books, films, records }: BookshelfProps) {
           ))}
         </ul>
         <div className="bookshelf-plank" />
-        <div className="bookshelf-caption-area">
-          <p className="bookshelf-hint">Hover or tap to pull one out</p>
-        </div>
+        <div className="bookshelf-caption-area" />
       </div>
     </BookshelfCase>
   );

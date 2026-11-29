@@ -6,9 +6,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { FREELANCE } from "@/data/freelance";
 
@@ -18,14 +15,6 @@ export function FreelanceInquiryForm() {
 
   return (
     <Card className="overflow-hidden border-white/10 bg-white/4 text-foreground">
-      <CardHeader className="border-b border-white/10 bg-white/3">
-        <CardTitle className="text-2xl text-foreground">
-          {FREELANCE.contact.bookingHeading}
-        </CardTitle>
-        <CardDescription className="max-w-2xl text-base leading-relaxed">
-          {FREELANCE.contact.bookingDescription}
-        </CardDescription>
-      </CardHeader>
       <CardContent className="grid gap-6 p-6 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="space-y-4">
           <Button
@@ -55,10 +44,7 @@ export function FreelanceInquiryForm() {
         </div>
 
         <div className="rounded-lg border border-white/10 bg-black/20 p-4 lg:w-80">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {FREELANCE.contact.backupDescription}
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <Button
               asChild
               variant="outline"

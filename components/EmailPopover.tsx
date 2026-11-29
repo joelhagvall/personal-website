@@ -121,7 +121,7 @@ export function EmailPopover({
                   </button>
                 </div>
                 <p className="text-sm text-foreground/80">
-                  {EMAIL_POPOVER.openMailDescription(SOCIAL.email)}
+                  {SOCIAL.email}
                 </p>
                 <a
                   href={`mailto:${SOCIAL.email}`}

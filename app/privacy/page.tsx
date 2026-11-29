@@ -26,18 +26,11 @@ export default function PrivacyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4">{content.pageTitle}</h1>
-        <p className="text-lg text-muted-foreground">{content.subtitle}</p>
-        <p className="text-sm text-muted-foreground mt-2">{content.updated}</p>
+        <h1 className="text-4xl font-bold mb-2">{content.pageTitle}</h1>
+        <p className="text-sm text-muted-foreground">{content.updated}</p>
       </div>
 
       <div className="space-y-6">
-        <Card>
-          <CardContent className="pt-6">
-            <p>{content.intro}</p>
-          </CardContent>
-        </Card>
-
         {content.sections.map((section) => (
           <Card key={section.heading}>
             <CardHeader>

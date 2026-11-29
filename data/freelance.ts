@@ -2,9 +2,6 @@ import { PERSON, SITE, SOCIAL } from "./site";
 
 export const FREELANCE = {
   heroBadge: "Available for client work",
-  heroTitle: "AI SaaS features people can use.",
-  heroDescription:
-    "I build RAG assistants, embeddings/vector search, document ingestion, AI reports, recommender flows, and the SaaS layer around them.",
   primaryCta: {
     label: "Work with me",
     href: "/work-with-me",
@@ -15,7 +12,6 @@ export const FREELANCE = {
   },
   homeCard: {
     heading: "Work with me",
-    availability: "Available for new projects.",
     description:
       "Product engineering for teams that need outcomes, not more process.",
     serviceHighlights: [
@@ -33,12 +29,9 @@ export const FREELANCE = {
     },
   },
   page: {
-    eyebrow: "Work with me",
     title: "AI SaaS features people can use.",
     intro:
-      "I build RAG assistants, embeddings/vector search, document ingestion, AI reports, recommender flows, and the SaaS layer around them.",
-    summary:
-      "Useful AI, connected to real data, shipped with auth, billing, audit logs, tests, and deployment.",
+      "I build RAG assistants, vector search, document ingestion, AI reports, and recommender flows, shipped with auth, billing, audit logs, tests, and deployment.",
     techStack: {
       label: "Stack",
       items: ["React", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "AI SDK", "Auth", "Stripe"],
@@ -120,38 +113,13 @@ export const FREELANCE = {
     calendlyUrl: "https://calendly.com/joel-hagvall/30min",
     title: "Book 30 min.",
     bookingLabel: "Book 30 min",
-    bookingHeading: "Start with a focused call",
     bookingDescription:
       "Pick a time and we will map the outcome, scope, timeline, and first useful ship.",
     backupLabel: "or email:",
-    backupDescription:
-      "Use email if you are not ready to book yet or want to send context first.",
     copiedLabel: "Copied",
     copyFailedLabel: "Copy failed",
-    submitLabel: "Open email draft",
-    copyDraftLabel: "Copy project details",
-    description:
-      "A 30 minute call is the quickest way to see if I can help. Email works too.",
-    note:
-      "Good briefs include the user, the blocked flow, the deadline, and what should be true after the work is done.",
     emailCtaLabel: "Email directly",
     copyEmailLabel: "Copy email",
-    fields: {
-      name: "Name",
-      company: "Company",
-      email: "Email",
-      projectType: "Project type",
-      budget: "Budget",
-      timeline: "Timeline",
-      details: "Project brief",
-    },
-    placeholders: {
-      name: "Your name",
-      company: "Company or team",
-      email: "your@email.com",
-      details:
-        "What are you building, what help do you need, and what outcome matters most?",
-    },
     projectTypes: [
       "AI MVP",
       "RAG or vector search",

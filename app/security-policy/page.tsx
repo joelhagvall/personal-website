@@ -1,12 +1,10 @@
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { SOCIAL } from "@/lib/constants";
 import { SECURITY_CONTENT } from "@/data/security";
 import { BREADCRUMBS } from "@/data/seo-metadata";
@@ -27,23 +25,14 @@ export default function SecurityPolicyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
       />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4">{content.page.title}</h1>
-        <p className="text-lg text-muted-foreground">{content.page.subtitle}</p>
+        <h1 className="text-4xl font-bold">{content.page.title}</h1>
       </div>
 
       <div className="space-y-6">
         {/* Responsible Disclosure */}
         <Card>
           <CardHeader>
-            <div className="flex items-center gap-2">
-              <Badge variant="destructive">
-                {content.responsibleDisclosure.badge}
-              </Badge>
-              <CardTitle as="h2">{content.responsibleDisclosure.title}</CardTitle>
-            </div>
-            <CardDescription>
-              {content.responsibleDisclosure.description}
-            </CardDescription>
+            <CardTitle as="h2">{content.responsibleDisclosure.title}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p>{content.responsibleDisclosure.intro}</p>
@@ -67,7 +56,6 @@ export default function SecurityPolicyPage() {
         <Card>
           <CardHeader>
             <CardTitle as="h2">{content.howToReport.title}</CardTitle>
-            <CardDescription>{content.howToReport.description}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-3">
@@ -100,22 +88,17 @@ export default function SecurityPolicyPage() {
         <Card>
           <CardHeader>
             <CardTitle as="h2">{content.whatToExpect.title}</CardTitle>
-            <CardDescription>
-              {content.whatToExpect.description}
-            </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                {content.whatToExpect.timeline.map((item, index) => (
-                  <div key={index} className="space-y-2">
-                    <h3 className="font-semibold">{item.time}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid md:grid-cols-2 gap-4">
+              {content.whatToExpect.timeline.map((item, index) => (
+                <div key={index} className="space-y-2">
+                  <h3 className="font-semibold">{item.time}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </CardContent>
         </Card>
@@ -124,42 +107,13 @@ export default function SecurityPolicyPage() {
         <Card>
           <CardHeader>
             <CardTitle as="h2">{content.guidelines.title}</CardTitle>
-            <CardDescription>{content.guidelines.description}</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-3">
-              <div className="flex items-start gap-3">
-                <Badge variant="secondary" className="mt-1">
-                  {content.guidelines.do.badge}
-                </Badge>
-                <div>
-                  <h3 className="font-semibold">{content.guidelines.do.title}</h3>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    {content.guidelines.do.items.map((item, index) => (
-                      <li key={index}>• {item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div className="flex items-start gap-3">
-                <Badge variant="destructive" className="mt-1">
-                  {content.guidelines.dont.badge}
-                </Badge>
-                <div>
-                  <h3 className="font-semibold">
-                    {content.guidelines.dont.title}
-                  </h3>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    {content.guidelines.dont.items.map((item, index) => (
-                      <li key={index}>• {item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <CardContent>
+            <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
+              {content.guidelines.items.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
           </CardContent>
         </Card>
 
@@ -167,7 +121,6 @@ export default function SecurityPolicyPage() {
         <Card>
           <CardHeader>
             <CardTitle as="h2">{content.recognition.title}</CardTitle>
-            <CardDescription>{content.recognition.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
@@ -180,7 +133,6 @@ export default function SecurityPolicyPage() {
         <Card>
           <CardHeader>
             <CardTitle as="h2">{content.contact.title}</CardTitle>
-            <CardDescription>{content.contact.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">

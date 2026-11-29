@@ -30,8 +30,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageJsonLd) }}
       />
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-4">{content.pageTitle}</h1>
-        <p className="text-lg text-muted-foreground">{content.subtitle}</p>
+        <h1 className="text-4xl font-bold">{content.pageTitle}</h1>
       </div>
 
       <div className="space-y-6">
@@ -103,14 +102,14 @@ export default function ContactPage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {content.freelance.text}{" "}
+              {content.freelance.prefix}
               <a
                 href={content.freelance.linkHref}
-                className="text-primary hover:underline"
+                className="text-primary underline underline-offset-2 hover:text-primary/80"
               >
                 {content.freelance.linkLabel}
               </a>
-              .
+              {content.freelance.suffix}
             </p>
           </CardContent>
         </Card>
@@ -121,14 +120,14 @@ export default function ContactPage() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {content.security.text}{" "}
+              {content.security.prefix}
               <a
                 href={content.security.linkHref}
-                className="text-primary hover:underline"
+                className="text-primary underline underline-offset-2 hover:text-primary/80"
               >
                 {content.security.linkLabel}
               </a>
-              .
+              {content.security.suffix}
             </p>
           </CardContent>
         </Card>

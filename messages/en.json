@@ -2,15 +2,12 @@
   "projects": {
     "page": {
       "title": "Product work you can inspect.",
-      "description": "Selected AI, privacy, and workflow projects. Each case shows the problem, what I built, and the evidence behind it.",
+      "description": "Selected AI, privacy, and workflow projects.",
       "githubPrefix": "Explore more public source code on my",
       "githubLink": "GitHub profile",
       "featuredTitle": "Selected case studies",
-      "featuredDescription": "The strongest examples of product ownership, technical execution, and public proof.",
       "supportingTitle": "Technical and academic work",
-      "supportingDescription": "Working systems that show how I connect AI, local tools, data collection, and research.",
       "earlierTitle": "Earlier projects",
-      "earlierDescription": "Student and hobby projects across mobile products, APIs, and automation.",
       "ctaTitle": "Turn a blocked product flow into a working release.",
       "ctaDescription": "I can own the path from scope to frontend, backend, AI, tests, and deployment.",
       "ctaLabel": "See how I work",
@@ -123,7 +120,7 @@
         ],
         "video": {
           "label": "Demo of Jarvis Panel: I ask it to book the laundry room and add a reminder, then to play Coldplay on Spotify",
-          "note": "One uncut take, spoken in Swedish with English subtitles. Two screenshots show the booking and the calendar event."
+          "note": "One uncut take, spoken in Swedish with English subtitles."
         }
       },
       "jarvis": {

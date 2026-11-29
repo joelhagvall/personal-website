@@ -6,7 +6,7 @@ I'm a software engineer building enterprise systems, developer tooling, workflow
 
 ## Work with me
 
-I build RAG assistants, embeddings/vector search, document ingestion, AI reports, recommender flows, and the SaaS layer around them. Useful AI, connected to real data, shipped with auth, billing, audit logs, tests, and deployment. See [Work With Me](https://joelhagvall.com/work-with-me) or email work@joelhagvall.com.
+I build RAG assistants, vector search, document ingestion, AI reports, and recommender flows, shipped with auth, billing, audit logs, tests, and deployment. See [Work With Me](https://joelhagvall.com/work-with-me) or email work@joelhagvall.com.
 
 ## Featured project
 

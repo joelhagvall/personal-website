@@ -133,9 +133,6 @@ export function WorkWithMeContent({
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-foreground/80">
             {FREELANCE.page.intro}
           </p>
-          <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground">
-            {FREELANCE.page.summary}
-          </p>
           <TechStackRow />
           <div className="flex flex-wrap justify-center gap-4">
             <a
@@ -173,10 +170,7 @@ export function WorkWithMeContent({
 
         <section className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-6">
-            <SectionHeading
-              title={FREELANCE.page.sections.services}
-              description="Clear offers with a concrete shipped result."
-            />
+            <SectionHeading title={FREELANCE.page.sections.services} />
             <div className="grid gap-4">
               {FREELANCE.services.map((service) => (
                 <div key={service.title}>
@@ -209,10 +203,7 @@ export function WorkWithMeContent({
           </div>
 
           <div className="space-y-6">
-            <SectionHeading
-              title={FREELANCE.page.sections.fit}
-              description="The practical upside of working with me."
-            />
+            <SectionHeading title={FREELANCE.page.sections.fit} />
             <div className="rounded-lg border border-primary/10 bg-primary/5 p-6">
               <div className="grid gap-4">
                 {FREELANCE.fit.map((item) => (
@@ -230,10 +221,7 @@ export function WorkWithMeContent({
         </section>
 
         <section className="space-y-6">
-          <SectionHeading
-            title={FREELANCE.page.sections.work}
-            description="Relevant work, not filler."
-          />
+          <SectionHeading title={FREELANCE.page.sections.work} />
           <div className="space-y-6">
             {projectsWithStats.map((project) => (
               <ProjectCard
@@ -261,10 +249,7 @@ export function WorkWithMeContent({
         </section>
 
         <section className="space-y-6">
-          <SectionHeading
-            title={FREELANCE.page.sections.process}
-            description="Short, direct, and built for delivery."
-          />
+          <SectionHeading title={FREELANCE.page.sections.process} />
           <div className="grid gap-5 lg:grid-cols-3">
             {FREELANCE.process.map((step) => (
               <article
@@ -283,7 +268,7 @@ export function WorkWithMeContent({
         <section id="contact" className="space-y-6 scroll-mt-24">
           <SectionHeading
             title={FREELANCE.contact.title}
-            description={FREELANCE.contact.description}
+            description={FREELANCE.contact.bookingDescription}
           />
           <FreelanceInquiryForm />
         </section>
