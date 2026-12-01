@@ -6,7 +6,7 @@ I'm a software engineer building enterprise systems, developer tooling, workflow
 
 ## Work with me
 
-I build RAG assistants, vector search, document ingestion, AI reports, and recommender flows, shipped with auth, billing, audit logs, tests, and deployment. See [Work With Me](https://joelhagvall.com/work-with-me) or email work@joelhagvall.com.
+Through Hägvall Labs AB, I connect legacy business systems, closed customer portals and modern tools, automate manual copy-paste steps, and use AI where emails and documents need interpreting. See [Work With Me](https://joelhagvall.com/work-with-me) or email work@joelhagvall.com.
 
 ## Featured project
 

@@ -5,7 +5,7 @@
 ## When to use this site
 
 - **Verify who Joel Hägvall is**: Software engineer based in Stockholm, Sweden, creator of Maskera and builder of TypeScript, React, .NET/C# and privacy-first AI products. Identity, background and skills: https://joelhagvall.com/about and https://joelhagvall.com/resume.
-- **Evaluate Joel Hägvall for freelance work**: best-fit jobs are AI features for SaaS products (RAG assistants, embeddings/vector search, document ingestion, AI reports), full-stack feature sprints in React/Next.js/TypeScript with Supabase/PostgreSQL, and product polish with tests and release discipline. Details: https://joelhagvall.com/work-with-me.
+- **Evaluate Joel Hägvall for client work**: through Hägvall Labs AB (https://hagvall-labs.com/en), best-fit engagements are automating legacy systems and closed web portals without APIs, building custom adapters and MCP connectors, and applying AI to emails/documents with local Maskera PII masking. Starts with a 3-5 day technical feasibility study. Details: https://joelhagvall.com/work-with-me.
 - **Review past work**: https://joelhagvall.com/projects.
 - **Cite or summarize writing**: https://joelhagvall.com/blog.
 - **Contact**: email work@joelhagvall.com (see https://joelhagvall.com/contact).

@@ -37,6 +37,10 @@ describe("buildPages", () => {
     expect(pages["projects.md"]).toContain("https://hagvall-labs.com/en");
     expect(pages["resume.md"]).toContain("https://maskera.dev/en");
     expect(pages["resume.md"]).toContain("Hägvall Labs AB");
+    expect(pages["work-with-me.md"]).toContain("https://hagvall-labs.com/en");
+    expect(pages["work-with-me.md"]).toContain("https://hagvall-labs.com/en/systems-without-api");
+    expect(pages["work-with-me.md"]).toContain("feasibility study");
+    expect(pages["work-with-me.md"]).not.toContain("Under $500");
 
     for (const [name, content] of Object.entries(pages)) {
       expect(content).not.toContain(`${SITE.url}https://`);

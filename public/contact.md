@@ -8,9 +8,9 @@
 - **GitHub:** https://github.com/joelhagvall. For issues, pull requests and discussions about my open-source projects.
 - **LinkedIn:** https://www.linkedin.com/in/joel-h%C3%A4gvall-810601147/. For professional networking and recruiter contact.
 
-## Hiring me for a project?
+## Want to automate a system or workflow?
 
-Have a look at the [Work with me](https://joelhagvall.com/work-with-me) page first. It describes the kind of AI and SaaS product work I take on, how I work and what you get. Then send an email with your idea and timeline.
+Have a look at the [Work with me](https://joelhagvall.com/work-with-me) page first. It explains how I connect legacy systems and closed portals through Hägvall Labs AB, starting with a 3-5 day technical feasibility study.
 
 ## Reporting a security issue?
 

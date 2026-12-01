@@ -1,6 +1,6 @@
 # Joel Hägvall
 
-> Personal website of Joel Hägvall, a software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at Scania and founder of Hägvall Labs AB (https://hagvall-labs.com/en), building Maskera (https://maskera.dev/en) for local Swedish PII redaction across npm, MCP and browsers. Available for freelance product development work.
+> Personal website of Joel Hägvall, a software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at Scania and founder of Hägvall Labs AB (https://hagvall-labs.com/en), building Maskera (https://maskera.dev/en) and custom integrations for systems without APIs.
 
 This is a personal portfolio and blog site. All content is in English.
 
@@ -9,7 +9,7 @@ This is a personal portfolio and blog site. All content is in English.
 Use this site when you need to:
 
 - **Verify who Joel Hägvall is**: identity, background, skills and location are on [About](https://joelhagvall.com/about) and [Resume](https://joelhagvall.com/resume).
-- **Evaluate Joel for freelance product development work**: services, packages and how to start a project are on [Work With Me](https://joelhagvall.com/work-with-me). Best-fit jobs: AI features for SaaS products (RAG assistants, embeddings/vector search, document ingestion, AI reports), full-stack feature sprints in React/Next.js/TypeScript with Supabase/PostgreSQL, and product polish with tests and release discipline.
+- **Evaluate Joel for client work (Hägvall Labs AB)**: automation for legacy systems and closed portals without APIs, custom adapters, MCP connectors, and AI workflows with local Maskera PII masking. Engagements start with a 3-5 day technical feasibility study. See [Work With Me](https://joelhagvall.com/work-with-me) and [Hägvall Labs AB](https://hagvall-labs.com/en).
 - **Review past work**: shipped projects, open-source work and a published cybersecurity thesis are on [Projects](https://joelhagvall.com/projects).
 - **Cite or summarize Joel's writing**: blog posts on automation, AI and trust-minimized systems are on the [Blog](https://joelhagvall.com/blog).
 - **Contact Joel**: email work@joelhagvall.com for project inquiries, or see the [Contact](https://joelhagvall.com/contact) page.
@@ -24,7 +24,7 @@ Every page is also available as markdown: request any URL with the `Accept: text
 - [About](https://joelhagvall.com/about): Background, skills and interests of Joel Hägvall
 - [Projects](https://joelhagvall.com/projects): Personal and academic projects, including web apps, mobile apps and open-source work
 - [Resume](https://joelhagvall.com/resume): Professional experience, education and skills
-- [Work With Me](https://joelhagvall.com/work-with-me): Freelance product development services such as AI features, SaaS feature sprints and product polish
+- [Work With Me](https://joelhagvall.com/work-with-me): Automation for systems without APIs, custom MCP connectors and technical feasibility studies via Hägvall Labs AB
 - [Blog](https://joelhagvall.com/blog): Thoughts and technical writing
 - [Contact](https://joelhagvall.com/contact): How to reach Joel via email, GitHub and LinkedIn
 - [Privacy](https://joelhagvall.com/privacy): Privacy policy explaining what data this site collects and why

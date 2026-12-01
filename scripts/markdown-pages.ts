@@ -182,25 +182,31 @@ ${RESUME_CONTENT.education.degree}, ${RESUME_CONTENT.education.school} (${RESUME
     FREELANCE.page.title,
     FREELANCE.page.intro,
     `- **Stack:** ${FREELANCE.page.techStack.items.join(", ")}
-- **Value:** ${FREELANCE.page.availability.value}
-- **How:** ${FREELANCE.page.responseTime.value}
-- **Outcome:** ${FREELANCE.page.location.value}
+- **${FREELANCE.page.availability.label}:** ${FREELANCE.page.availability.value}
+- **${FREELANCE.page.responseTime.label}:** ${FREELANCE.page.responseTime.value}
+- **${FREELANCE.page.location.label}:** ${FREELANCE.page.location.value}
 
-## Packages
+## ${FREELANCE.page.sections.services}
 
 ${FREELANCE.services.map((s) => `### ${s.title}\n\n${s.description}`).join("\n\n")}
 
-## What you get
+## ${FREELANCE.page.sections.fit}
 
 ${FREELANCE.fit.map((f) => `- ${f}`).join("\n")}
 
-## How delivery works
+## ${FREELANCE.company.name}
+
+${FREELANCE.company.description}
+
+${FREELANCE.company.links.map((l) => `- [${l.label}](${l.href})`).join("\n")}
+
+## ${FREELANCE.page.sections.process}
 
 ${FREELANCE.process.map((s) => `### ${s.title}\n\n${s.description}`).join("\n\n")}
 
-## Start a project
+## ${FREELANCE.page.sections.contact}
 
-Email ${SOCIAL.freelanceEmail} with a short description of what you're building, or book a call: ${FREELANCE.contact.calendlyUrl}`
+Email ${SOCIAL.freelanceEmail} with which systems you use and what you still do by hand, or book a free 30-minute call: ${FREELANCE.contact.calendlyUrl}`
   );
 
   pages["blog.md"] = pageMd(
@@ -266,7 +272,7 @@ ${CONTACT_CONTENT.security.prefix}[${CONTACT_CONTENT.security.linkLabel}](${SITE
 ## When to use this site
 
 - **Verify who ${PERSON.name} is**: ${PERSON.description} Identity, background and skills: ${SITE.url}/about and ${SITE.url}/resume.
-- **Evaluate ${PERSON.name} for freelance work**: best-fit jobs are AI features for SaaS products (RAG assistants, embeddings/vector search, document ingestion, AI reports), full-stack feature sprints in React/Next.js/TypeScript with Supabase/PostgreSQL, and product polish with tests and release discipline. Details: ${SITE.url}/work-with-me.
+- **Evaluate ${PERSON.name} for client work**: through Hägvall Labs AB (${FREELANCE.company.url}), best-fit engagements are automating legacy systems and closed web portals without APIs, building custom adapters and MCP connectors, and applying AI to emails/documents with local Maskera PII masking. Starts with a 3-5 day technical feasibility study. Details: ${SITE.url}/work-with-me.
 - **Review past work**: ${SITE.url}/projects.
 - **Cite or summarize writing**: ${SITE.url}/blog.
 - **Contact**: email ${SOCIAL.email} (see ${SITE.url}/contact).

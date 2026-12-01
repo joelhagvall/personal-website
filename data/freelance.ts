@@ -1,7 +1,7 @@
 import { PERSON, SITE, SOCIAL } from "./site";
 
 export const FREELANCE = {
-  heroBadge: "Available for client work",
+  heroBadge: "Available via Hägvall Labs AB",
   primaryCta: {
     label: "Work with me",
     href: "/work-with-me",
@@ -13,146 +13,139 @@ export const FREELANCE = {
   homeCard: {
     heading: "Work with me",
     description:
-      "Product engineering for teams that need outcomes, not more process.",
+      "Through Hägvall Labs AB, I connect legacy systems and closed portals without ready-made APIs, remove manual workflows and build privacy-first AI integrations.",
     serviceHighlights: [
-      "AI features users can try",
-      "SaaS flows that can sell",
-      "Tests and release discipline",
+      "Custom adapters & MCP for systems without an API",
+      "AI on emails & docs, with local Maskera PII masking",
+      "Start with a 3-5 day technical feasibility study",
     ],
     primaryCta: {
       label: "See how I work",
       href: "/work-with-me",
     },
     secondaryCta: {
-      label: "Start a project",
-      href: `mailto:${SOCIAL.freelanceEmail}?subject=${encodeURIComponent("Project inquiry")}`,
+      label: "Tell me about your systems",
+      href: `mailto:${SOCIAL.freelanceEmail}?subject=${encodeURIComponent("Automation & integration inquiry")}`,
     },
   },
+  company: {
+    name: "Hägvall Labs AB",
+    url: "https://hagvall-labs.com/en",
+    label: "Full company details on hagvall-labs.com",
+    description:
+      "All client engagements run through my one-person Swedish company, Hägvall Labs AB. Read the deeper guides on connecting systems without an API and MCP integrations there.",
+    links: [
+      {
+        label: "Hägvall Labs AB",
+        href: "https://hagvall-labs.com/en",
+      },
+      {
+        label: "Systems without an API",
+        href: "https://hagvall-labs.com/en/systems-without-api",
+      },
+      {
+        label: "MCP for business systems",
+        href: "https://hagvall-labs.com/en/mcp-integration",
+      },
+    ],
+  },
   page: {
-    title: "AI SaaS features people can use.",
+    title: "Automation for systems without ready-made integrations.",
     intro:
-      "I build RAG assistants, vector search, document ingestion, AI reports, and recommender flows, shipped with auth, billing, audit logs, tests, and deployment.",
+      "Through Hägvall Labs AB, I connect legacy business systems, closed customer portals and modern tools, automate manual copy-paste steps, and use AI where emails and documents need interpreting.",
     techStack: {
       label: "Stack",
-      items: ["React", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "AI SDK", "Auth", "Stripe"],
+      items: ["TypeScript", "Python", "React", "Next.js", "PostgreSQL", "MCP", "Maskera"],
     },
     availability: {
-      label: "Value",
-      value: "One owner across product, frontend, backend, AI, and release.",
+      label: "Who you work with",
+      value: "Directly with me through Hägvall Labs AB: I take the call, investigate the systems and build the solution.",
     },
     responseTime: {
-      label: "How",
-      value: "Short scope, AI-assisted build loops, direct updates, and targeted tests.",
+      label: "First step",
+      value: "Free initial call, followed by a fixed-price technical feasibility study in 3-5 business days.",
     },
     location: {
-      label: "Outcome",
-      value: "A working flow users can test, teams can sell, and engineers can maintain.",
+      label: "Security & GDPR",
+      value: "Permissions, data handling and approval steps agreed up front, with Maskera locally before AI calls when needed.",
     },
     sections: {
-      services: "Packages",
-      fit: "What you get",
+      services: "What I build",
+      fit: "How it holds up in production",
       work: "Proof",
-      process: "How delivery works",
-      contact: "Book a call",
+      process: "From first call to production",
+      contact: "Tell me about your systems",
     },
     primaryContactCta: "Book 30 min",
-    secondaryProjectsCta: "See all projects",
+    secondaryCompanyCta: "Visit hagvall-labs.com",
   },
   services: [
     {
-      icon: "rocket",
-      title: "AI MVP Sprint",
+      icon: "plug",
+      title: "Custom Integrations & Adapters",
       description:
-        "A testable AI feature: RAG chat, vector search, document Q&A, report generator, recommender, or agent workflow.",
+        "Connect legacy business systems, closed portals and modern tools through available interfaces, exports or custom adapters where no connector exists.",
     },
     {
-      icon: "layout",
-      title: "SaaS Feature Sprint",
+      icon: "search",
+      title: "Reverse Engineering & Web Automation",
       description:
-        "The SaaS layer around the feature: onboarding, auth, roles, billing, admin views, API, database, and release.",
+        "When documentation or an API is missing, analyze web interfaces and network traffic within agreed access and turn manual portal steps into reliable code.",
     },
     {
-      icon: "sparkles",
-      title: "AI Product Polish",
+      icon: "bot",
+      title: "MCP Connectors & AI Workflows",
       description:
-        "Make an AI flow more useful: embeddings, retrieval quality, prompts, streaming UX, empty states, errors, and trust signals.",
+        "Expose internal systems safely to AI assistants via MCP, and use AI where emails, PDFs and free text need interpreting, backed by explicit rules.",
     },
     {
-      icon: "smartphone",
-      title: "Shipping Hardening",
+      icon: "shield",
+      title: "Privacy-First AI & Product Delivery",
       description:
-        "Multi-provider routing, cost tracking, audit logs, AI governance checks, eval cases, tests, CI/CD, and handover.",
+        "Place Maskera locally in front of LLM calls when personal data is involved, or ship focused full-stack TypeScript and React features with tests and handover.",
     },
   ],
   fit: [
-    "Concrete AI output: answers, recommendations, generated reports, completed tasks, or admin decisions.",
-    "AI connected to product data, documents, embeddings, permissions, users, billing, and workflows.",
-    "Measurable delivery: fewer manual steps, faster support/admin work, better retrieval quality, shorter time to MVP, or clearer conversion flow.",
-    "Cleaner handover with prompts, tests, decisions, and code another engineer can continue from.",
+    "A written feasibility assessment in 3-5 business days before committing to a full build: access, technical path, risks and maintenance needs.",
+    "Explicit rules govern checks and updates; uncertain AI output goes to a person for review.",
+    "Logs, validation and automated checks catch broken or changed interfaces early.",
+    "Clean documentation and handover so another engineer can take over, or ongoing maintenance if you prefer.",
   ],
-  selectedProjectTitles: ["Maskera", "ResiliaAI", "Data Wipe Mailer"],
+  selectedProjectTitles: ["Maskera", "Jarvis Panel", "ResiliaAI"],
   process: [
     {
-      title: "1. Scope",
+      title: "1. Feasibility study (3-5 days)",
       description:
-        "Pick the exact job: answer from documents, draft reports, recommend actions, automate steps, or support admins.",
+        "Start with a free call. If it looks like a fit, a fixed-price feasibility study gives you a written assessment of access, risks and maintenance.",
     },
     {
-      title: "2. Build",
+      title: "2. Focused pilot",
       description:
-        "Connect ingestion, embeddings, retrieval, model calls, UI, permissions, logging, fallbacks, and the SaaS flow.",
+        "If the study shows a practical way forward, I build and test a scoped pilot against real workflows and measurable goals. Or you can stop and keep the report.",
     },
     {
-      title: "3. Ship",
+      title: "3. Production & handover",
       description:
-        "Deploy it, test real cases, check cost and failure modes, then hand over the next useful iteration.",
+        "After evaluating the pilot, put the integration into operation with logs, checks, full documentation and an optional maintenance plan.",
     },
   ],
   contact: {
     email: SOCIAL.freelanceEmail,
     calendlyUrl: "https://calendly.com/joel-hagvall/30min",
-    title: "Book 30 min.",
+    title: "Tell me about your systems.",
     bookingLabel: "Book 30 min",
     bookingDescription:
-      "Pick a time and we will map the outcome, scope, timeline, and first useful ship.",
+      "Tell me which systems you use, what you still do by hand and how often the task comes up. Book a free 30-minute call or email me directly.",
     backupLabel: "or email:",
     copiedLabel: "Copied",
     copyFailedLabel: "Copy failed",
     emailCtaLabel: "Email directly",
     copyEmailLabel: "Copy email",
-    projectTypes: [
-      "AI MVP",
-      "RAG or vector search",
-      "Document ingestion",
-      "AI report generator",
-      "Recommendation engine",
-      "Tool-calling agent",
-      "AI governance or audit logs",
-      "SaaS feature delivery",
-      "Internal tool",
-      "Release hardening",
-      "Other",
-    ],
-    budgetOptions: [
-      "Under $500",
-      "Under $2k",
-      "$2k-$5k",
-      "$5k-$10k",
-      "$10k+",
-      "Not defined yet",
-    ],
-    timelineOptions: [
-      "ASAP",
-      "Within 2 weeks",
-      "This month",
-      "Next 1-2 months",
-      "Just exploring",
-    ],
   },
   metadata: {
     title: `Work with me - ${PERSON.name}`,
     description:
-      "AI product engineering, SaaS feature delivery, and internal tool builds for startups and small teams that need measurable outcomes.",
+      "Automation for legacy systems and closed portals without APIs, custom MCP connectors, and privacy-first AI workflows through Hägvall Labs AB.",
     canonical: `${SITE.url}/work-with-me`,
   },
 } as const;

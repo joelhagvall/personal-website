@@ -198,11 +198,11 @@ export const CONTACT_CONTENT = {
     },
   },
   freelance: {
-    heading: "Hiring me for a project?",
+    heading: "Want to automate a system or workflow?",
     prefix: "Have a look at the ",
     linkLabel: "Work with me",
     suffix:
-      " page first. It describes the kind of AI and SaaS product work I take on, how I work and what you get. Then send an email with your idea and timeline.",
+      " page first. It explains how I connect legacy systems and closed portals through Hägvall Labs AB, starting with a 3-5 day technical feasibility study.",
     linkHref: "/work-with-me",
   },
   security: {

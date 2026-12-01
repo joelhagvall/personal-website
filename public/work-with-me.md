@@ -1,54 +1,62 @@
-# AI SaaS features people can use.
+# Automation for systems without ready-made integrations.
 
-> I build RAG assistants, vector search, document ingestion, AI reports, and recommender flows, shipped with auth, billing, audit logs, tests, and deployment.
+> Through Hägvall Labs AB, I connect legacy business systems, closed customer portals and modern tools, automate manual copy-paste steps, and use AI where emails and documents need interpreting.
 
-- **Stack:** React, Next.js, TypeScript, Supabase, PostgreSQL, AI SDK, Auth, Stripe
-- **Value:** One owner across product, frontend, backend, AI, and release.
-- **How:** Short scope, AI-assisted build loops, direct updates, and targeted tests.
-- **Outcome:** A working flow users can test, teams can sell, and engineers can maintain.
+- **Stack:** TypeScript, Python, React, Next.js, PostgreSQL, MCP, Maskera
+- **Who you work with:** Directly with me through Hägvall Labs AB: I take the call, investigate the systems and build the solution.
+- **First step:** Free initial call, followed by a fixed-price technical feasibility study in 3-5 business days.
+- **Security & GDPR:** Permissions, data handling and approval steps agreed up front, with Maskera locally before AI calls when needed.
 
-## Packages
+## What I build
 
-### AI MVP Sprint
+### Custom Integrations & Adapters
 
-A testable AI feature: RAG chat, vector search, document Q&A, report generator, recommender, or agent workflow.
+Connect legacy business systems, closed portals and modern tools through available interfaces, exports or custom adapters where no connector exists.
 
-### SaaS Feature Sprint
+### Reverse Engineering & Web Automation
 
-The SaaS layer around the feature: onboarding, auth, roles, billing, admin views, API, database, and release.
+When documentation or an API is missing, analyze web interfaces and network traffic within agreed access and turn manual portal steps into reliable code.
 
-### AI Product Polish
+### MCP Connectors & AI Workflows
 
-Make an AI flow more useful: embeddings, retrieval quality, prompts, streaming UX, empty states, errors, and trust signals.
+Expose internal systems safely to AI assistants via MCP, and use AI where emails, PDFs and free text need interpreting, backed by explicit rules.
 
-### Shipping Hardening
+### Privacy-First AI & Product Delivery
 
-Multi-provider routing, cost tracking, audit logs, AI governance checks, eval cases, tests, CI/CD, and handover.
+Place Maskera locally in front of LLM calls when personal data is involved, or ship focused full-stack TypeScript and React features with tests and handover.
 
-## What you get
+## How it holds up in production
 
-- Concrete AI output: answers, recommendations, generated reports, completed tasks, or admin decisions.
-- AI connected to product data, documents, embeddings, permissions, users, billing, and workflows.
-- Measurable delivery: fewer manual steps, faster support/admin work, better retrieval quality, shorter time to MVP, or clearer conversion flow.
-- Cleaner handover with prompts, tests, decisions, and code another engineer can continue from.
+- A written feasibility assessment in 3-5 business days before committing to a full build: access, technical path, risks and maintenance needs.
+- Explicit rules govern checks and updates; uncertain AI output goes to a person for review.
+- Logs, validation and automated checks catch broken or changed interfaces early.
+- Clean documentation and handover so another engineer can take over, or ongoing maintenance if you prefer.
 
-## How delivery works
+## Hägvall Labs AB
 
-### 1. Scope
+All client engagements run through my one-person Swedish company, Hägvall Labs AB. Read the deeper guides on connecting systems without an API and MCP integrations there.
 
-Pick the exact job: answer from documents, draft reports, recommend actions, automate steps, or support admins.
+- [Hägvall Labs AB](https://hagvall-labs.com/en)
+- [Systems without an API](https://hagvall-labs.com/en/systems-without-api)
+- [MCP for business systems](https://hagvall-labs.com/en/mcp-integration)
 
-### 2. Build
+## From first call to production
 
-Connect ingestion, embeddings, retrieval, model calls, UI, permissions, logging, fallbacks, and the SaaS flow.
+### 1. Feasibility study (3-5 days)
 
-### 3. Ship
+Start with a free call. If it looks like a fit, a fixed-price feasibility study gives you a written assessment of access, risks and maintenance.
 
-Deploy it, test real cases, check cost and failure modes, then hand over the next useful iteration.
+### 2. Focused pilot
 
-## Start a project
+If the study shows a practical way forward, I build and test a scoped pilot against real workflows and measurable goals. Or you can stop and keep the report.
 
-Email work@joelhagvall.com with a short description of what you're building, or book a call: https://calendly.com/joel-hagvall/30min
+### 3. Production & handover
+
+After evaluating the pilot, put the integration into operation with logs, checks, full documentation and an optional maintenance plan.
+
+## Tell me about your systems
+
+Email work@joelhagvall.com with which systems you use and what you still do by hand, or book a free 30-minute call: https://calendly.com/joel-hagvall/30min
 
 ---
 

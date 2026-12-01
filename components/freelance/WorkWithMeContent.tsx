@@ -1,13 +1,10 @@
-import Link from "next/link";
 import {
   Bot,
   CheckCircle2,
-  CreditCard,
-  LayoutTemplate,
-  Rocket,
+  ExternalLink,
+  Plug,
+  SearchCode,
   ShieldCheck,
-  Sparkles,
-  Smartphone,
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -19,16 +16,15 @@ import { LINK_STYLES, TEXT_STYLES } from "@/lib/styles";
 import type { ProjectWithStats } from "@/types/project";
 
 const serviceIconMap = {
-  rocket: Rocket,
-  layout: LayoutTemplate,
-  sparkles: Sparkles,
-  smartphone: Smartphone,
+  plug: Plug,
+  search: SearchCode,
+  bot: Bot,
+  shield: ShieldCheck,
 } as const;
 
 const customTechIconMap = {
-  "AI SDK": Bot,
-  Auth: ShieldCheck,
-  Stripe: CreditCard,
+  MCP: Bot,
+  Maskera: ShieldCheck,
 } as const;
 
 type CustomTechName = keyof typeof customTechIconMap;
@@ -134,7 +130,7 @@ export function WorkWithMeContent({
             {FREELANCE.page.intro}
           </p>
           <TechStackRow />
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href={FREELANCE.contact.calendlyUrl}
               target="_blank"
@@ -143,12 +139,15 @@ export function WorkWithMeContent({
             >
               {FREELANCE.page.primaryContactCta}
             </a>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-foreground/80 transition-colors hover:text-foreground"
+            <a
+              href={FREELANCE.company.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-foreground/80 transition-colors hover:text-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
             >
-              {FREELANCE.page.secondaryProjectsCta}
-            </Link>
+              {FREELANCE.page.secondaryCompanyCta}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </section>
 
@@ -215,6 +214,25 @@ export function WorkWithMeContent({
                     <p className="leading-relaxed text-foreground/90">{item}</p>
                   </div>
                 ))}
+              </div>
+              <div className="mt-6 border-t border-white/10 pt-5 space-y-3">
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {FREELANCE.company.description}
+                </p>
+                <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  {FREELANCE.company.links.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 font-medium ${LINK_STYLES.primary} focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm`}
+                    >
+                      {item.label}
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

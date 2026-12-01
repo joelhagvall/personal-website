@@ -118,7 +118,7 @@ export const PAGE_METADATA = {
   } satisfies Metadata,
 
   freelance: {
-    title: createPageTitle("Work With Me", "Product Development"),
+    title: createPageTitle("Work With Me", "Automation & Integrations"),
     description: FREELANCE.metadata.description,
     alternates: createAlternates("/work-with-me"),
     get openGraph() {
@@ -143,7 +143,7 @@ export const PAGE_METADATA = {
 
   contact: {
     title: createPageTitle("Contact"),
-    description: `Get in touch with ${PERSON.name} by email, GitHub or LinkedIn. Based in ${PERSON.location.city}, ${PERSON.location.country}, available for freelance product development work.`,
+    description: `Get in touch with ${PERSON.name} by email, GitHub or LinkedIn. Based in ${PERSON.location.city}, ${PERSON.location.country}, available for automation and integration work via Hägvall Labs AB.`,
     alternates: createAlternates("/contact"),
     get openGraph() {
       return createOpenGraph(this.title as string, this.description as string, "/contact");
