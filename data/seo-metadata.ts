@@ -64,6 +64,9 @@ export const PAGE_METADATA = {
     keywords: [
       PERSON.name,
       "Hägvall",
+      "Hägvall Labs AB",
+      "Maskera",
+      "Swedish PII redaction",
       "Software Developer Stockholm",
       "Next.js",
       "React",
@@ -92,7 +95,7 @@ export const PAGE_METADATA = {
 
   about: {
     title: createPageTitle("About"),
-    description: `About ${PERSON.name}, a software engineer in ${PERSON.location.city} who builds .NET and TypeScript tooling at Scania and made the open-source Maskera.`,
+    description: `About ${PERSON.name}, a software engineer in ${PERSON.location.city} who builds .NET and TypeScript tooling at Scania and created Maskera, a local Swedish PII redaction tool.`,
     alternates: createAlternates("/about"),
     get openGraph() {
       return createOpenGraph(this.title as string, this.description as string, "/about");
@@ -128,7 +131,7 @@ export const PAGE_METADATA = {
 
   resume: {
     title: createPageTitle("Resume"),
-    description: `Resume of ${PERSON.name}: software developer at Scania, creator of the open-source Maskera and sole engineer at ResiliaAI. B.Sc. from Stockholm University.`,
+    description: `Resume of ${PERSON.name}: software developer at Scania, founder of Maskera at Hägvall Labs AB (local Swedish PII redaction) and sole engineer at ResiliaAI. B.Sc. from Stockholm University.`,
     alternates: createAlternates("/resume"),
     get openGraph() {
       return createOpenGraph(this.title as string, this.description as string, "/resume");

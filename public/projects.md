@@ -2,6 +2,28 @@
 
 > Personal and academic projects: web apps, mobile apps and open-source work.
 
+## Maskera
+
+Local redaction of Swedish personal data before it reaches an LLM, with reversible placeholders restored in the reply.
+
+- Status: Live · Open source · Browser extension
+- Technologies: TypeScript, ONNX, Transformers.js, WebGPU, MCP, Browser Extension, Hugging Face, PyTorch
+- Live: https://maskera.dev/en
+- Source: https://github.com/joelhagvall/maskera
+
+**Problem:** Pasting Swedish customer, patient or employee text into an LLM leaks personal data, and generic PII tools miss personnummer, addresses and lowercase names.
+
+**Built:**
+
+- Deterministic Swedish rules (@maskera/core) paired with a 68 MB q4 ONNX NER model running locally via Transformers.js (WebGPU or WASM).
+- Reversible placeholders such as [NAMN_1] restored locally in the model's answer, plus a clinical profile for medical text.
+- Three surfaces: MIT npm packages, a local MCP server, HTTP proxy and CLI (@maskera/mcp with PDF, DOCX and XLSX redaction), and a browser extension for Chrome, Edge and Firefox.
+
+**Proof:**
+
+- Independent benchmarks across four public Swedish corpora (SUC 3.0, SIC2, MultiCoNER v2, ai4privacy): 97.0% recall on names (92.8% lowercase), 97.3% on places and 95.2% on addresses, vs 72.3% names and 47.0% addresses for Presidio + Swedish spaCy. [Benchmarks](https://github.com/joelhagvall/maskera/blob/main/docs/BENCHMARKS.md) [Whitepaper](https://maskera.dev/whitepaper.pdf)
+- Open source since August 2026, built through Hägvall Labs AB, with a live web demo, browser extension (Maskera Pro and Team), npm packages, Hugging Face model and technical whitepaper. [maskera.dev](https://maskera.dev/en) [Browser extension](https://maskera.dev/en/services) [npm](https://www.npmjs.com/package/maskera) [Hugging Face](https://huggingface.co/joelhagvall/maskera-sv-ner) [Hägvall Labs AB](https://hagvall-labs.com/en)
+
 ## Jarvis Panel
 
 A 7-inch touch screen in my bookshelf with its own voice assistant. Say "Hey Jarvis" and it books the laundry room, adds events to my iCloud calendar and plays music, and at a glance it shows the metro, the weather and what is going on at home.
@@ -19,11 +41,19 @@ A 7-inch touch screen in my bookshelf with its own voice assistant. Say "Hey Jar
 - Server: a Home Assistant integration and Python on a Raspberry Pi 5, where a Claude agent has tools for the calendar, the laundry room, SL, the weather and Spotify.
 - No ports open to the internet.
 
+**Proof:**
+
+- Album cover when skipping with the panel's buttons: 3 s to under 0.15 s, measured on the screen.
+- Boot: 10.2 s to 7.7 s.
+- AI agents flash every build and test it on the real hardware: they tap the screen over Wi-Fi, take screenshots and stop a build that got slower.
+- 1,100+ automated tests run before every install.
+
 ## Data Wipe Mailer
 
 A privacy-focused web app that helps Swedish citizens send General Data Protection Regulation (GDPR) Article 17 deletion requests.
 
 - Technologies: TypeScript, Next.js, Tailwind CSS, shadcn/ui
+- Live: https://data-wipe-mailer.vercel.app
 - Source: https://github.com/joelhagvall/data-wipe-mailer
 
 **Problem:** Getting removed from data brokers means finding each site's process and writing the same request over and over.
@@ -33,12 +63,20 @@ A privacy-focused web app that helps Swedish citizens send General Data Protecti
 - A client-side Next.js app that prepares a GDPR Article 17 request for each data broker.
 - Personal data stays in the browser and is never sent to a server.
 
+**Proof:**
+
+- LinkedIn launch post: 200,000+ views, 2,300+ reactions, 168 comments. [LinkedIn](https://www.linkedin.com/posts/joel-h%C3%A4gvall-810601147_sweden-is-one-of-the-few-countries-where-activity-7393215112825892864-88Yf?utm_source=share&utm_medium=member_desktop&rcm=ACoAACOBw0wBEi2wQSiatRzxAKJ2zpXZfInx2iI)
+- DFRI, the Swedish digital rights nonprofit, links to it in its privacy guide. [DFRI](https://www.dfri.se/sv/engagera-dig/hur-tar-jag-bort/)
+- Reddit users tried it and called it useful. One got several automated replies within three minutes. [Reddit](https://www.reddit.com/r/sweden/comments/1qqd4jp/hur_jag_raderade_mig_fr%C3%A5n_sidor_som_ratsit_mrkoll/)
+- Another Reddit user shared it on their own as a reminder to clean up people-search sites. [Reddit](https://www.reddit.com/r/sweden/comments/1vomcas/v%C3%A4nlig_p%C3%A5minnelse_s%C3%A5_g%C3%B6r_du_f%C3%B6r_att_radera_din/)
+
 ## Under Stockholm
 
 The whole Stockholm metro in the browser: walk the platforms and ride the trains through all 100 stations.
 
 - Status: Live · Open source
 - Technologies: TypeScript, three.js, Rapier, WebGL, Vite, Bun
+- Live: https://understockholm.com
 - Source: https://github.com/joelhagvall/under-stockholm
 
 **Problem:** A metro you can explore in the browser has to feel like the real one, be shared between visitors and still load fast on a phone.
@@ -49,20 +87,13 @@ The whole Stockholm metro in the browser: walk the platforms and ride the trains
 - Stations, textures and sounds are generated.
 - Trains follow a shared timetable or SL's live metro data.
 
-## Maskera
+**Proof:**
 
-Local redaction of Swedish personally identifiable information for browser, Node.js, edge, and AI workflows.
-
-- Status: Live · Open source
-- Technologies: TypeScript, ONNX, Transformers.js, WebGPU, Hugging Face, PyTorch
-- Source: https://github.com/joelhagvall/maskera
-
-**Problem:** Teams risk sending names, Swedish personal identity numbers and addresses to LLMs, logs and analytics.
-
-**Built:**
-
-- Deterministic rules combined with a quantized ONNX model of about 43 MB.
-- Runs locally through Transformers.js with WebGPU or WASM.
+- Playable at understockholm.com, source code public on GitHub. [Under Stockholm](https://understockholm.com) [GitHub](https://github.com/joelhagvall/under-stockholm)
+- Presented live on stage at Claude Founder House Stockholm, Anthropic's event for 350+ founders and builders, in October 2026. [Anthropic](https://www.anthropic.com/events/claude-founder-house-stockholm) [LinkedIn](https://www.linkedin.com/posts/chiaramassironi_last-wednesday-we-welcomed-over-350-founders-ugcPost-7518616074645504000-G5nH/)
+- Covered by Feber, a Swedish tech news site, as a simulator where you ride along or drive the train. [Feber](https://feber.se/spel/utforska-stockholms-tunnelbana-i-webbsimulator/496748/)
+- Reddit launch post in r/tunnelbana: 85,000+ views, 440+ upvotes, 60+ comments. [Reddit](https://www.reddit.com/r/tunnelbana/comments/1wsdlik/under_stockholm_hela_tunnelbanan_i_webbl%C3%A4saren/)
+- LinkedIn launch post: 81,000+ impressions, 990+ reactions, 110+ comments. [LinkedIn](https://www.linkedin.com/posts/joel-h%C3%A4gvall-810601147_nu-kan-man-%C3%A5ka-hela-stockholms-tunnelbana-ugcPost-7511337127058690048-Tqy8/)
 
 ## ResiliaAI
 
@@ -79,6 +110,10 @@ An AI-powered resilience and crisis preparedness platform for housing associatio
 - AI orchestration and workflow automation.
 - Tests, continuous integration, delivery and hosted development environments.
 
+**Proof:**
+
+- Sole engineer, from product decisions to implementation and release preparation.
+
 ## J.A.R.V.I.S
 
 A private macOS assistant that connects local AI with personal notes, tools, and everyday workflows.
@@ -92,6 +127,10 @@ A private macOS assistant that connects local AI with personal notes, tools, and
 
 - I built the app with SwiftUI, Ollama, and Model Context Protocol servers for iCloud Notes and Stockholm public transit.
 
+**Proof:**
+
+- The working macOS app reads notes and calls tools without cloud model dependencies. [GitHub](https://github.com/joelhagvall/jarvis-chat)
+
 ## Tor Onion Site Scraper
 
 A Python crawler and analysis pipeline developed for my bachelor thesis at Stockholm University.
@@ -104,6 +143,10 @@ A Python crawler and analysis pipeline developed for my bachelor thesis at Stock
 **Built:**
 
 - I built a crawler that retrieves pages, extracts structured data, exports CSV files, and supports analysis with pandas and matplotlib.
+
+**Proof:**
+
+- Stockholm University published the thesis, and the crawler source code is public. [DiVA](https://su.diva-portal.org/smash/record.jsf?pid=diva2%3A1955538) [GitHub](https://github.com/joelhagvall/tor-onion-site-scraper)
 
 ## Carspotter
 

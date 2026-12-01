@@ -103,10 +103,12 @@ export const ABOUT_CONTENT = {
       link: { label: "Automate Everything Possible", href: "/blog/automate-everything" },
     },
     {
-      text: "I also care a lot about privacy. Automating with AI means sending data somewhere, and a lot of that data should never leave your machine. That's why I built Maskera, a tool that redacts Swedish personal data completely locally.",
+      text: "I also care a lot about privacy. Automating with AI means sending data somewhere, and a lot of that data should never leave your machine. That's why I built Maskera, which redacts Swedish personal data locally across npm packages, a local MCP server and a browser extension at",
+      link: { label: "maskera.dev", href: "https://maskera.dev/en" },
     },
     {
-      text: "Next to my full-time job I do freelance work building AI SaaS features, and I'm the sole engineer at ResiliaAI, a pre-launch venture.",
+      text: "Next to my full-time job I'm the sole engineer at ResiliaAI, a pre-launch venture, and I build Maskera and take on client automation and AI SaaS work through my company",
+      link: { label: "Hägvall Labs AB", href: "https://hagvall-labs.com/en" },
     },
     {
       text: "I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.",
@@ -140,12 +142,14 @@ export const RESUME_CONTENT = {
         "Building and maintaining internal .NET/C# microservices, TypeScript/React tooling, integrations and automated workflows.",
     },
     {
-      role: "Creator & Maintainer",
-      organization: "Maskera",
+      role: "Founder & Maintainer",
+      organization: "Maskera (Hägvall Labs AB)",
       period: "Jun 2026 - Present",
-      status: "Live · Open source since Aug 2026",
+      status: "Live · Open source & browser extension",
+      url: "https://maskera.dev/en",
+      urlLabel: "maskera.dev",
       description:
-        "Building Swedish-first, local PII redaction packages and an on-device NER model for browser, Node.js, edge and AI workflows.",
+        "Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot.",
     },
     {
       role: "Sole Software Engineer",

@@ -10,12 +10,13 @@
 
 Building and maintaining internal .NET/C# microservices, TypeScript/React tooling, integrations and automated workflows.
 
-### Creator & Maintainer, Maskera
+### Founder & Maintainer, Maskera (Hägvall Labs AB)
 
 - Jun 2026 - Present
-- Live · Open source since Aug 2026
+- Live · Open source & browser extension
+- [maskera.dev](https://maskera.dev/en)
 
-Building Swedish-first, local PII redaction packages and an on-device NER model for browser, Node.js, edge and AI workflows.
+Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot.
 
 ### Sole Software Engineer, ResiliaAI
 

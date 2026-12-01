@@ -29,6 +29,10 @@
       "npm": "npm",
       "huggingFace": "Hugging Face",
       "maskeraDemo": "maskera.dev",
+      "maskeraExtension": "Browser extension",
+      "maskeraBenchmarks": "Benchmarks",
+      "maskeraWhitepaper": "Whitepaper",
+      "hagvallLabs": "Hägvall Labs AB",
       "diva": "DiVA",
       "underStockholm": "Under Stockholm",
       "feber": "Feber",
@@ -52,16 +56,17 @@
       },
       "maskera": {
         "title": "Maskera",
-        "summary": "Local redaction of Swedish personally identifiable information for browser, Node.js, edge, and AI workflows.",
-        "status": "Live · Open source",
-        "problem": "Teams risk sending names, Swedish personal identity numbers and addresses to LLMs, logs and analytics.",
+        "summary": "Local redaction of Swedish personal data before it reaches an LLM, with reversible placeholders restored in the reply.",
+        "status": "Live · Open source · Browser extension",
+        "problem": "Pasting Swedish customer, patient or employee text into an LLM leaks personal data, and generic PII tools miss personnummer, addresses and lowercase names.",
         "built": [
-          "Deterministic rules combined with a quantized ONNX model of about 43 MB.",
-          "Runs locally through Transformers.js with WebGPU or WASM."
+          "Deterministic Swedish rules (@maskera/core) paired with a 68 MB q4 ONNX NER model running locally via Transformers.js (WebGPU or WASM).",
+          "Reversible placeholders such as [NAMN_1] restored locally in the model's answer, plus a clinical profile for medical text.",
+          "Three surfaces: MIT npm packages, a local MCP server, HTTP proxy and CLI (@maskera/mcp with PDF, DOCX and XLSX redaction), and a browser extension for Chrome, Edge and Firefox."
         ],
         "proof": {
-          "launch": "Open source since August 2026.",
-          "links": "Live demo, npm package and Hugging Face model."
+          "benchmarks": "Independent benchmarks across four public Swedish corpora (SUC 3.0, SIC2, MultiCoNER v2, ai4privacy): 97.0% recall on names (92.8% lowercase), 97.3% on places and 95.2% on addresses, vs 72.3% names and 47.0% addresses for Presidio + Swedish spaCy.",
+          "links": "Open source since August 2026, built through Hägvall Labs AB, with a live web demo, browser extension (Maskera Pro and Team), npm packages, Hugging Face model and technical whitepaper."
         }
       },
       "dataWipeMailer": {

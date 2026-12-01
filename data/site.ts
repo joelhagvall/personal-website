@@ -18,7 +18,7 @@ export const PERSON = {
   birthDate: { year: 2000, month: 6, day: 2 },
   bio: "I'm a software engineer building enterprise systems, developer tooling, workflow automation and privacy-focused AI products.",
   shortBio: "Software engineer based in Stockholm, Sweden.",
-  description: "Software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products.",
+  description: "Software engineer based in Stockholm, Sweden, creator of Maskera and builder of TypeScript, React, .NET/C# and privacy-first AI products.",
   avatar: "/media/selfie.webp",
   employer: "Scania",
   almaMater: "Stockholm University",

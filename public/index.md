@@ -1,6 +1,6 @@
 # Joel Hägvall - Software Engineer Based in Stockholm, Sweden
 
-> Software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products.
+> Software engineer based in Stockholm, Sweden, creator of Maskera and builder of TypeScript, React, .NET/C# and privacy-first AI products.
 
 I'm a software engineer building enterprise systems, developer tooling, workflow automation and privacy-focused AI products.
 
@@ -10,7 +10,7 @@ I build RAG assistants, vector search, document ingestion, AI reports, and recom
 
 ## Featured project
 
-**[Tor Onion Site Scraper](https://github.com/joelhagvall/tor-onion-site-scraper)**: Python-based web crawler and analysis tool for Tor websites, developed as part of my bachelor thesis at Stockholm University. Used for researching cybercrime services and trust dynamics on dark web marketplaces.
+**[Maskera](https://maskera.dev/en)**: Local Swedish PII redaction before text reaches an LLM, with reversible placeholders restored in the reply. Combines deterministic rules with a 68 MB on-device Swedish NER model across npm packages, a local MCP server and CLI, and a browser extension. ([Source](https://github.com/joelhagvall/maskera))
 
 ## Publications
 

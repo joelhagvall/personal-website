@@ -17,6 +17,80 @@ export const getGitHubUrl = (owner: string, repo: string) =>
 
 export const PROJECTS: Project[] = [
   {
+    title: projectCopy.maskera.title,
+    description: projectCopy.maskera.summary,
+    technologies: [
+      "TypeScript",
+      "ONNX",
+      "Transformers.js",
+      "WebGPU",
+      "MCP",
+      "Browser Extension",
+      "Hugging Face",
+      "PyTorch",
+    ],
+    owner: "joelhagvall",
+    repo: "maskera",
+    iconName: "shield",
+    status: projectCopy.maskera.status,
+    prominence: "featured",
+    caseStudy: {
+      problem: projectCopy.maskera.problem,
+      built: points(projectCopy.maskera.built),
+      proof: [
+        {
+          text: projectCopy.maskera.proof.benchmarks,
+          sources: [
+            {
+              label: messages.projects.linkLabels.maskeraBenchmarks,
+              url: "https://github.com/joelhagvall/maskera/blob/main/docs/BENCHMARKS.md",
+              iconName: "github",
+            },
+            {
+              label: messages.projects.linkLabels.maskeraWhitepaper,
+              url: "https://maskera.dev/whitepaper.pdf",
+              iconName: "website",
+            },
+          ],
+        },
+        {
+          text: projectCopy.maskera.proof.links,
+          sources: [
+            {
+              label: messages.projects.linkLabels.maskeraDemo,
+              url: "https://maskera.dev/en",
+              iconName: "maskera",
+            },
+            {
+              label: messages.projects.linkLabels.maskeraExtension,
+              url: "https://maskera.dev/en/services",
+              iconName: "maskera",
+            },
+            {
+              label: messages.projects.linkLabels.npm,
+              url: "https://www.npmjs.com/package/maskera",
+              iconName: "npm",
+            },
+            {
+              label: messages.projects.linkLabels.huggingFace,
+              url: "https://huggingface.co/joelhagvall/maskera-sv-ner",
+              iconName: "huggingface",
+            },
+            {
+              label: messages.projects.linkLabels.hagvallLabs,
+              url: "https://hagvall-labs.com/en",
+              iconName: "website",
+            },
+          ],
+        },
+      ],
+    },
+    demoUrl: "https://maskera.dev/en",
+    npmUrl: "https://www.npmjs.com/package/maskera",
+    modelUrl: "https://huggingface.co/joelhagvall/maskera-sv-ner",
+    image: "/media/maskera-demo.webp",
+  },
+  {
     title: projectCopy.jarvisPanel.title,
     description: projectCopy.jarvisPanel.summary,
     owner: "joelhagvall",
@@ -202,54 +276,6 @@ export const PROJECTS: Project[] = [
       alt: projectCopy.underStockholm.photo.alt,
       caption: projectCopy.underStockholm.photo.caption,
     },
-  },
-  {
-    title: projectCopy.maskera.title,
-    description: projectCopy.maskera.summary,
-    technologies: [
-      "TypeScript",
-      "ONNX",
-      "Transformers.js",
-      "WebGPU",
-      "Hugging Face",
-      "PyTorch",
-    ],
-    owner: "joelhagvall",
-    repo: "maskera",
-    iconName: "shield",
-    status: projectCopy.maskera.status,
-    prominence: "featured",
-    caseStudy: {
-      problem: projectCopy.maskera.problem,
-      built: points(projectCopy.maskera.built),
-      proof: [
-        { text: projectCopy.maskera.proof.launch },
-        {
-          text: projectCopy.maskera.proof.links,
-          sources: [
-            {
-              label: messages.projects.linkLabels.maskeraDemo,
-              url: "https://maskera.dev/en",
-              iconName: "maskera",
-            },
-            {
-              label: messages.projects.linkLabels.npm,
-              url: "https://www.npmjs.com/package/maskera",
-              iconName: "npm",
-            },
-            {
-              label: messages.projects.linkLabels.huggingFace,
-              url: "https://huggingface.co/joelhagvall/maskera-sv-ner",
-              iconName: "huggingface",
-            },
-          ],
-        },
-      ],
-    },
-    demoUrl: "https://maskera.dev/en",
-    npmUrl: "https://www.npmjs.com/package/maskera",
-    modelUrl: "https://huggingface.co/joelhagvall/maskera-sv-ner",
-    image: "/media/maskera-demo.webp",
   },
   {
     title: projectCopy.resiliaAI.title,

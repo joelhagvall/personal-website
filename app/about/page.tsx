@@ -69,6 +69,9 @@ export default function About() {
                               {" "}
                               <a
                                 href={paragraph.link.href}
+                                {...(paragraph.link.href.startsWith("http")
+                                  ? { target: "_blank", rel: "noopener noreferrer" }
+                                  : {})}
                                 className={`${LINK_STYLES.underline} relative z-10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm`}
                               >
                                 {paragraph.link.label}

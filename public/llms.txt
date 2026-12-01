@@ -1,6 +1,6 @@
 # Joel Hägvall
 
-> Personal website of Joel Hägvall, a software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at Scania and creator of the open-source Maskera. Available for freelance product development work.
+> Personal website of Joel Hägvall, a software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at Scania and founder of Hägvall Labs AB (https://hagvall-labs.com/en), building Maskera (https://maskera.dev/en) for local Swedish PII redaction across npm, MCP and browsers. Available for freelance product development work.
 
 This is a personal portfolio and blog site. All content is in English.
 

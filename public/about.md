@@ -1,14 +1,14 @@
 # About Joel Hägvall
 
-> Software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products.
+> Software engineer based in Stockholm, Sweden, creator of Maskera and builder of TypeScript, React, .NET/C# and privacy-first AI products.
 
 I'm Joel Hägvall, 26 years old, born and raised in Stockholm. I've always liked figuring out how things work. These days that means workflows, systems and products. I studied Computer and Systems Sciences at Stockholm University and now build microservices, tooling and automated workflows at Scania.
 
 My way of working is simple: find every blocker and remove it. Most of a normal workday isn't hard problems, it's glue between systems, so I automate everything possible. At work, in my own projects, and for clients. I wrote more about that in [Automate Everything Possible](https://joelhagvall.com/blog/automate-everything).
 
-I also care a lot about privacy. Automating with AI means sending data somewhere, and a lot of that data should never leave your machine. That's why I built Maskera, a tool that redacts Swedish personal data completely locally.
+I also care a lot about privacy. Automating with AI means sending data somewhere, and a lot of that data should never leave your machine. That's why I built Maskera, which redacts Swedish personal data locally across npm packages, a local MCP server and a browser extension at [maskera.dev](https://maskera.dev/en).
 
-Next to my full-time job I do freelance work building AI SaaS features, and I'm the sole engineer at ResiliaAI, a pre-launch venture.
+Next to my full-time job I'm the sole engineer at ResiliaAI, a pre-launch venture, and I build Maskera and take on client automation and AI SaaS work through my company [Hägvall Labs AB](https://hagvall-labs.com/en).
 
 I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.
 

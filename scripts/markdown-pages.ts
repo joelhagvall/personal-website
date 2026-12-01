@@ -80,7 +80,7 @@ ${FREELANCE.page.intro} See [Work With Me](${SITE.url}/work-with-me) or email ${
 
 ## Featured project
 
-**[${featuredProject.title}](${featuredProject.githubUrl})**: ${featuredProject.description}
+**[${featuredProject.title}](${featuredProject.demoUrl ?? featuredProject.githubUrl})**: ${featuredProject.description} ([Source](${featuredProject.githubUrl}))
 
 ## Publications
 
@@ -112,7 +112,7 @@ ${SKILLS.join(", ")}
     `${ABOUT_CONTENT.story
       .map((p) =>
         "link" in p
-          ? `${p.text} [${p.link.label}](${SITE.url}${p.link.href}).`
+          ? `${p.text} [${p.link.label}](${p.link.href.startsWith("http") ? p.link.href : `${SITE.url}${p.link.href}`}).`
           : p.text.replace(AGE_PLACEHOLDER, String(getAge()))
       )
       .join("\n\n")}
@@ -137,6 +137,7 @@ ${otherInterests.map((t) => `- ${t}`).join("\n")}`
       const lines = [`## ${p.title}`, "", p.description, ""];
       if (p.status) lines.push(`- Status: ${p.status}`);
       lines.push(`- Technologies: ${p.technologies.join(", ")}`);
+      if (p.demoUrl) lines.push(`- Live: ${p.demoUrl}`);
       if (p.owner && p.repo)
         lines.push(`- Source: https://github.com/${p.owner}/${p.repo}`);
       if (p.caseStudy) {
@@ -144,6 +145,13 @@ ${otherInterests.map((t) => `- ${t}`).join("\n")}`
         for (const item of p.caseStudy.built) {
           const links = (item.sources ?? []).map((s) => ` [${s.label}](${s.url})`).join("");
           lines.push(`- ${item.text}${links}`);
+        }
+        if (p.caseStudy.proof.length > 0) {
+          lines.push("", "**Proof:**", "");
+          for (const item of p.caseStudy.proof) {
+            const links = (item.sources ?? []).map((s) => ` [${s.label}](${s.url})`).join("");
+            lines.push(`- ${item.text}${links}`);
+          }
         }
       }
       return lines.join("\n");
@@ -158,7 +166,8 @@ ${otherInterests.map((t) => `- ${t}`).join("\n")}`
 ${RESUME_CONTENT.experience
   .map((e) => {
     const status = "status" in e && e.status ? `\n- ${e.status}` : "";
-    return `### ${e.role}, ${e.organization}\n\n- ${e.period}${status}\n\n${e.description}`;
+    const url = "url" in e && e.url ? `\n- [${e.urlLabel}](${e.url})` : "";
+    return `### ${e.role}, ${e.organization}\n\n- ${e.period}${status}${url}\n\n${e.description}`;
   })
   .join("\n\n")}
 

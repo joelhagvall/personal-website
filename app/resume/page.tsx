@@ -1,6 +1,7 @@
-import { Briefcase, FileText, GraduationCap } from "lucide-react";
+import { Briefcase, ExternalLink, FileText, GraduationCap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { RESUME_CONTENT } from "@/data/content";
+import { LINK_STYLES } from "@/lib/styles";
 
 export default function Resume() {
   return (
@@ -42,6 +43,17 @@ export default function Resume() {
                     </p>
                   )}
                   <p className="mt-3 text-muted-foreground">{item.description}</p>
+                  {"url" in item && (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`mt-3 inline-flex items-center gap-1.5 text-sm font-medium ${LINK_STYLES.primary} focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm`}
+                    >
+                      <ExternalLink size={14} aria-hidden="true" />
+                      {item.urlLabel}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>

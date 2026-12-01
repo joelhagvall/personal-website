@@ -27,4 +27,22 @@ describe("buildPages", () => {
       expect(pages[p]).toMatch(/^# /);
     }
   });
+
+  it("links Maskera and Hägvall Labs AB cleanly without malformed URLs or em/en dashes", () => {
+    expect(pages["index.md"]).toContain("https://maskera.dev/en");
+    expect(pages["about.md"]).toContain("https://maskera.dev/en");
+    expect(pages["about.md"]).toContain("https://hagvall-labs.com/en");
+    expect(pages["projects.md"]).toContain("https://maskera.dev/en");
+    expect(pages["projects.md"]).toContain("https://maskera.dev/en/services");
+    expect(pages["projects.md"]).toContain("https://hagvall-labs.com/en");
+    expect(pages["resume.md"]).toContain("https://maskera.dev/en");
+    expect(pages["resume.md"]).toContain("Hägvall Labs AB");
+
+    for (const [name, content] of Object.entries(pages)) {
+      expect(content).not.toContain(`${SITE.url}https://`);
+      if (!name.startsWith("blog/")) {
+        expect(content).not.toMatch(/[\u2013\u2014]/);
+      }
+    }
+  });
 });

@@ -1,6 +1,8 @@
 export const featuredProject = {
-  title: "Tor Onion Site Scraper",
+  title: "Maskera",
   description:
-    "Python-based web crawler and analysis tool for Tor websites, developed as part of my bachelor thesis at Stockholm University. Used for researching cybercrime services and trust dynamics on dark web marketplaces.",
-  githubUrl: "https://github.com/joelhagvall/tor-onion-site-scraper",
+    "Local Swedish PII redaction before text reaches an LLM, with reversible placeholders restored in the reply. Combines deterministic rules with a 68 MB on-device Swedish NER model across npm packages, a local MCP server and CLI, and a browser extension.",
+  demoUrl: "https://maskera.dev/en",
+  demoLabel: "maskera.dev",
+  githubUrl: "https://github.com/joelhagvall/maskera",
 } as const;

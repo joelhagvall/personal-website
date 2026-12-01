@@ -1,4 +1,4 @@
-import { MoveRight } from "lucide-react";
+import { ExternalLink, MoveRight } from "lucide-react";
 import Link from "next/link";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { AnimatedCard } from "@/components/AnimatedCard";
@@ -18,18 +18,29 @@ export function FeaturedProjectCard() {
           {featuredProject.description}
         </p>
         <div className="flex items-center gap-4 flex-wrap">
+          {featuredProject.demoUrl && (
+            <a
+              href={featuredProject.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 ${LINK_STYLES.primary}`}
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              {featuredProject.demoLabel}
+            </a>
+          )}
           <a
             href={featuredProject.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 ${LINK_STYLES.primary}`}
           >
-            <GitHubLogoIcon />
+            <GitHubLogoIcon aria-hidden="true" />
             {LABELS.sourceCode}
           </a>
           <Link href="/projects" className={`ml-auto ${LINK_STYLES.button}`}>
             {LABELS.moreProjects}
-            <MoveRight size={16} />
+            <MoveRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
