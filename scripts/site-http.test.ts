@@ -8,6 +8,7 @@ import {
   safeCanonicalPath,
   SECURITY_HEADERS,
   SITE_ORIGIN,
+  STRICT_NON_HTML_CSP,
   wantsMarkdown,
   type AssetFetcher,
 } from "./site-http";
@@ -398,5 +399,69 @@ describe("site-http security fuzz invariants", () => {
 
     expect(safeCanonicalPath("///evil.com///")).toBe("/evil.com");
     expect(safeCanonicalPath("///")).toBe("/");
+  });
+
+  it("handles slash-heavy paths linearly in safeCanonicalPath without regex backtracking", () => {
+    const slashRun = "/".repeat(50_000);
+    const input = `//a${slashRun}b///`;
+    const start = performance.now();
+    const result = safeCanonicalPath(input);
+    const elapsedMs = performance.now() - start;
+    expect(result).toBe(`/a${slashRun}b`);
+    expect(elapsedMs).toBeLessThan(50);
+  });
+
+  it("keeps 405, 406, and 308 responses free of path-derived Link, Content-Type, or immutable Cache-Control", async () => {
+    for (const badPath of [
+      "/about.md",
+      "/opengraph-image",
+      "/media/nonexistent",
+      "/_next/static/nonexistent",
+      "//evil.com/x.md",
+    ]) {
+      const res405 = await handleSiteRequest(req(badPath, { method: "POST" }), TEST_ASSETS);
+      expect(res405.status).toBe(405);
+      expect(res405.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
+      expect(res405.headers.get("Cache-Control")).toBe("no-store");
+      expect(res405.headers.get("Link")).not.toContain('rel="canonical"');
+      expect(res405.headers.get("Content-Security-Policy")).toBe(STRICT_NON_HTML_CSP);
+    }
+
+    for (const redirectPath of ["/about.md/", "/opengraph-image/", "/_next/static/nonexistent/"]) {
+      const res308 = await handleSiteRequest(req(redirectPath, { accept: "text/html" }), TEST_ASSETS);
+      expect(res308.status).toBe(308);
+      expect(res308.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
+      expect(res308.headers.get("Cache-Control")).toBe("public, max-age=0, must-revalidate");
+      expect(res308.headers.get("Link")).not.toContain('rel="canonical"');
+      expect(res308.headers.get("Content-Security-Policy")).toBe(STRICT_NON_HTML_CSP);
+    }
+
+    const probeAccept = "application/x-canary-reflect-test";
+    const res406 = await handleSiteRequest(req("/about", { accept: probeAccept }), TEST_ASSETS);
+    expect(res406.status).toBe(406);
+    expect(await res406.text()).not.toContain(probeAccept);
+    expect(res406.headers.get("Content-Security-Policy")).toBe(STRICT_NON_HTML_CSP);
+  });
+
+  it("enforces strict non-HTML CSP on SVG and non-HTML assets while keeping HTML CSP for pages", async () => {
+    const svg = await handleSiteRequest(req("/tech/react.svg"), TEST_ASSETS);
+    expect(svg.status).toBe(200);
+    expect(svg.headers.get("Content-Security-Policy")).toBe(STRICT_NON_HTML_CSP);
+    expect(svg.headers.get("Content-Security-Policy")).not.toContain("script-src");
+
+    const html = await handleSiteRequest(req("/about", { accept: "text/html" }), TEST_ASSETS);
+    expect(html.status).toBe(200);
+    expect(html.headers.get("Content-Security-Policy")).toBe(
+      SECURITY_HEADERS["Content-Security-Policy"]
+    );
+  });
+
+  it("rejects multi-encoded traversal and single-dot segments while allowing .well-known", () => {
+    expect(hasUnsafePath("/%252e%252e/etc/passwd")).toBe(true);
+    expect(hasUnsafePath("/%255cevil.com")).toBe(true);
+    expect(hasUnsafePath("/%2500")).toBe(true);
+    expect(hasUnsafePath("/./about")).toBe(true);
+    expect(hasUnsafePath("/%2e/about")).toBe(true);
+    expect(hasUnsafePath("/.well-known/security.txt")).toBe(false);
   });
 });

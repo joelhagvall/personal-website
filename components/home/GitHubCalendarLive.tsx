@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 import { HOME_CONTENT } from "@/data/content";
 import {
-  contributionsToCalendar,
   expandCalendar,
+  parsePublicContributionsResponse,
   type CompactContributionCalendar,
   type GitHubContributionCalendar,
-  type PublicContributionDay,
-} from "@/lib/github";
+} from "@/lib/github-calendar";
 
 // Public read-only API for GitHub contribution data (same source as
 // react-github-calendar) — lets the graph refresh on page load instead of
@@ -56,7 +55,12 @@ function getMonthLabels(firstDays: string[]) {
   let lastLabelIndex = -Infinity;
 
   return firstDays.map((firstDay, index) => {
-    const month = new Date(firstDay).getMonth();
+    const parsedDate = new Date(firstDay);
+    if (Number.isNaN(parsedDate.getTime())) {
+      return "";
+    }
+
+    const month = parsedDate.getMonth();
 
     if (month === previousMonth) {
       return "";
@@ -70,7 +74,7 @@ function getMonthLabels(firstDays: string[]) {
     }
 
     lastLabelIndex = index;
-    return MONTH_FORMATTER.format(new Date(firstDay));
+    return MONTH_FORMATTER.format(parsedDate);
   });
 }
 
@@ -112,27 +116,34 @@ export function GitHubCalendarLive({
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const signal =
+      typeof AbortSignal !== "undefined" &&
+      typeof AbortSignal.any === "function" &&
+      typeof AbortSignal.timeout === "function"
+        ? AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
+        : controller.signal;
 
-    fetch(`${CONTRIBUTIONS_API}/${username}?y=last`)
+    fetch(`${CONTRIBUTIONS_API}/${encodeURIComponent(username)}?y=last`, {
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal,
+    })
       .then((response) => (response.ok ? response.json() : null))
-      .then(
-        (data: {
-          total?: { lastYear?: number };
-          contributions?: PublicContributionDay[];
-        } | null) => {
-          if (!cancelled && data?.contributions?.length) {
-            setCalendar(
-              contributionsToCalendar(data.contributions, data.total?.lastYear)
-            );
-          }
+      .then((data: unknown) => {
+        if (cancelled) return;
+        const parsed = parsePublicContributionsResponse(data);
+        if (parsed) {
+          setCalendar(parsed);
         }
-      )
+      })
       .catch(() => {
         // Keep the build-time fallback on network/API failure
       });
 
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [username]);
 
@@ -249,9 +260,13 @@ function GitHubCalendar({
                     }
 
                     const level = getContributionLevel(day.contributionCount);
+                    const parsedDayDate = new Date(day.date);
+                    const formattedDate = Number.isNaN(parsedDayDate.getTime())
+                      ? day.date
+                      : DATE_FORMATTER.format(parsedDayDate);
                     const label = `${day.contributionCount} contribution${
                       day.contributionCount === 1 ? "" : "s"
-                    } on ${DATE_FORMATTER.format(new Date(day.date))}`;
+                    } on ${formattedDate}`;
 
                     return (
                       <div

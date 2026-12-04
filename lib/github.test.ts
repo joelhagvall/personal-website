@@ -4,6 +4,7 @@ import {
   expandCalendar,
   getGitHubContributionCalendar,
   getGitHubRepo,
+  parsePublicContributionsResponse,
 } from './github';
 import type { GitHubContributionCalendar, GitHubRepo } from './github';
 
@@ -332,5 +333,60 @@ describe('compactCalendar / expandCalendar', () => {
   it('returns null for empty or invalid input', () => {
     expect(expandCalendar({ total: 0, start: '', counts: [] })).toBeNull();
     expect(expandCalendar({ total: 0, start: 'nope', counts: [1] })).toBeNull();
+  });
+});
+
+describe('parsePublicContributionsResponse (third-party JSON validation)', () => {
+  it('accepts valid contributions payloads and rejects malformed, spoofed, or oversized payloads', () => {
+    const valid = parsePublicContributionsResponse({
+      total: { lastYear: 5 },
+      contributions: [
+        { date: '2026-01-04', count: 2 },
+        { date: '2026-01-05', count: 3 },
+      ],
+    });
+    expect(valid?.totalContributions).toBe(5);
+    expect(valid?.weeks).toHaveLength(1);
+
+    const invalidPayloads: unknown[] = [
+      null,
+      undefined,
+      'not-an-object',
+      [],
+      {},
+      { contributions: [] },
+      { contributions: 'string-with-length' },
+      { contributions: [{ date: 'invalid', count: 1 }] },
+      { contributions: [{ date: '2026-02-31', count: 1 }] },
+      { contributions: [{ date: '2026-01-04', count: -1 }] },
+      { contributions: [{ date: '2026-01-04', count: 1.5 }] },
+      { contributions: [{ date: '2026-01-04', count: 'SPOOFED' }] },
+      { contributions: [{ date: '2026-01-04', count: Number.NaN }] },
+      { total: { lastYear: { nested: 1 } }, contributions: [{ date: '2026-01-04', count: 1 }] },
+      { total: { lastYear: 'SPOOFED TEXT' }, contributions: [{ date: '2026-01-04', count: 1 }] },
+      { total: { lastYear: -5 }, contributions: [{ date: '2026-01-04', count: 1 }] },
+      {
+        contributions: Array.from({ length: 401 }, (_, i) => ({
+          date: new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10),
+          count: 1,
+        })),
+      },
+    ];
+
+    for (const payload of invalidPayloads) {
+      expect(parsePublicContributionsResponse(payload)).toBeNull();
+    }
+  });
+
+  it('caps every week at 7 days even when all entries fall on non-Sunday weekdays', () => {
+    const nonSundays = Array.from({ length: 50 }, () => ({
+      date: '2026-01-05', // Monday
+      count: 1,
+    }));
+    const calendar = parsePublicContributionsResponse({ contributions: nonSundays });
+    expect(calendar).not.toBeNull();
+    for (const week of calendar!.weeks) {
+      expect(week.contributionDays.length).toBeLessThanOrEqual(7);
+    }
   });
 });

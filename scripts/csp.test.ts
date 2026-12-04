@@ -27,4 +27,23 @@ describe("CSP hashes", () => {
     const once = addCspMeta("<head><script>a()</script></head>");
     expect(addCspMeta(once)).toBe(once);
   });
+
+  it("still injects CSP into head when body text mentions http-equiv=\"Content-Security-Policy\"", () => {
+    const html =
+      '<html><head><script>a()</script></head><body><code>http-equiv="Content-Security-Policy"</code></body></html>';
+    const out = addCspMeta(html);
+    expect(out).toContain(
+      `<head><meta http-equiv="Content-Security-Policy" content="script-src 'self' ${sha("a()")}"/>`
+    );
+  });
+
+  it("hashes uppercase SCRIPT tags and application/javascript scripts", () => {
+    const html =
+      '<SCRIPT>x()</SCRIPT><script type="application/javascript">y()</script><script type="application/ld+json">{"a":1}</script>';
+    expect(inlineScriptHashes(html)).toEqual([sha("x()"), sha("y()")]);
+  });
+
+  it("throws when HTML has no head element", () => {
+    expect(() => addCspMeta("<html><body>no head</body></html>")).toThrow(/missing <head>/);
+  });
 });

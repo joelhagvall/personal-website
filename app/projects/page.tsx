@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectsHeader } from "@/components/ProjectsHeader";
 import { PROJECTS_CONTENT } from "@/data/content";
 import { getProjectsWithStats } from "@/lib/projects";
-import { createProjectJsonLd, createProjectsCollectionJsonLd } from "@/lib/seo";
+import { createProjectJsonLd, createProjectsCollectionJsonLd, safeJsonLd } from "@/lib/seo";
 
 export default async function Projects() {
   const projectsWithStats = await getProjectsWithStats();
@@ -37,13 +37,13 @@ export default async function Projects() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionSchema) }}
       />
       {projectSchemas.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
         />
       ))}
       <div className="min-h-screen p-8 text-foreground md:p-12">

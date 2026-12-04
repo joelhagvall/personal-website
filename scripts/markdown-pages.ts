@@ -36,6 +36,17 @@ interface Post {
   body: string;
 }
 
+const SAFE_MATTER_OPTIONS = {
+  engines: {
+    js: () => {
+      throw new Error("JavaScript frontmatter engine is disabled");
+    },
+    javascript: () => {
+      throw new Error("JavaScript frontmatter engine is disabled");
+    },
+  },
+};
+
 function getAllPosts(): Post[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
   return fs
@@ -43,7 +54,8 @@ function getAllPosts(): Post[] {
     .filter((f) => f.endsWith(".mdx"))
     .map((filename) => {
       const { data, content } = matter(
-        fs.readFileSync(path.join(BLOG_DIR, filename), "utf-8")
+        fs.readFileSync(path.join(BLOG_DIR, filename), "utf-8"),
+        SAFE_MATTER_OPTIONS
       );
       return {
         slug: filename.replace(/\.mdx$/, ""),

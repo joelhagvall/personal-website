@@ -2,7 +2,7 @@
 # This file follows RFC 9116: https://datatracker.ietf.org/doc/html/rfc9116
 
 # Primary contact for security issues
-Contact: mailto:joel.hagvall1@gmail.com
+Contact: mailto:work@joelhagvall.com
 
 # Preferred languages for security reports
 Preferred-Languages: en

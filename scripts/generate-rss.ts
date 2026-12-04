@@ -16,6 +16,17 @@ interface PostMeta {
   body: string;
 }
 
+const SAFE_MATTER_OPTIONS = {
+  engines: {
+    js: () => {
+      throw new Error("JavaScript frontmatter engine is disabled");
+    },
+    javascript: () => {
+      throw new Error("JavaScript frontmatter engine is disabled");
+    },
+  },
+};
+
 function getAllPosts(): PostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) {
     return [];
@@ -27,14 +38,16 @@ function getAllPosts(): PostMeta[] {
     const slug = filename.replace(/\.mdx$/, "");
     const filePath = path.join(BLOG_DIR, filename);
     const fileContent = fs.readFileSync(filePath, "utf-8");
-    const { data, content } = matter(fileContent);
+    const { data, content } = matter(fileContent, SAFE_MATTER_OPTIONS);
 
     return {
       slug,
-      title: (data["title"] as string) ?? "Untitled",
-      date: (data["date"] as string) ?? "",
-      description: (data["description"] as string) ?? "",
-      tags: (data["tags"] as string[]) ?? [],
+      title: typeof data["title"] === "string" ? data["title"] : "Untitled",
+      date: typeof data["date"] === "string" ? data["date"] : "",
+      description: typeof data["description"] === "string" ? data["description"] : "",
+      tags: Array.isArray(data["tags"])
+        ? data["tags"].filter((t): t is string => typeof t === "string")
+        : [],
       body: content.trim(),
     };
   });
@@ -44,8 +57,21 @@ function getAllPosts(): PostMeta[] {
   );
 }
 
+// Strip XML 1.0 forbidden C0 control characters (keeping TAB=9, LF=10, CR=13).
+function stripInvalidXmlChars(str: string): string {
+  let out = "";
+  for (let i = 0; i < str.length; i += 1) {
+    const code = str.charCodeAt(i);
+    const forbidden =
+      (code < 0x20 && code !== 0x09 && code !== 0x0a && code !== 0x0d) ||
+      code === 0x7f;
+    if (!forbidden) out += str[i];
+  }
+  return out;
+}
+
 function escapeXml(str: string): string {
-  return str
+  return stripInvalidXmlChars(str)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -54,7 +80,7 @@ function escapeXml(str: string): string {
 }
 
 function escapeCdata(str: string): string {
-  return str.replace(/]]>/g, "]]]]><![CDATA[>");
+  return stripInvalidXmlChars(str).replace(/]]>/g, "]]]]><![CDATA[>");
 }
 
 function generateRssFeed(): string {
@@ -63,13 +89,14 @@ function generateRssFeed(): string {
 
   const items = posts
     .map((post) => {
+      const safeSlug = escapeXml(encodeURIComponent(post.slug));
       const categories = post.tags
         .map((tag) => `      <category>${escapeXml(tag)}</category>`)
         .join("\n");
       return `    <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${SITE_URL}/blog/${post.slug}</link>
-      <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
+      <link>${SITE_URL}/blog/${safeSlug}</link>
+      <guid isPermaLink="true">${SITE_URL}/blog/${safeSlug}</guid>
       <dc:creator>Joel Hägvall</dc:creator>
       <description>${escapeXml(post.description)}</description>
       <content:encoded><![CDATA[${escapeCdata(post.body)}]]></content:encoded>${categories ? `\n${categories}` : ""}

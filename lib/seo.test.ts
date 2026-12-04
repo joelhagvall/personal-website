@@ -16,6 +16,7 @@ import {
   resumePageJsonLd,
   createFaqPageJsonLd,
   freelanceServiceJsonLd,
+  safeJsonLd,
 } from "./seo";
 
 describe("freelanceServiceJsonLd", () => {
@@ -209,5 +210,20 @@ describe("createProjectJsonLd", () => {
     expect(result["@type"]).toBe("CreativeWork");
     expect(result).not.toHaveProperty("codeRepository");
     expect(result.url).toBe(`${SITE.url}/projects`);
+  });
+});
+
+describe("safeJsonLd", () => {
+  it("escapes script-closing sequences and line separators while remaining valid JSON", () => {
+    const payload = {
+      name: '</script><script>alert("xss")</script> & \u2028\u2029',
+    };
+    const serialized = safeJsonLd(payload);
+    expect(serialized).not.toContain("<");
+    expect(serialized).not.toContain(">");
+    expect(serialized).not.toContain("&");
+    expect(serialized).not.toContain("\u2028");
+    expect(serialized).not.toContain("\u2029");
+    expect(JSON.parse(serialized)).toEqual(payload);
   });
 });

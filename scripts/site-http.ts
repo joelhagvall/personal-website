@@ -30,6 +30,11 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   Link: GLOBAL_LINK_HEADER,
 };
 
+export const STRICT_NON_HTML_CSP =
+  "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests";
+
+const TEXT_ENCODER = new TextEncoder();
+
 const MEDIA_OR_TECH_RE = /^\/(?:media|tech)\//;
 const IMMUTABLE_STATIC_RE = /^\/_next\/static\//;
 const CANONICAL_MD_RE = /^\/((?!(?:404|agents|index)\.md$).+)\.md$/;
@@ -128,30 +133,39 @@ export function acceptsHtml(accept: string | null): boolean {
 }
 
 export function estimateMarkdownTokens(markdown: string): number {
-  const bytes = new TextEncoder().encode(markdown).byteLength;
+  const bytes = TEXT_ENCODER.encode(markdown).byteLength;
   return Math.max(1, Math.ceil(bytes / 4));
 }
 
 export function hasUnsafePath(pathname: string): boolean {
-  if (pathname.includes("\0") || pathname.includes("\\")) return true;
-  let decoded: string;
-  try {
-    decoded = decodeURIComponent(pathname);
-  } catch {
-    return true;
+  let current = pathname;
+  for (let pass = 0; pass <= 3; pass += 1) {
+    if (current.includes("\0") || current.includes("\\")) return true;
+    const segments = current.split("/");
+    if (segments.some((s) => s === "." || s === "..")) return true;
+    if (pass === 3) break;
+    let next: string;
+    try {
+      next = decodeURIComponent(current);
+    } catch {
+      return true;
+    }
+    if (next === current) break;
+    current = next;
   }
-  if (decoded.includes("\0") || decoded.includes("\\")) return true;
-  const rawSegments = pathname.split("/");
-  const decodedSegments = decoded.split("/");
-  return (
-    rawSegments.some((s) => s === "..") ||
-    decodedSegments.some((s) => s === "..")
-  );
+  return false;
 }
 
 export function safeCanonicalPath(pathname: string): string {
-  const trimmed = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
-  return trimmed === "" ? "/" : `/${trimmed}`;
+  let start = 0;
+  while (start < pathname.length && pathname.charCodeAt(start) === 47) {
+    start += 1;
+  }
+  let end = pathname.length;
+  while (end > start && pathname.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return start === end ? "/" : `/${pathname.slice(start, end)}`;
 }
 
 function htmlMarkdownAlternatePath(pathname: string): string | null {
@@ -159,6 +173,23 @@ function htmlMarkdownAlternatePath(pathname: string): string | null {
   const cleanMatch = CLEAN_PAGE_PATH_RE.exec(pathname);
   if (cleanMatch?.[1]) return `/${cleanMatch[1]}.md`;
   return null;
+}
+
+function applyBaseSecurityHeaders(
+  headers: Headers,
+  hostname: string,
+  isHtml = false
+): Headers {
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(key, value);
+  }
+  if (!isHtml) {
+    headers.set("Content-Security-Policy", STRICT_NON_HTML_CSP);
+  }
+  if (hostname.endsWith(".workers.dev")) {
+    headers.set("X-Robots-Tag", "noindex");
+  }
+  return headers;
 }
 
 function applyResponseHeaders(
@@ -172,15 +203,26 @@ function applyResponseHeaders(
     tokens?: number;
   }
 ): Headers {
-  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
-    headers.set(key, value);
-  }
+  const isHtml = Boolean(
+    opts?.isHtmlPage ||
+      (!opts?.forceMarkdown &&
+        !pathname.endsWith(".md") &&
+        pathname !== "/llms.txt" &&
+        pathname !== "/llms-full.txt" &&
+        pathname !== "/.well-known/security.txt" &&
+        pathname !== "/opengraph-image" &&
+        headers.get("Content-Type")?.toLowerCase().startsWith("text/html"))
+  );
+
+  applyBaseSecurityHeaders(headers, hostname, isHtml);
 
   if (pathname === "/opengraph-image") {
     headers.set("Content-Type", "image/png");
   }
 
-  if (IMMUTABLE_STATIC_RE.test(pathname)) {
+  if (opts?.isHtmlPage || opts?.forceMarkdown || opts?.isNotFound) {
+    headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  } else if (IMMUTABLE_STATIC_RE.test(pathname)) {
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   } else if (MEDIA_OR_TECH_RE.test(pathname)) {
     headers.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
@@ -221,7 +263,7 @@ function applyResponseHeaders(
     headers.set("Content-Type", "text/markdown; charset=utf-8");
     headers.set("Content-Signal", CONTENT_SIGNAL);
     headers.set("Content-Language", "en");
-  } else if (opts?.isHtmlPage || headers.get("Content-Type")?.toLowerCase().startsWith("text/html")) {
+  } else if (isHtml) {
     headers.set("Content-Type", "text/html; charset=utf-8");
     headers.set("Content-Signal", CONTENT_SIGNAL);
     headers.set("Content-Language", "en");
@@ -233,10 +275,6 @@ function applyResponseHeaders(
 
   if (NOINDEX_TXT_RE.test(pathname) || hostname.endsWith(".workers.dev")) {
     headers.set("X-Robots-Tag", "noindex");
-  }
-
-  if (opts?.isNotFound) {
-    headers.set("Cache-Control", "public, max-age=0, must-revalidate");
   }
 
   return headers;
@@ -269,28 +307,28 @@ async function finalizeResponse(
   }
 
   const headers = applyResponseHeaders(new Headers(res.headers), pathname, hostname, opts);
-  const body = method === "HEAD" ? null : res.body;
-  return new Response(body, { status, headers });
+  if (method === "HEAD") {
+    void res.body?.cancel();
+    return new Response(null, { status, headers });
+  }
+  return new Response(res.body, { status, headers });
 }
 
 function notAcceptableResponse(
-  accept: string,
   method: string,
-  pathname: string,
   hostname: string
 ): Response {
   const body =
     "This resource is available as:\n" +
     "- text/html\n" +
-    "- text/markdown\n\n" +
-    `You requested: ${accept}\n`;
-  const headers = applyResponseHeaders(
+    "- text/markdown\n";
+  const headers = applyBaseSecurityHeaders(
     new Headers({
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
     }),
-    pathname,
-    hostname
+    hostname,
+    false
   );
   return new Response(method === "HEAD" ? null : body, { status: 406, headers });
 }
@@ -306,7 +344,9 @@ async function notFoundResponse(
   method: string,
   accept: string | null
 ): Promise<Response> {
-  const serveMarkdown = wantsMarkdown(accept) || !acceptsHtml(accept);
+  const ranges = parseAcceptRanges(accept);
+  const htmlExplicit = ranges.some((r) => r.type === "text" && r.subtype === "html" && r.q > 0);
+  const serveMarkdown = !htmlExplicit || negotiatePage(accept) === "markdown";
   if (serveMarkdown) {
     const md404 = await fetchAsset(assets, url, "/404.md");
     if (md404.ok) {
@@ -353,6 +393,22 @@ async function notFoundResponse(
   });
 }
 
+function redirectResponse(location: string, method: string, hostname: string): Response {
+  const headers = applyBaseSecurityHeaders(
+    new Headers({
+      Location: location,
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+    }),
+    hostname,
+    false
+  );
+  return new Response(method === "HEAD" ? null : `Redirecting to ${location}\n`, {
+    status: 308,
+    headers,
+  });
+}
+
 export async function handleSiteRequest(
   request: Request,
   assets: AssetFetcher
@@ -362,29 +418,18 @@ export async function handleSiteRequest(
 
   if (url.hostname.toLowerCase() === WWW_HOST) {
     const canonicalPath = hasUnsafePath(url.pathname) ? "/" : safeCanonicalPath(url.pathname);
-    const location = `${SITE_ORIGIN}${canonicalPath}${url.search}`;
-    const headers = applyResponseHeaders(
-      new Headers({
-        Location: location,
-        "Content-Type": "text/plain; charset=utf-8",
-      }),
-      canonicalPath,
-      url.hostname
-    );
-    return new Response(method === "HEAD" ? null : `Redirecting to ${location}\n`, {
-      status: 308,
-      headers,
-    });
+    return redirectResponse(`${SITE_ORIGIN}${canonicalPath}${url.search}`, method, url.hostname);
   }
 
   if (method !== "GET" && method !== "HEAD") {
-    const headers = applyResponseHeaders(
+    const headers = applyBaseSecurityHeaders(
       new Headers({
         Allow: "GET, HEAD",
         "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
       }),
-      url.pathname,
-      url.hostname
+      url.hostname,
+      false
     );
     return new Response(null, { status: 405, headers });
   }
@@ -398,19 +443,7 @@ export async function handleSiteRequest(
   // Collapse multiple leading slashes (e.g. //evil.com) before any redirect or lookup.
   if (url.pathname.startsWith("//")) {
     const canonicalPath = safeCanonicalPath(url.pathname);
-    const location = `${canonicalPath}${url.search}`;
-    const headers = applyResponseHeaders(
-      new Headers({
-        Location: location,
-        "Content-Type": "text/plain; charset=utf-8",
-      }),
-      canonicalPath,
-      url.hostname
-    );
-    return new Response(method === "HEAD" ? null : `Redirecting to ${location}\n`, {
-      status: 308,
-      headers,
-    });
+    return redirectResponse(`${canonicalPath}${url.search}`, method, url.hostname);
   }
 
   const representation = negotiatePage(accept);
@@ -441,25 +474,13 @@ export async function handleSiteRequest(
   // Normalize trailing slashes on non-root paths to match Next.js static export URLs.
   if (url.pathname !== "/" && url.pathname.endsWith("/")) {
     const canonicalPath = safeCanonicalPath(url.pathname);
-    const location = `${canonicalPath}${url.search}`;
-    const headers = applyResponseHeaders(
-      new Headers({
-        Location: location,
-        "Content-Type": "text/plain; charset=utf-8",
-      }),
-      canonicalPath,
-      url.hostname
-    );
-    return new Response(method === "HEAD" ? null : `Redirecting to ${location}\n`, {
-      status: 308,
-      headers,
-    });
+    return redirectResponse(`${canonicalPath}${url.search}`, method, url.hostname);
   }
 
   // Filesystem lookup: root index.html, exact asset, or clean HTML page.
   if (url.pathname === "/") {
     if (representation === null) {
-      return notAcceptableResponse(accept ?? "", method, "/", url.hostname);
+      return notAcceptableResponse(method, url.hostname);
     }
     const indexRes = await fetchAsset(assets, url, "/index.html");
     if (indexRes.ok) {
@@ -477,7 +498,7 @@ export async function handleSiteRequest(
       const htmlRes = await fetchAsset(assets, url, `${url.pathname}.html`);
       if (htmlRes.ok) {
         if (representation === null) {
-          return notAcceptableResponse(accept ?? "", method, url.pathname, url.hostname);
+          return notAcceptableResponse(method, url.hostname);
         }
         return finalizeResponse(htmlRes, method, url.pathname, url.hostname, {
           isHtmlPage: true,

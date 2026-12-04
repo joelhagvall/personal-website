@@ -1,6 +1,22 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 
+function sanitizeHref(href: string | undefined): { safeHref: string; isExternal: boolean } {
+  const trimmed = href?.trim() ?? "";
+  if (!trimmed) return { safeHref: "#", isExternal: false };
+  if ((trimmed.startsWith("/") && !trimmed.startsWith("//")) || trimmed.startsWith("#")) {
+    return { safeHref: trimmed, isExternal: false };
+  }
+  const lower = trimmed.toLowerCase();
+  if (lower.startsWith("https://") || lower.startsWith("http://")) {
+    return { safeHref: trimmed, isExternal: true };
+  }
+  if (lower.startsWith("mailto:")) {
+    return { safeHref: trimmed, isExternal: false };
+  }
+  return { safeHref: "#", isExternal: false };
+}
+
 export const mdxComponents: MDXComponents = {
   h1: ({ children }) => (
     <h1 className="text-3xl font-bold text-foreground mt-8 mb-4">{children}</h1>
@@ -14,16 +30,19 @@ export const mdxComponents: MDXComponents = {
   p: ({ children }) => (
     <p className="text-foreground/80 text-lg leading-relaxed mb-4">{children}</p>
   ),
-  a: ({ href, children }) => (
-    <Link
-      href={href ?? "#"}
-      className="text-primary hover:text-primary/80 underline decoration-primary/50 hover:decoration-primary transition-colors"
-      target={href?.startsWith("http") ? "_blank" : undefined}
-      rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-    >
-      {children}
-    </Link>
-  ),
+  a: ({ href, children }) => {
+    const { safeHref, isExternal } = sanitizeHref(href);
+    return (
+      <Link
+        href={safeHref}
+        className="text-primary hover:text-primary/80 underline decoration-primary/50 hover:decoration-primary transition-colors"
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+      >
+        {children}
+      </Link>
+    );
+  },
   ul: ({ children }) => (
     <ul className="list-disc pl-6 text-foreground/80 mb-4 space-y-2">
       {children}

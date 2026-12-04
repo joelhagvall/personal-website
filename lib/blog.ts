@@ -4,6 +4,22 @@ import matter from "gray-matter";
 import type { Post, PostMeta } from "@/types/blog";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
+const VALID_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const SAFE_MATTER_OPTIONS = {
+  engines: {
+    js: () => {
+      throw new Error("JavaScript frontmatter engine is disabled");
+    },
+    javascript: () => {
+      throw new Error("JavaScript frontmatter engine is disabled");
+    },
+  },
+};
+
+export function parseFrontmatter(source: string) {
+  return matter(source, SAFE_MATTER_OPTIONS);
+}
 
 export function getAllPosts(): PostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) {
@@ -16,7 +32,7 @@ export function getAllPosts(): PostMeta[] {
     const slug = filename.replace(/\.mdx$/, "");
     const filePath = path.join(BLOG_DIR, filename);
     const fileContent = fs.readFileSync(filePath, "utf-8");
-    const { data } = matter(fileContent);
+    const { data } = parseFrontmatter(fileContent);
 
     return {
       slug,
@@ -35,14 +51,22 @@ export function getAllPosts(): PostMeta[] {
 }
 
 export function getPostBySlug(slug: string): Post | null {
-  const filePath = path.join(BLOG_DIR, `${slug}.mdx`);
+  if (!VALID_SLUG_RE.test(slug)) {
+    return null;
+  }
+
+  const resolvedBlogDir = path.resolve(BLOG_DIR);
+  const filePath = path.resolve(resolvedBlogDir, `${slug}.mdx`);
+  if (!filePath.startsWith(`${resolvedBlogDir}${path.sep}`)) {
+    return null;
+  }
 
   if (!fs.existsSync(filePath)) {
     return null;
   }
 
   const fileContent = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(fileContent);
+  const { data, content } = parseFrontmatter(fileContent);
 
   return {
     slug,

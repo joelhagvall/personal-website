@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { profilePageJsonLd, createBreadcrumbsJsonLd } from "@/lib/seo";
+import { profilePageJsonLd, createBreadcrumbsJsonLd, safeJsonLd } from "@/lib/seo";
 import { PAGE_METADATA, BREADCRUMBS } from "@/data/seo-metadata";
 
 const breadcrumbsJsonLd = createBreadcrumbsJsonLd([
@@ -18,11 +18,11 @@ export default function AboutLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(profilePageJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       {children}
     </>

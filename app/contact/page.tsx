@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card";
 import { CONTACT_CONTENT } from "@/data/content";
 import { BREADCRUMBS, PAGE_METADATA } from "@/data/seo-metadata";
-import { contactPageJsonLd, createBreadcrumbsJsonLd } from "@/lib/seo";
+import { contactPageJsonLd, createBreadcrumbsJsonLd, safeJsonLd } from "@/lib/seo";
 
 const breadcrumbsJsonLd = createBreadcrumbsJsonLd([
   BREADCRUMBS.home,
@@ -23,11 +23,11 @@ export default function ContactPage() {
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(contactPageJsonLd) }}
       />
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold">{content.pageTitle}</h1>

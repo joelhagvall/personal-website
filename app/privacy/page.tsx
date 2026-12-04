@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card";
 import { PRIVACY_CONTENT } from "@/data/content";
 import { BREADCRUMBS, PAGE_METADATA } from "@/data/seo-metadata";
-import { createBreadcrumbsJsonLd } from "@/lib/seo";
+import { createBreadcrumbsJsonLd, safeJsonLd } from "@/lib/seo";
 
 const breadcrumbsJsonLd = createBreadcrumbsJsonLd([
   BREADCRUMBS.home,
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold mb-2">{content.pageTitle}</h1>

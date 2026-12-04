@@ -1,4 +1,17 @@
 import { cache } from "react";
+import type { GitHubContributionCalendar } from "./github-calendar";
+
+export {
+  compactCalendar,
+  contributionsToCalendar,
+  expandCalendar,
+  parsePublicContributionsResponse,
+  type CompactContributionCalendar,
+  type GitHubContributionCalendar,
+  type GitHubContributionDay,
+  type GitHubContributionWeek,
+  type PublicContributionDay,
+} from "./github-calendar";
 
 export interface GitHubRepo {
   name: string;
@@ -6,22 +19,6 @@ export interface GitHubRepo {
   stargazers_count: number;
   forks_count: number;
   html_url: string;
-}
-
-export interface GitHubContributionDay {
-  contributionCount: number;
-  date: string;
-  weekday: number;
-}
-
-export interface GitHubContributionWeek {
-  firstDay: string;
-  contributionDays: GitHubContributionDay[];
-}
-
-export interface GitHubContributionCalendar {
-  totalContributions: number;
-  weeks: GitHubContributionWeek[];
 }
 
 // Use React.cache() for per-request deduplication
@@ -59,84 +56,6 @@ export const getGitHubRepo = cache(async (owner: string, repo: string): Promise<
     return null;
   }
 });
-
-// Day entry from the public contributions API
-// (https://github-contributions-api.jogruber.de), used for client-side
-// refresh of the build-time calendar
-export interface PublicContributionDay {
-  date: string;
-  count: number;
-}
-
-export function contributionsToCalendar(
-  days: PublicContributionDay[],
-  totalContributions?: number
-): GitHubContributionCalendar {
-  const weeks: GitHubContributionWeek[] = [];
-
-  for (const day of days) {
-    const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
-
-    if (weekday === 0 || weeks.length === 0) {
-      weeks.push({ firstDay: day.date, contributionDays: [] });
-    }
-
-    weeks[weeks.length - 1]!.contributionDays.push({
-      contributionCount: day.count,
-      date: day.date,
-      weekday,
-    });
-  }
-
-  return {
-    totalContributions:
-      totalContributions ?? days.reduce((sum, day) => sum + day.count, 0),
-    weeks,
-  };
-}
-
-/**
- * Wire-compact calendar: first day + one count per consecutive day. Used as
- * the client component's initial prop so the SSR HTML/RSC payload carries
- * ~371 integers instead of ~371 objects.
- */
-export interface CompactContributionCalendar {
-  total: number;
-  start: string;
-  counts: number[];
-}
-
-export function compactCalendar(
-  calendar: GitHubContributionCalendar
-): CompactContributionCalendar {
-  const days = calendar.weeks.flatMap((week) => week.contributionDays);
-  return {
-    total: calendar.totalContributions,
-    start: days[0]?.date ?? "",
-    counts: days.map((day) => day.contributionCount),
-  };
-}
-
-export function expandCalendar(
-  compact: CompactContributionCalendar
-): GitHubContributionCalendar | null {
-  if (!compact.start || compact.counts.length === 0) {
-    return null;
-  }
-
-  const start = new Date(`${compact.start}T00:00:00Z`);
-  if (Number.isNaN(start.getTime())) {
-    return null;
-  }
-
-  const days: PublicContributionDay[] = compact.counts.map((count, index) => {
-    const date = new Date(start);
-    date.setUTCDate(start.getUTCDate() + index);
-    return { date: date.toISOString().slice(0, 10), count };
-  });
-
-  return contributionsToCalendar(days, compact.total);
-}
 
 const GITHUB_CONTRIBUTION_QUERY = `
   query GitHubContributionCalendar($username: String!) {

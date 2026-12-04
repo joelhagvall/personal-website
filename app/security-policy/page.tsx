@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { SOCIAL } from "@/lib/constants";
 import { SECURITY_CONTENT } from "@/data/security";
 import { BREADCRUMBS } from "@/data/seo-metadata";
-import { createBreadcrumbsJsonLd } from "@/lib/seo";
+import { createBreadcrumbsJsonLd, safeJsonLd } from "@/lib/seo";
 
 const breadcrumbsJsonLd = createBreadcrumbsJsonLd([
   BREADCRUMBS.home,
@@ -22,7 +22,7 @@ export default function SecurityPolicyPage() {
     <div className="container mx-auto px-4 py-8 max-w-4xl">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold">{content.page.title}</h1>

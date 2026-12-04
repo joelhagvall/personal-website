@@ -17,6 +17,7 @@ pnpm-lock.yaml
 
 # production
 /build
+/dist/
 
 # misc
 .DS_Store
@@ -28,7 +29,11 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
 
 # cloudflare / wrangler
 .wrangler/

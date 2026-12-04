@@ -35,6 +35,8 @@ export default [
         document: 'readonly',
         navigator: 'readonly',
         fetch: 'readonly',
+        AbortController: 'readonly',
+        AbortSignal: 'readonly',
         Headers: 'readonly',
         Request: 'readonly',
         Response: 'readonly',

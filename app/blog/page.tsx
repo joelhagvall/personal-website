@@ -1,7 +1,7 @@
 import { Footer } from "@/components/Footer";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { getAllPosts } from "@/lib/blog";
-import { blogJsonLd, createBreadcrumbsJsonLd } from "@/lib/seo";
+import { blogJsonLd, createBreadcrumbsJsonLd, safeJsonLd } from "@/lib/seo";
 import { BREADCRUMBS } from "@/data/seo-metadata";
 import { Rss } from "lucide-react";
 
@@ -17,11 +17,11 @@ export default function Blog() {
     <div className="min-h-screen text-foreground p-8 md:p-12 flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd(posts)) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(blogJsonLd(posts)) }}
       />
       <div className="grow">
         <div className="max-w-7xl mx-auto">

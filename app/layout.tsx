@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { BackgroundStars } from "@/components/BackgroundStars";
-import { personJsonLd, websiteJsonLd } from "@/lib/seo";
+import { personJsonLd, safeJsonLd, websiteJsonLd } from "@/lib/seo";
 import { PAGE_METADATA } from "@/data/seo-metadata";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
@@ -37,11 +37,11 @@ export default function RootLayout({
       <body className="font-sans">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(personJsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteJsonLd) }}
         />
         {/* Skip to main content link for keyboard/screen reader users */}
         <a

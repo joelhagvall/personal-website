@@ -11,7 +11,7 @@ import {
 } from "@/components/home";
 import { publications } from "@/data/publications";
 import { getFeaturedPost } from "@/lib/blog";
-import { createScholarlyArticleJsonLd } from "@/lib/seo";
+import { createScholarlyArticleJsonLd, safeJsonLd } from "@/lib/seo";
 
 const publicationSchemas = publications.map(createScholarlyArticleJsonLd);
 
@@ -24,7 +24,7 @@ export default function Home() {
         <script
           key={schema.identifier}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
         />
       ))}
       <HeroSection />

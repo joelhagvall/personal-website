@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BREADCRUMBS, PAGE_METADATA } from "@/data/seo-metadata";
-import { createBreadcrumbsJsonLd, freelanceServiceJsonLd } from "@/lib/seo";
+import { createBreadcrumbsJsonLd, freelanceServiceJsonLd, safeJsonLd } from "@/lib/seo";
 
 const breadcrumbsJsonLd = createBreadcrumbsJsonLd([
   BREADCRUMBS.home,
@@ -18,11 +18,11 @@ export default function WorkWithMeLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(freelanceServiceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(freelanceServiceJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       {children}
     </>

@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { BlogPost } from "@/components/blog/BlogPost";
 import { getPostBySlug, getAllSlugs } from "@/lib/blog";
-import { blogPostingJsonLd, createBreadcrumbsJsonLd } from "@/lib/seo";
+import { blogPostingJsonLd, createBreadcrumbsJsonLd, safeJsonLd } from "@/lib/seo";
 import { BREADCRUMBS } from "@/data/seo-metadata";
 import { OG_IMAGE, PERSON, SITE } from "@/data/site";
+
+export const dynamicParams = false;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -81,12 +83,12 @@ export default async function BlogPostPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(blogPostingJsonLd(post)),
+          __html: safeJsonLd(blogPostingJsonLd(post)),
         }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbsJsonLd) }}
       />
       <div className="grow">
         <div className="max-w-7xl mx-auto">

@@ -3,8 +3,11 @@
 // This meta policy is enforced on top of it and narrows inline scripts to these hashes.
 import { createHash } from "crypto";
 
-const SCRIPT_RE = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g;
-const NON_JS_TYPE = /\stype=["']?(?!text\/javascript|module)[^"'\s>]+/i;
+const SCRIPT_RE = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi;
+const NON_JS_TYPE = /\stype=["']?(?!(?:text\/javascript|application\/javascript|module)(?:["'\s>;]|$))[^"'\s>]+/i;
+const HEAD_OPEN_RE = /<head(\s[^>]*)?>/i;
+const HEAD_SECTION_RE = /<head(?:\s[^>]*)?>[\s\S]*?<\/head>/i;
+const CSP_META_RE = /<meta\s[^>]*http-equiv=["']?Content-Security-Policy["']?[^>]*>/i;
 
 export function inlineScriptHashes(html: string): string[] {
   const hashes = new Set<string>();
@@ -15,8 +18,19 @@ export function inlineScriptHashes(html: string): string[] {
   return [...hashes];
 }
 
+export function hasHeadCspMeta(html: string): boolean {
+  const head = HEAD_SECTION_RE.exec(html)?.[0];
+  return head ? CSP_META_RE.test(head) : false;
+}
+
 export function addCspMeta(html: string): string {
-  if (html.includes('http-equiv="Content-Security-Policy"')) return html;
+  if (hasHeadCspMeta(html)) return html;
+  if (!HEAD_OPEN_RE.test(html)) {
+    throw new Error("Cannot inject CSP meta tag: missing <head> element");
+  }
   const policy = ["script-src 'self'", ...inlineScriptHashes(html)].join(" ");
-  return html.replace(/<head(\s[^>]*)?>/i, (head) => `${head}<meta http-equiv="Content-Security-Policy" content="${policy}"/>`);
+  return html.replace(
+    HEAD_OPEN_RE,
+    (head) => `${head}<meta http-equiv="Content-Security-Policy" content="${policy}"/>`
+  );
 }
