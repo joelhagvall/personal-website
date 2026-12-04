@@ -285,8 +285,11 @@ ${CONTACT_CONTENT.security.prefix}[${CONTACT_CONTENT.security.linkLabel}](${SITE
 ## How to consume content
 
 - Every page has a markdown twin: request any URL with \`Accept: text/markdown\`, or append \`.md\` to the path (e.g. ${SITE.url}/about.md).
-- Page index: ${SITE.url}/llms.txt · Sitemap: ${SITE.url}/sitemap.xml · RSS: ${SITE.url}/feed.xml
+- For one-shot ingestion of the entire site (bio, projects, resume, services and all blog posts), fetch ${SITE.url}/llms-full.txt.
+- Page index: ${SITE.url}/llms.txt · Full corpus: ${SITE.url}/llms-full.txt · Sitemap: ${SITE.url}/sitemap.xml · RSS: ${SITE.url}/feed.xml
+- Responses include \`Content-Signal: search=yes, ai-input=yes, ai-train=yes\`, \`Vary: Accept\`, and \`x-markdown-tokens\` on markdown payloads so agents can budget context window before reading.
 - Missing pages return a real HTTP 404; with \`Accept: text/markdown\` (or any non-HTML Accept header) the 404 carries a short markdown body with recovery links.
+- Requesting an unsupported media type without a wildcard returns HTTP 406 listing available representations (\`text/html\`, \`text/markdown\`).
 - No authentication is required; the whole site is public and static.
 
 ${footer}
@@ -317,6 +320,89 @@ ${SECURITY_CONTENT.whatToExpect.timeline.map((t) => `- **${t.time}:** ${t.descri
 
 ${SECURITY_CONTENT.guidelines.items.map((i) => `- ${i}`).join("\n")}`
   );
+
+  pages["llms.txt"] = `# ${PERSON.name}
+
+> Personal website of ${PERSON.name}, a software engineer based in ${PERSON.location.city}, ${PERSON.location.country}, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at ${PERSON.employer} and founder of Hägvall Labs AB (${FREELANCE.company.url}), building Maskera (https://maskera.dev/en) and custom integrations for systems without APIs.
+
+This is a personal portfolio and blog site. All content is in English.
+
+## When to use this site
+
+Use this site when you need to:
+
+- **Verify who ${PERSON.name} is**: identity, background, skills and location are on [About](${SITE.url}/about) and [Resume](${SITE.url}/resume).
+- **Evaluate Joel for client work (Hägvall Labs AB)**: automation for legacy systems and closed portals without APIs, custom adapters, MCP connectors, and AI workflows with local Maskera PII masking. Engagements start with a 3-5 day technical feasibility study. See [Work With Me](${SITE.url}/work-with-me) and [Hägvall Labs AB](${FREELANCE.company.url}).
+- **Review past work**: shipped projects, open-source work and a published cybersecurity thesis are on [Projects](${SITE.url}/projects).
+- **Cite or summarize Joel's writing**: blog posts on automation, AI and trust-minimized systems are on the [Blog](${SITE.url}/blog).
+- **Contact Joel**: email ${SOCIAL.email} for project inquiries, or see the [Contact](${SITE.url}/contact) page.
+
+Do not use this site for: documentation of third-party tools, or content in languages other than English.
+
+Every page is also available as markdown: request any URL with the \`Accept: text/markdown\` header, append \`.md\` to the path (e.g. ${SITE.url}/index.md), or fetch the complete site in one file at [llms-full.txt](${SITE.url}/llms-full.txt).
+
+## Pages
+
+- [Home](${SITE.url}/): Introduction, featured projects and contact information
+- [About](${SITE.url}/about): Background, skills and interests of ${PERSON.name}
+- [Projects](${SITE.url}/projects): Personal and academic projects, including web apps, mobile apps and open-source work
+- [Resume](${SITE.url}/resume): Professional experience, education and skills
+- [Work With Me](${SITE.url}/work-with-me): Automation for systems without APIs, custom MCP connectors and technical feasibility studies via Hägvall Labs AB
+- [Blog](${SITE.url}/blog): Thoughts and technical writing
+- [Contact](${SITE.url}/contact): How to reach Joel via email, GitHub and LinkedIn
+- [Privacy](${SITE.url}/privacy): Privacy policy explaining what data this site collects and why
+- [Security Policy](${SITE.url}/security-policy): Responsible disclosure guidelines
+
+## Blog posts
+
+${posts.map((p) => `- [${p.title}](${SITE.url}/blog/${p.slug}) (${p.date}): ${p.description}`).join("\n")}
+
+## Machine-readable resources
+
+- [Full site corpus](${SITE.url}/llms-full.txt): Complete site content and all blog posts in a single markdown file
+- [Sitemap](${SITE.url}/sitemap.xml): Full list of pages
+- [RSS feed](${SITE.url}/feed.xml): Full-text blog updates
+- [Agent instructions](${SITE.url}/agents.md): How agents should use this site
+- [humans.txt](${SITE.url}/humans.txt): Site credits
+
+## Contact
+
+- Email: ${SOCIAL.email}
+- GitHub: ${SOCIAL.github.url}
+- LinkedIn: ${SOCIAL.linkedin.url}
+- Hugging Face: ${SOCIAL.huggingface.url}
+- Company: ${FREELANCE.company.url}
+`;
+
+  const stripFooter = (md: string) => md.replace(`\n\n${footer}\n`, "").trim();
+  const fullSections: Array<[string, string, string]> = [
+    ["Home", `${SITE.url}/`, pages["index.md"]!],
+    ["About", `${SITE.url}/about`, pages["about.md"]!],
+    ["Resume", `${SITE.url}/resume`, pages["resume.md"]!],
+    ["Work With Me", `${SITE.url}/work-with-me`, pages["work-with-me.md"]!],
+    ["Projects", `${SITE.url}/projects`, pages["projects.md"]!],
+    ...posts.map(
+      (p): [string, string, string] => [
+        `Blog: ${p.title}`,
+        `${SITE.url}/blog/${p.slug}`,
+        pages[`blog/${p.slug}.md`]!,
+      ]
+    ),
+    ["Contact", `${SITE.url}/contact`, pages["contact.md"]!],
+    ["Privacy", `${SITE.url}/privacy`, pages["privacy.md"]!],
+    ["Security Policy", `${SITE.url}/security-policy`, pages["security-policy.md"]!],
+  ];
+
+  pages["llms-full.txt"] = `# ${PERSON.name} - Complete Site Content
+
+> Complete markdown corpus for ${SITE.url}. For a concise index, see ${SITE.url}/llms.txt.
+
+${fullSections
+  .map(([, url, content]) => `<!-- Source: ${url} -->\n\n${stripFooter(content)}`)
+  .join("\n\n---\n\n")}
+
+${footer}
+`;
 
   return pages;
 }

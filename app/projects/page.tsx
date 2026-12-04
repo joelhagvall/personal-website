@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectsHeader } from "@/components/ProjectsHeader";
 import { PROJECTS_CONTENT } from "@/data/content";
 import { getProjectsWithStats } from "@/lib/projects";
-import { createProjectJsonLd } from "@/lib/seo";
+import { createProjectJsonLd, createProjectsCollectionJsonLd } from "@/lib/seo";
 
 export default async function Projects() {
   const projectsWithStats = await getProjectsWithStats();
@@ -19,7 +19,7 @@ export default async function Projects() {
     (project) => project.prominence === "earlier"
   );
 
-  // Generate JSON-LD for each project
+  // Generate JSON-LD for each project and the collection list
   const projectSchemas = projectsWithStats.map((project) =>
     createProjectJsonLd({
       name: project.title,
@@ -29,9 +29,16 @@ export default async function Projects() {
       ...(project.demoUrl ? { demoUrl: project.demoUrl } : {}),
     })
   );
+  const collectionSchema = createProjectsCollectionJsonLd(
+    projectSchemas.map((schema) => ({ name: schema.name, url: schema.url }))
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
       {projectSchemas.map((schema, index) => (
         <script
           key={index}

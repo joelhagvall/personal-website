@@ -20,8 +20,17 @@ function blogLastmods() {
 module.exports = {
   siteUrl: 'https://joelhagvall.com',
   generateRobotsTxt: true,
+  robotsTxtOptions: {
+    policies: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
+    additionalSitemaps: [],
+  },
   sitemapSize: 7000,
-  exclude: ['/opengraph-image'],
+  exclude: ['/opengraph-image', '/llms-full.txt', '/a8c4e91f7b2d4063a5f19e3c8d4b72e6.txt'],
   transform: async (config, loc) => {
     const lastmods = blogLastmods();
     const latestPost = Object.values(lastmods).sort().at(-1);

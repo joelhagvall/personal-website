@@ -1,12 +1,12 @@
 /**
  * Generates markdown versions of every page for AI agents.
  *
- * Served via Accept: text/markdown content negotiation (see the routes in
- * vercel.json) and directly at /<page>.md. Written to public/ (committed, so
- * `next build` copies them into out/) and mirrored into out/ when it exists
+ * Served via Accept: text/markdown content negotiation (see scripts/site-http.ts
+ * and worker/index.ts) and directly at /<page>.md. Written to public/ (committed,
+ * so `next build` copies them into out/) and mirrored into out/ when it exists
  * so the current build ships fresh copies.
  *
- * Also emits 404.md, which vercel.json serves with HTTP 404 to agents that
+ * Also emits 404.md, which the Worker serves with HTTP 404 to agents that
  * request a missing path with Accept: text/markdown (or any non-HTML Accept).
  */
 

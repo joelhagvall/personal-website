@@ -18,7 +18,7 @@ Built with Next.js 16, React 19, and TypeScript, exported as a static site. I we
 
 ## Markdown for agents
 
-Every page also exists as plain markdown for AI agents and other non-browser clients. `scripts/generate-markdown.ts` writes a `.md` version of each page into `public/` after every build, and `vercel.json` serves it when a request comes in with `Accept: text/markdown`. The same files are reachable directly, for example `/about.md`. Missing paths get a short `404.md` with a real HTTP 404. There is also `/llms.txt` and `/agents.md` as entry points.
+Every page also exists as plain markdown for AI agents and other non-browser clients. `scripts/generate-markdown.ts` writes a `.md` version of each page into `public/` after every build, and the Cloudflare Worker (`worker/index.ts`, `scripts/site-http.ts`) serves it when a request comes in with `Accept: text/markdown`. The same files are reachable directly, for example `/about.md`. Missing paths get a short `404.md` with a real HTTP 404. There is also `/llms.txt` and `/agents.md` as entry points.
 
 ## Running Locally
 
@@ -41,10 +41,12 @@ The GitHub contribution graph on the home page uses the GitHub API. Set `GITHUB_
 | `bun run lighthouse` | Lighthouse CI (desktop), `lighthouse:mobile` for mobile |
 | `bun run a11y` | pa11y accessibility checks |
 | `bun run audit` | Lighthouse and pa11y against the built site in one go |
+| `bun run serve:prod` | Run the Cloudflare Worker locally against `out/` |
+| `bun run deploy` | Deploy the Worker and static assets to Cloudflare |
 
 ## Deployment
 
-Hosted on Vercel. Routing and security headers live in `vercel.json`.
+Hosted on Cloudflare Workers (`wrangler.jsonc`). Routing, content negotiation, and security headers live in `worker/index.ts` and `scripts/site-http.ts`.
 
 ## License
 

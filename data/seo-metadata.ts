@@ -54,6 +54,17 @@ export const PAGE_METADATA = {
     title: SITE.title,
     description: PERSON.description,
     metadataBase: new URL(SITE.url),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     icons: {
       icon: [
         { url: "/favicon_round.png", type: "image/png" },
@@ -171,6 +182,18 @@ export const PAGE_METADATA = {
     alternates: createAlternates("/blog"),
     get openGraph() {
       return createOpenGraph(this.title as string, this.description as string, "/blog");
+    },
+    get twitter() {
+      return createTwitter(this.title as string, this.description as string);
+    },
+  } satisfies Metadata,
+
+  securityPolicy: {
+    title: createPageTitle("Security Policy", "Responsible Disclosure"),
+    description: `How to report a security issue on ${PERSON.name}'s website, what to include in the report and how responsible disclosure works here.`,
+    alternates: createAlternates("/security-policy"),
+    get openGraph() {
+      return createOpenGraph(this.title as string, this.description as string, "/security-policy");
     },
     get twitter() {
       return createTwitter(this.title as string, this.description as string);

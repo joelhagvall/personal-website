@@ -1,5 +1,5 @@
 // Adds a per-page CSP meta tag that allows only the inline scripts the build itself wrote.
-// The static export has no nonces, so the vercel.json header has to allow inline scripts.
+// The static export has no nonces, so the Worker CSP header has to allow inline scripts.
 // This meta policy is enforced on top of it and narrows inline scripts to these hashes.
 import { createHash } from "crypto";
 

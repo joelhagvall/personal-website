@@ -16,7 +16,7 @@ export default [
     rules: { 'local/ui-patterns': 'error' },
   },
   {
-    ignores: ['node_modules', '.next', '.vercel', 'dist', 'build', 'out', '**/*.config.*'],
+    ignores: ['node_modules', '.next', '.vercel', '.wrangler', 'dist', 'build', 'out', '**/*.config.*'],
   },
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
@@ -35,6 +35,10 @@ export default [
         document: 'readonly',
         navigator: 'readonly',
         fetch: 'readonly',
+        Headers: 'readonly',
+        Request: 'readonly',
+        Response: 'readonly',
+        TextEncoder: 'readonly',
         URL: 'readonly',
         setTimeout: 'readonly',
         clearTimeout: 'readonly',

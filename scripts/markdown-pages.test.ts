@@ -1,8 +1,14 @@
+import fs from "fs";
+import path from "path";
 import { SITE } from "@/data/site";
 import { buildPages } from "./markdown-pages";
 
 describe("buildPages", () => {
   const pages = buildPages();
+  const blogSlugs = fs
+    .readdirSync(path.join(process.cwd(), "content/blog"))
+    .filter((f) => f.endsWith(".mdx"))
+    .map((f) => f.replace(/\.mdx$/, ""));
 
   it("emits a short markdown 404 page with recovery links", () => {
     const md = pages["404.md"];
@@ -16,15 +22,32 @@ describe("buildPages", () => {
     expect(md).toContain(`](${SITE.url}/agents.md)`);
   });
 
-  it("tells agents how 404s behave in agents.md", () => {
+  it("tells agents how 404s, llms-full.txt, and headers behave in agents.md", () => {
     expect(pages["agents.md"]).toContain("Missing pages return a real HTTP 404");
     expect(pages["agents.md"]).toContain("Accept: text/markdown");
+    expect(pages["agents.md"]).toContain(`${SITE.url}/llms-full.txt`);
+    expect(pages["agents.md"]).toContain("Content-Signal");
   });
 
-  it("still emits the core page twins", () => {
-    for (const p of ["index.md", "about.md", "projects.md", "blog.md", "contact.md", "llms.txt"]) {
-      if (p === "llms.txt") continue; // generated elsewhere
+  it("emits all core page twins plus llms.txt and llms-full.txt", () => {
+    for (const p of [
+      "index.md",
+      "about.md",
+      "projects.md",
+      "blog.md",
+      "contact.md",
+      "llms.txt",
+      "llms-full.txt",
+    ]) {
       expect(pages[p]).toMatch(/^# /);
+    }
+  });
+
+  it("includes every blog post in llms.txt and llms-full.txt so the index never drifts", () => {
+    expect(blogSlugs.length).toBeGreaterThan(0);
+    for (const slug of blogSlugs) {
+      expect(pages["llms.txt"]).toContain(`${SITE.url}/blog/${slug}`);
+      expect(pages["llms-full.txt"]).toContain(`<!-- Source: ${SITE.url}/blog/${slug} -->`);
     }
   });
 
@@ -44,7 +67,7 @@ describe("buildPages", () => {
 
     for (const [name, content] of Object.entries(pages)) {
       expect(content).not.toContain(`${SITE.url}https://`);
-      if (!name.startsWith("blog/")) {
+      if (!name.startsWith("blog/") && name !== "llms-full.txt") {
         expect(content).not.toMatch(/[\u2013\u2014]/);
       }
     }

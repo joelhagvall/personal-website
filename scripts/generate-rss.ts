@@ -12,6 +12,8 @@ interface PostMeta {
   title: string;
   date: string;
   description: string;
+  tags: string[];
+  body: string;
 }
 
 function getAllPosts(): PostMeta[] {
@@ -25,13 +27,15 @@ function getAllPosts(): PostMeta[] {
     const slug = filename.replace(/\.mdx$/, "");
     const filePath = path.join(BLOG_DIR, filename);
     const fileContent = fs.readFileSync(filePath, "utf-8");
-    const { data } = matter(fileContent);
+    const { data, content } = matter(fileContent);
 
     return {
       slug,
       title: (data["title"] as string) ?? "Untitled",
       date: (data["date"] as string) ?? "",
       description: (data["description"] as string) ?? "",
+      tags: (data["tags"] as string[]) ?? [],
+      body: content.trim(),
     };
   });
 
@@ -49,28 +53,37 @@ function escapeXml(str: string): string {
     .replace(/'/g, "&apos;");
 }
 
+function escapeCdata(str: string): string {
+  return str.replace(/]]>/g, "]]]]><![CDATA[>");
+}
+
 function generateRssFeed(): string {
   const posts = getAllPosts();
   const lastBuildDate = new Date().toUTCString();
 
   const items = posts
-    .map(
-      (post) => `    <item>
+    .map((post) => {
+      const categories = post.tags
+        .map((tag) => `      <category>${escapeXml(tag)}</category>`)
+        .join("\n");
+      return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${SITE_URL}/blog/${post.slug}</link>
       <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
+      <dc:creator>Joel Hägvall</dc:creator>
       <description>${escapeXml(post.description)}</description>
+      <content:encoded><![CDATA[${escapeCdata(post.body)}]]></content:encoded>${categories ? `\n${categories}` : ""}
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-    </item>`
-    )
+    </item>`;
+    })
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Joel Hägvall - Blog</title>
     <link>${SITE_URL}/blog</link>
-    <description>Blog posts by Joel Hägvall</description>
+    <description>Posts by Joel Hägvall on automation, AI, firmware and building software.</description>
     <language>en</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>

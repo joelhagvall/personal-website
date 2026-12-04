@@ -16,7 +16,7 @@ Use this site when you need to:
 
 Do not use this site for: documentation of third-party tools, or content in languages other than English.
 
-Every page is also available as markdown: request any URL with the `Accept: text/markdown` header, or append `.md` to the path (e.g. https://joelhagvall.com/index.md).
+Every page is also available as markdown: request any URL with the `Accept: text/markdown` header, append `.md` to the path (e.g. https://joelhagvall.com/index.md), or fetch the complete site in one file at [llms-full.txt](https://joelhagvall.com/llms-full.txt).
 
 ## Pages
 
@@ -32,13 +32,16 @@ Every page is also available as markdown: request any URL with the `Accept: text
 
 ## Blog posts
 
-- [Automate Everything Possible](https://joelhagvall.com/blog/automate-everything): On automating workflows with AI and removing glue work, blockers and manual processes
-- [Stripping Away the Noise](https://joelhagvall.com/blog/noise): On building transparent, trust-minimized systems like verifiable voting, open financial infrastructure and decentralized energy
+- [Letting Agents Ship Firmware](https://joelhagvall.com/blog/agents-ship-firmware) (2026-11-10): How I let AI agents build, flash and test a touch panel in my bookshelf without me watching.
+- [Off My High Horse](https://joelhagvall.com/blog/off-my-high-horse) (2026-10-25): I've stopped trying to compete with AI. It's a relief.
+- [Automate Everything Possible](https://joelhagvall.com/blog/automate-everything) (2026-08-17): You have no excuses anymore. Not with AI. Not with anything.
+- [Stripping Away the Noise](https://joelhagvall.com/blog/noise) (2026-01-05): Cutting through what doesn't hold.
 
 ## Machine-readable resources
 
+- [Full site corpus](https://joelhagvall.com/llms-full.txt): Complete site content and all blog posts in a single markdown file
 - [Sitemap](https://joelhagvall.com/sitemap.xml): Full list of pages
-- [RSS feed](https://joelhagvall.com/feed.xml): Blog updates
+- [RSS feed](https://joelhagvall.com/feed.xml): Full-text blog updates
 - [Agent instructions](https://joelhagvall.com/agents.md): How agents should use this site
 - [humans.txt](https://joelhagvall.com/humans.txt): Site credits
 
@@ -47,3 +50,5 @@ Every page is also available as markdown: request any URL with the `Accept: text
 - Email: work@joelhagvall.com
 - GitHub: https://github.com/joelhagvall
 - LinkedIn: https://www.linkedin.com/in/joel-h%C3%A4gvall-810601147/
+- Hugging Face: https://huggingface.co/joelhagvall
+- Company: https://hagvall-labs.com/en

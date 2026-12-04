@@ -18,8 +18,11 @@
 ## How to consume content
 
 - Every page has a markdown twin: request any URL with `Accept: text/markdown`, or append `.md` to the path (e.g. https://joelhagvall.com/about.md).
-- Page index: https://joelhagvall.com/llms.txt · Sitemap: https://joelhagvall.com/sitemap.xml · RSS: https://joelhagvall.com/feed.xml
+- For one-shot ingestion of the entire site (bio, projects, resume, services and all blog posts), fetch https://joelhagvall.com/llms-full.txt.
+- Page index: https://joelhagvall.com/llms.txt · Full corpus: https://joelhagvall.com/llms-full.txt · Sitemap: https://joelhagvall.com/sitemap.xml · RSS: https://joelhagvall.com/feed.xml
+- Responses include `Content-Signal: search=yes, ai-input=yes, ai-train=yes`, `Vary: Accept`, and `x-markdown-tokens` on markdown payloads so agents can budget context window before reading.
 - Missing pages return a real HTTP 404; with `Accept: text/markdown` (or any non-HTML Accept header) the 404 carries a short markdown body with recovery links.
+- Requesting an unsupported media type without a wildcard returns HTTP 406 listing available representations (`text/html`, `text/markdown`).
 - No authentication is required; the whole site is public and static.
 
 ---

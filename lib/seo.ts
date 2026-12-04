@@ -4,10 +4,22 @@
  */
 
 import { FREELANCE } from "@/data/freelance";
+import type { Publication } from "@/data/publications";
 import { OG_IMAGE, PERSON, SITE, SOCIAL, SKILLS } from "@/data/site";
 
 export const PERSON_ID = `${SITE.url}/#person`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
+export const ORGANIZATION_ID = "https://hagvall-labs.com/#organization";
+export const MASKERA_URL = "https://maskera.dev/en";
+
+const EXTRA_KNOWS_ABOUT = [
+  "Workflow Automation",
+  "AI Agents",
+  "Model Context Protocol (MCP)",
+  "PII Redaction",
+  "Cloudflare Workers",
+  "System Integrations",
+] as const;
 
 const personRef = {
   "@type": "Person",
@@ -24,17 +36,45 @@ const personEntity = {
   description: PERSON.description,
   jobTitle: PERSON.jobTitle,
   url: SITE.url,
+  mainEntityOfPage: `${SITE.url}/about`,
   image: `${SITE.url}${PERSON.avatar}`,
   email: `mailto:${SOCIAL.email}`,
-  sameAs: [SOCIAL.linkedin.url, SOCIAL.github.url, SOCIAL.huggingface.url],
+  nationality: {
+    "@type": "Country",
+    name: PERSON.location.country,
+  },
+  knowsLanguage: ["en", "sv"],
+  sameAs: [
+    SOCIAL.linkedin.url,
+    SOCIAL.github.url,
+    SOCIAL.huggingface.url,
+    FREELANCE.company.url,
+    MASKERA_URL,
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: PERSON.location.city,
     addressCountry: PERSON.location.countryCode,
   },
-  worksFor: { "@type": "Organization", name: PERSON.employer },
-  alumniOf: { "@type": "CollegeOrUniversity", name: PERSON.almaMater },
-  knowsAbout: [...SKILLS],
+  worksFor: [
+    {
+      "@type": "Organization",
+      name: PERSON.employer,
+      url: "https://www.scania.com",
+    },
+    {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: FREELANCE.company.name,
+      url: FREELANCE.company.url,
+    },
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: PERSON.almaMater,
+    url: "https://www.su.se/english/",
+  },
+  knowsAbout: [...SKILLS, ...EXTRA_KNOWS_ABOUT],
 } as const;
 
 export const personJsonLd = {
@@ -62,6 +102,15 @@ export const profilePageJsonLd = {
   mainEntity: personEntity,
 } as const;
 
+export const resumePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: `Resume - ${PERSON.name}`,
+  url: `${SITE.url}/resume`,
+  isPartOf: { "@id": WEBSITE_ID },
+  mainEntity: personEntity,
+} as const;
+
 export const contactPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
@@ -82,7 +131,7 @@ export const freelanceServiceJsonLd = {
   availableChannel: {
     "@type": "ServiceChannel",
     serviceUrl: `${SITE.url}/work-with-me`,
-    availableLanguage: ["English"],
+    availableLanguage: ["English", "Swedish"],
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -142,6 +191,8 @@ const PROGRAMMING_LANGUAGES = new Set([
   "PHP",
   "C#",
   "SQL",
+  "C++",
+  "Rust",
 ]);
 
 // Projects with a public repo are SoftwareSourceCode, the rest CreativeWork
@@ -170,6 +221,66 @@ export function createProjectJsonLd(project: {
   };
 }
 
+export function createProjectsCollectionJsonLd(
+  projects: readonly { name: string; url: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `Projects - ${PERSON.name}`,
+    url: `${SITE.url}/projects`,
+    isPartOf: { "@id": WEBSITE_ID },
+    author: personRef,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.name,
+        url: project.url,
+      })),
+    },
+  };
+}
+
+export function createScholarlyArticleJsonLd(pub: Publication) {
+  const pdfUrl = `${SITE.url}${pub.pdfUrl}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    headline: pub.title,
+    abstract: pub.description,
+    datePublished: String(pub.year),
+    identifier: pub.urn,
+    url: pdfUrl,
+    sameAs: pub.urnUrl,
+    inLanguage: SITE.language,
+    author: personRef,
+    publisher: {
+      "@type": "CollegeOrUniversity",
+      name: PERSON.almaMater,
+      url: "https://www.su.se/english/",
+    },
+    encoding: {
+      "@type": "MediaObject",
+      contentUrl: pdfUrl,
+      encodingFormat: "application/pdf",
+    },
+  };
+}
+
+export function countMarkdownWords(markdown: string): number {
+  const plain = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*_~|]/g, " ")
+    .trim();
+  if (!plain) return 0;
+  return plain.split(/\s+/).length;
+}
+
 export function blogPostingJsonLd(post: {
   slug: string;
   title: string;
@@ -177,8 +288,12 @@ export function blogPostingJsonLd(post: {
   date: string;
   updated?: string;
   tags: string[];
+  content?: string;
 }) {
   const url = `${SITE.url}/blog/${post.slug}`;
+  const wordCount = post.content ? countMarkdownWords(post.content) : 0;
+  const readingMinutes = wordCount > 0 ? Math.max(1, Math.ceil(wordCount / 220)) : 0;
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -187,6 +302,21 @@ export function blogPostingJsonLd(post: {
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     keywords: post.tags,
+    ...(post.tags[0] ? { articleSection: post.tags[0] } : {}),
+    ...(post.tags.length > 0
+      ? {
+          about: post.tags.map((tag) => ({
+            "@type": "Thing",
+            name: tag,
+          })),
+        }
+      : {}),
+    ...(wordCount > 0
+      ? {
+          wordCount,
+          timeRequired: `PT${readingMinutes}M`,
+        }
+      : {}),
     url,
     mainEntityOfPage: {
       "@type": "WebPage",

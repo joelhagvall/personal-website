@@ -1,0 +1,674 @@
+# Joel Hägvall - Complete Site Content
+
+> Complete markdown corpus for https://joelhagvall.com. For a concise index, see https://joelhagvall.com/llms.txt.
+
+<!-- Source: https://joelhagvall.com/ -->
+
+# Joel Hägvall - Software Engineer Based in Stockholm, Sweden
+
+> Software engineer based in Stockholm, Sweden, creator of Maskera and builder of TypeScript, React, .NET/C# and privacy-first AI products.
+
+I'm a software engineer building enterprise systems, developer tooling, workflow automation and privacy-focused AI products.
+
+## Work with me
+
+Through Hägvall Labs AB, I connect legacy business systems, closed customer portals and modern tools, automate manual copy-paste steps, and use AI where emails and documents need interpreting. See [Work With Me](https://joelhagvall.com/work-with-me) or email work@joelhagvall.com.
+
+## Featured project
+
+**[Maskera](https://maskera.dev/en)**: Local Swedish PII redaction before text reaches an LLM, with reversible placeholders restored in the reply. Combines deterministic rules with a 68 MB on-device Swedish NER model across npm packages, a local MCP server and CLI, and a browser extension. ([Source](https://github.com/joelhagvall/maskera))
+
+## Publications
+
+- **Analyzing Cybercrime Services and Trust Dynamics on the Dark Web: A Case Study of DarkDock Marketplace** (2024): Bachelor thesis written with a co-author, covering different aspects of cybercrime on the Tor network, published in 2024. [Publication record](https://su.diva-portal.org/smash/record.jsf?pid=diva2%3A1955538&dswid=-9467)
+
+## Latest from the blog
+
+- [Letting Agents Ship Firmware](https://joelhagvall.com/blog/agents-ship-firmware) (2026-11-10): How I let AI agents build, flash and test a touch panel in my bookshelf without me watching.
+- [Off My High Horse](https://joelhagvall.com/blog/off-my-high-horse) (2026-10-25): I've stopped trying to compete with AI. It's a relief.
+- [Automate Everything Possible](https://joelhagvall.com/blog/automate-everything) (2026-08-17): You have no excuses anymore. Not with AI. Not with anything.
+- [Stripping Away the Noise](https://joelhagvall.com/blog/noise) (2026-01-05): Cutting through what doesn't hold.
+
+## Tech stack
+
+Java, Blockchain, Web Development, Python, React, Next.js, Swift, SwiftUI, PHP, MySQL, Firebase, Flutter, Dart, TypeScript, JavaScript, C#, .NET, PySimpleGUI, PostgreSQL, Supabase, TanStack Query, TanStack Form
+
+## Pages
+
+- [About](https://joelhagvall.com/about): background, skills and interests
+- [Projects](https://joelhagvall.com/projects): personal and open-source work
+- [Resume](https://joelhagvall.com/resume): experience and education
+- [Work With Me](https://joelhagvall.com/work-with-me): freelance services
+- [Blog](https://joelhagvall.com/blog): thoughts and technical writing
+- [Contact](https://joelhagvall.com/contact): how to reach me
+- [Privacy](https://joelhagvall.com/privacy): privacy policy
+- [Security Policy](https://joelhagvall.com/security-policy): responsible disclosure
+
+---
+
+<!-- Source: https://joelhagvall.com/about -->
+
+# About Joel Hägvall
+
+> Software engineer based in Stockholm, Sweden, creator of Maskera and builder of TypeScript, React, .NET/C# and privacy-first AI products.
+
+I'm Joel Hägvall, 26 years old, born and raised in Stockholm. I've always liked figuring out how things work. These days that means workflows, systems and products. I studied Computer and Systems Sciences at Stockholm University and now build microservices, tooling and automated workflows at Scania.
+
+My way of working is simple: find every blocker and remove it. Most of a normal workday isn't hard problems, it's glue between systems, so I automate everything possible. At work, in my own projects, and for clients. I wrote more about that in [Automate Everything Possible](https://joelhagvall.com/blog/automate-everything).
+
+I also care a lot about privacy. Automating with AI means sending data somewhere, and a lot of that data should never leave your machine. That's why I built Maskera, which redacts Swedish personal data locally across npm packages, a local MCP server and a browser extension at [maskera.dev](https://maskera.dev/en).
+
+Next to my full-time job I'm the sole engineer at ResiliaAI, a pre-launch venture, and I build Maskera and take on client automation and AI SaaS work through my company [Hägvall Labs AB](https://hagvall-labs.com/en).
+
+I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.
+
+## Where I live
+
+Stockholm, Sweden. Born and raised.
+
+## Tech interests
+
+- Blockchain technology fascinates me: a distributed ledger combined with cryptography gives transparency, immutability and security, and smart contracts make transactions more error proof and public. I believe it can solve some of the big problems with managing and securing data.
+- The use of artificial intelligence, especially for health and optimizing mundane human tasks. AI agents are very fascinating.
+- Blind computing with multiple PETs (Privacy Enhancing Technologies) on private and sensitive data, especially while using AI.
+
+## Other interests
+
+- Physical fitness and working out.
+- Reading and learning new things through books and podcasts.
+- Investing in different markets and learning about the human psychology connected to it.
+- Using my time well: clear communication and short, focused meetings built on quality and respect.
+- Music and movies with a deeper meaning or story.
+
+---
+
+<!-- Source: https://joelhagvall.com/resume -->
+
+# Resume - Joel Hägvall
+
+> Software Engineer working across enterprise systems, developer tooling, workflow automation, AI products and local-first privacy technology.
+
+## Current Experience
+
+### Software Developer, Scania
+
+- Sep 2024 - Present
+
+Building and maintaining internal .NET/C# microservices, TypeScript/React tooling, integrations and automated workflows.
+
+### Founder & Maintainer, Maskera (Hägvall Labs AB)
+
+- Jun 2026 - Present
+- Live · Open source & browser extension
+- [maskera.dev](https://maskera.dev/en)
+
+Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot.
+
+### Sole Software Engineer, ResiliaAI
+
+- 2025 - Present
+- Part-time, pre-launch venture
+
+Building the pre-launch platform in a three-person team alongside full-time work at Scania.
+
+## Education
+
+B.Sc. in Computer and Systems Sciences, Stockholm University (2021 - 2024 · 180 ECTS)
+
+[Resume as PDF](https://joelhagvall.com/media/resume.pdf)
+
+---
+
+<!-- Source: https://joelhagvall.com/work-with-me -->
+
+# Automation for systems without ready-made integrations.
+
+> Through Hägvall Labs AB, I connect legacy business systems, closed customer portals and modern tools, automate manual copy-paste steps, and use AI where emails and documents need interpreting.
+
+- **Stack:** TypeScript, Python, React, Next.js, PostgreSQL, MCP, Maskera
+- **Who you work with:** Directly with me through Hägvall Labs AB: I take the call, investigate the systems and build the solution.
+- **First step:** Free initial call, followed by a fixed-price technical feasibility study in 3-5 business days.
+- **Security & GDPR:** Permissions, data handling and approval steps agreed up front, with Maskera locally before AI calls when needed.
+
+## What I build
+
+### Custom Integrations & Adapters
+
+Connect legacy business systems, closed portals and modern tools through available interfaces, exports or custom adapters where no connector exists.
+
+### Reverse Engineering & Web Automation
+
+When documentation or an API is missing, analyze web interfaces and network traffic within agreed access and turn manual portal steps into reliable code.
+
+### MCP Connectors & AI Workflows
+
+Expose internal systems safely to AI assistants via MCP, and use AI where emails, PDFs and free text need interpreting, backed by explicit rules.
+
+### Privacy-First AI & Product Delivery
+
+Place Maskera locally in front of LLM calls when personal data is involved, or ship focused full-stack TypeScript and React features with tests and handover.
+
+## How it holds up in production
+
+- A written feasibility assessment in 3-5 business days before committing to a full build: access, technical path, risks and maintenance needs.
+- Explicit rules govern checks and updates; uncertain AI output goes to a person for review.
+- Logs, validation and automated checks catch broken or changed interfaces early.
+- Clean documentation and handover so another engineer can take over, or ongoing maintenance if you prefer.
+
+## Hägvall Labs AB
+
+All client engagements run through my one-person Swedish company, Hägvall Labs AB. Read the deeper guides on connecting systems without an API and MCP integrations there.
+
+- [Hägvall Labs AB](https://hagvall-labs.com/en)
+- [Systems without an API](https://hagvall-labs.com/en/systems-without-api)
+- [MCP for business systems](https://hagvall-labs.com/en/mcp-integration)
+
+## From first call to production
+
+### 1. Feasibility study (3-5 days)
+
+Start with a free call. If it looks like a fit, a fixed-price feasibility study gives you a written assessment of access, risks and maintenance.
+
+### 2. Focused pilot
+
+If the study shows a practical way forward, I build and test a scoped pilot against real workflows and measurable goals. Or you can stop and keep the report.
+
+### 3. Production & handover
+
+After evaluating the pilot, put the integration into operation with logs, checks, full documentation and an optional maintenance plan.
+
+## Tell me about your systems
+
+Email work@joelhagvall.com with which systems you use and what you still do by hand, or book a free 30-minute call: https://calendly.com/joel-hagvall/30min
+
+---
+
+<!-- Source: https://joelhagvall.com/projects -->
+
+# Projects by Joel Hägvall
+
+> Personal and academic projects: web apps, mobile apps and open-source work.
+
+## Maskera
+
+Local redaction of Swedish personal data before it reaches an LLM, with reversible placeholders restored in the reply.
+
+- Status: Live · Open source · Browser extension
+- Technologies: TypeScript, ONNX, Transformers.js, WebGPU, MCP, Browser Extension, Hugging Face, PyTorch
+- Live: https://maskera.dev/en
+- Source: https://github.com/joelhagvall/maskera
+
+**Problem:** Pasting Swedish customer, patient or employee text into an LLM leaks personal data, and generic PII tools miss personnummer, addresses and lowercase names.
+
+**Built:**
+
+- Deterministic Swedish rules (@maskera/core) paired with a 68 MB q4 ONNX NER model running locally via Transformers.js (WebGPU or WASM).
+- Reversible placeholders such as [NAMN_1] restored locally in the model's answer, plus a clinical profile for medical text.
+- Three surfaces: MIT npm packages, a local MCP server, HTTP proxy and CLI (@maskera/mcp with PDF, DOCX and XLSX redaction), and a browser extension for Chrome, Edge and Firefox.
+
+**Proof:**
+
+- Independent benchmarks across four public Swedish corpora (SUC 3.0, SIC2, MultiCoNER v2, ai4privacy): 97.0% recall on names (92.8% lowercase), 97.3% on places and 95.2% on addresses, vs 72.3% names and 47.0% addresses for Presidio + Swedish spaCy. [Benchmarks](https://github.com/joelhagvall/maskera/blob/main/docs/BENCHMARKS.md) [Whitepaper](https://maskera.dev/whitepaper.pdf)
+- Open source since August 2026, built through Hägvall Labs AB, with a live web demo, browser extension (Maskera Pro and Team), npm packages, Hugging Face model and technical whitepaper. [maskera.dev](https://maskera.dev/en) [Browser extension](https://maskera.dev/en/services) [npm](https://www.npmjs.com/package/maskera) [Hugging Face](https://huggingface.co/joelhagvall/maskera-sv-ner) [Hägvall Labs AB](https://hagvall-labs.com/en)
+
+## Jarvis Panel
+
+A 7-inch touch screen in my bookshelf with its own voice assistant. Say "Hey Jarvis" and it books the laundry room, adds events to my iCloud calendar and plays music, and at a glance it shows the metro, the weather and what is going on at home.
+
+- Status: Runs at home daily · Open source
+- Technologies: ESP32-P4, C++, ESPHome, LVGL, Python, Home Assistant, Claude, Raspberry Pi
+- Source: https://github.com/joelhagvall/jarvis-panel
+
+**Problem:** I wanted a screen at home as fast as the one in a Tesla, that I can talk to, without a Big Tech speaker or trackers. My laundry room and gym booking sites have no open API.
+
+**Built:**
+
+- Hardware: an off-the-shelf Waveshare ESP32-P4 7-inch touch board. [Waveshare ESP32-P4-WIFI6-Touch-LCD-7B](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7b.htm)
+- Firmware and UI: C++ with ESPHome and LVGL, with the wake word running locally on the screen.
+- Server: a Home Assistant integration and Python on a Raspberry Pi 5, where a Claude agent has tools for the calendar, the laundry room, SL, the weather and Spotify.
+- No ports open to the internet.
+
+**Proof:**
+
+- Album cover when skipping with the panel's buttons: 3 s to under 0.15 s, measured on the screen.
+- Boot: 10.2 s to 7.7 s.
+- AI agents flash every build and test it on the real hardware: they tap the screen over Wi-Fi, take screenshots and stop a build that got slower.
+- 1,100+ automated tests run before every install.
+
+## Data Wipe Mailer
+
+A privacy-focused web app that helps Swedish citizens send General Data Protection Regulation (GDPR) Article 17 deletion requests.
+
+- Technologies: TypeScript, Next.js, Tailwind CSS, shadcn/ui
+- Live: https://data-wipe-mailer.vercel.app
+- Source: https://github.com/joelhagvall/data-wipe-mailer
+
+**Problem:** Getting removed from data brokers means finding each site's process and writing the same request over and over.
+
+**Built:**
+
+- A client-side Next.js app that prepares a GDPR Article 17 request for each data broker.
+- Personal data stays in the browser and is never sent to a server.
+
+**Proof:**
+
+- LinkedIn launch post: 200,000+ views, 2,300+ reactions, 168 comments. [LinkedIn](https://www.linkedin.com/posts/joel-h%C3%A4gvall-810601147_sweden-is-one-of-the-few-countries-where-activity-7393215112825892864-88Yf?utm_source=share&utm_medium=member_desktop&rcm=ACoAACOBw0wBEi2wQSiatRzxAKJ2zpXZfInx2iI)
+- DFRI, the Swedish digital rights nonprofit, links to it in its privacy guide. [DFRI](https://www.dfri.se/sv/engagera-dig/hur-tar-jag-bort/)
+- Reddit users tried it and called it useful. One got several automated replies within three minutes. [Reddit](https://www.reddit.com/r/sweden/comments/1qqd4jp/hur_jag_raderade_mig_fr%C3%A5n_sidor_som_ratsit_mrkoll/)
+- Another Reddit user shared it on their own as a reminder to clean up people-search sites. [Reddit](https://www.reddit.com/r/sweden/comments/1vomcas/v%C3%A4nlig_p%C3%A5minnelse_s%C3%A5_g%C3%B6r_du_f%C3%B6r_att_radera_din/)
+
+## Under Stockholm
+
+The whole Stockholm metro in the browser: walk the platforms and ride the trains through all 100 stations.
+
+- Status: Live · Open source
+- Technologies: TypeScript, three.js, Rapier, WebGL, Vite, Bun
+- Live: https://understockholm.com
+- Source: https://github.com/joelhagvall/under-stockholm
+
+**Problem:** A metro you can explore in the browser has to feel like the real one, be shared between visitors and still load fast on a phone.
+
+**Built:**
+
+- TypeScript, three.js and Rapier, no game engine.
+- Stations, textures and sounds are generated.
+- Trains follow a shared timetable or SL's live metro data.
+
+**Proof:**
+
+- Playable at understockholm.com, source code public on GitHub. [Under Stockholm](https://understockholm.com) [GitHub](https://github.com/joelhagvall/under-stockholm)
+- Presented live on stage at Claude Founder House Stockholm, Anthropic's event for 350+ founders and builders, in October 2026. [Anthropic](https://www.anthropic.com/events/claude-founder-house-stockholm) [LinkedIn](https://www.linkedin.com/posts/chiaramassironi_last-wednesday-we-welcomed-over-350-founders-ugcPost-7518616074645504000-G5nH/)
+- Covered by Feber, a Swedish tech news site, as a simulator where you ride along or drive the train. [Feber](https://feber.se/spel/utforska-stockholms-tunnelbana-i-webbsimulator/496748/)
+- Reddit launch post in r/tunnelbana: 85,000+ views, 440+ upvotes, 60+ comments. [Reddit](https://www.reddit.com/r/tunnelbana/comments/1wsdlik/under_stockholm_hela_tunnelbanan_i_webbl%C3%A4saren/)
+- LinkedIn launch post: 81,000+ impressions, 990+ reactions, 110+ comments. [LinkedIn](https://www.linkedin.com/posts/joel-h%C3%A4gvall-810601147_nu-kan-man-%C3%A5ka-hela-stockholms-tunnelbana-ugcPost-7511337127058690048-Tqy8/)
+
+## ResiliaAI
+
+An AI-powered resilience and crisis preparedness platform for housing associations and organizations.
+
+- Status: Part-time, pre-launch venture
+- Technologies: React, TypeScript, TanStack, Supabase, PostgreSQL, Vercel AI SDK, OpenRouter, Berget AI, Hugging Face, RAG, AI Agents
+
+**Problem:** A three-person venture needed one engineer to turn the product concept into a testable pre-launch platform.
+
+**Built:**
+
+- The React and TypeScript product, APIs and PostgreSQL data layer.
+- AI orchestration and workflow automation.
+- Tests, continuous integration, delivery and hosted development environments.
+
+**Proof:**
+
+- Sole engineer, from product decisions to implementation and release preparation.
+
+## J.A.R.V.I.S
+
+A private macOS assistant that connects local AI with personal notes, tools, and everyday workflows.
+
+- Technologies: SwiftUI, Ollama, MCP
+- Source: https://github.com/joelhagvall/jarvis-chat
+
+**Problem:** Personal notes and everyday tools live in separate apps. A cloud assistant would also expose private context.
+
+**Built:**
+
+- I built the app with SwiftUI, Ollama, and Model Context Protocol servers for iCloud Notes and Stockholm public transit.
+
+**Proof:**
+
+- The working macOS app reads notes and calls tools without cloud model dependencies. [GitHub](https://github.com/joelhagvall/jarvis-chat)
+
+## Tor Onion Site Scraper
+
+A Python crawler and analysis pipeline developed for my bachelor thesis at Stockholm University.
+
+- Technologies: Python, Tor, matplotlib, pandas, beautifulsoup
+- Source: https://github.com/joelhagvall/tor-onion-site-scraper
+
+**Problem:** The thesis needed repeatable data collection from cybercrime services hosted on Tor onion sites.
+
+**Built:**
+
+- I built a crawler that retrieves pages, extracts structured data, exports CSV files, and supports analysis with pandas and matplotlib.
+
+**Proof:**
+
+- Stockholm University published the thesis, and the crawler source code is public. [DiVA](https://su.diva-portal.org/smash/record.jsf?pid=diva2%3A1955538) [GitHub](https://github.com/joelhagvall/tor-onion-site-scraper)
+
+## Carspotter
+
+A student-built social app where car enthusiasts can log sightings, map cars, earn achievements, and browse profiles.
+
+- Technologies: Flutter, Google Maps API, Plate Recognizer API, Firebase
+- Source: https://github.com/joelhagvall/PVT15-Project
+
+## Spotify Playlist Generator
+
+A Python desktop app that creates randomized playlists through the Spotify API.
+
+- Technologies: Python, PySimpleGUI, Spotify API
+- Source: https://github.com/joelhagvall/spotify-random-playlist-generator
+
+---
+
+<!-- Source: https://joelhagvall.com/blog/agents-ship-firmware -->
+
+# Letting Agents Ship Firmware
+
+> How I let AI agents build, flash and test a touch panel in my bookshelf without me watching.
+
+- Author: Joel Hägvall
+- Published: 2026-11-10
+- Tags: ai, automation, hardware
+
+There's a 7 inch touch screen in my bookshelf. It shows the metro, the weather, my calendar and a painting or a space photo behind it all. Say "Hey Jarvis" and it books the laundry room or adds something to my calendar.
+
+<img src="/media/agents-ship-firmware-panel.webp" alt="The panel's dashboard over a spiral galaxy: the clock, the weather, metro departures, and a blurred calendar and Jarvis chat" width="1024" height="600" />
+
+*The real panel this morning, captured pixel for pixel over Wi-Fi by the same tool the agents use. Calendar and chat blurred. Background: NGC 1300 by NASA, ESA and the Hubble Heritage Team (STScI/AURA).*
+
+I didn't write a single line of its code. Agents wrote all of it. And agents flash new firmware to it without asking me first.
+
+That only works because of the gates. This post is about them.
+
+## The panel, in one paragraph
+
+It's an ESP32-P4 board running ESPHome and LVGL. Home Assistant on a Raspberry Pi feeds it data, and a voice agent on the same Pi answers when I talk to it. The first commit was on October 21. Three weeks and more than 170 commits later it has more than 1,600 tests. The open source copy is on [GitHub](https://github.com/joelhagvall/jarvis-panel), and there's an uncut demo on my [projects page](/projects).
+
+## The problem with agents and hardware
+
+A web app that breaks is a bad deploy. You roll back. The board can roll back too, but only an update that doesn't boot. It can't tell that a button crashes when a finger presses it, or that a page got slow. And when it does end up as a dead screen on the shelf, nobody is around to plug in a USB cable.
+
+So the question was never "can an agent write this code". It can. The question was: what has to be true before I let it ship without me?
+
+My answer: the agent never decides that something works. The gates do.
+
+<img src="/media/agents-ship-firmware-gates.svg" alt="The five release gates in a row: local tests and config, compile, upload over Wi-Fi, boot and crash check, and the real screen. A failure before the upload stops everything and nothing is uploaded. A failure once the upload has started puts the panel in quarantine with no normal flashing. Passing all five marks the build as verified." width="440" height="775" loading="lazy" />
+
+## Before the upload
+
+**A skipped test is a failed test.**
+
+Every flash goes through one script. It runs the free local suite and validates the ESPHome config before it compiles or uploads anything.
+
+A failed test stops it. So does a skipped test, a missing dependency or an invalid config. Skips count as failures on purpose. An agent that "temporarily" skips a test to get a green run is exactly what I'm protecting against. There is no flag to skip the tests.
+
+This used to be slow. On October 26 the suite took 85 seconds. Now each test module runs in its own process, slowest first, and the same tests take 12 to 15 seconds. A fast gate is a gate nobody tries to get around.
+
+## After the upload
+
+**If it fails after the upload, normal flashing stops until the cause is found.**
+
+A file on disk isn't proof that the device runs it. After an upload the pipeline checks that the panel reports a new boot, the right build ID, Wi-Fi, and 65 seconds of uptime without another restart. It reads the boot log and stops on any crash or restart loop.
+
+If something fails after the upload has started, the pipeline writes a quarantine file. No more physical tests and no normal flashing. The fix goes in through a separate recovery run, and the quarantine only lifts after two clean runs in a row. It never "just tries again".
+
+This came from a real bug. On October 24 the panel crashed at the very end of an update. The crash log matched a known bug in the chip maker's own SDK, triggered when the board restarts. The fix is a small wrapper around the restart. It only builds against the exact SDK version it was checked against, so an SDK upgrade stops the build until someone has checked the fix again.
+
+## On the real screen
+
+**It's not done until it looks right and feels fast on the actual panel.**
+
+The panel has a small authenticated interface on the local network. Agents can take a screenshot, read the widget tree, and tap, swipe and drag like a finger. If I touch the screen during a test, my finger wins.
+
+On top of that sits visual regression. Fourteen scenes, from the dashboard to night mode and the voice states, are captured as exact pixels and compared to a reference I've approved. Clocks, sliders and live backgrounds are masked out on purpose. A check never updates the reference. Only an explicit "record" does that.
+
+Then performance. The gate taps through the tabs 20 times on the real panel and measures how long it takes from touch to redraw. The number I watch is p95: 95 out of 100 taps are faster than it. It also times how long each page takes to redraw when new data comes in.
+
+My favourite example: redrawing the weather page when new data came in took 66 ms at p95, against a budget of 40. The check failed. The agent fixed something, and it failed again at 57. Then 51. The third attempt went to the real cause, how the layout spread its redraws, and landed at 33 ms. Without the check, the first "fix" would have shipped and the commit message would have called it fast.
+
+## Evals: the voice agent gets tested too
+
+The voice part has its own evals. Fourteen scenarios: adding to the calendar, follow-up questions, empty or slow calendars, the TV, English, date arithmetic. They run against mock tools, so nothing touches my real calendar.
+
+They cost money, so they never run by accident. A paid run needs an explicit `--live` flag and a budget of question turns, checked before any API key is read.
+
+That rule came from a mistake. On October 23 an agent tested the voice agent by sending questions straight to the live server. It created a real event in my iCloud calendar and tried to push a notification to my phone. Now every tool that writes something is a recording stub during tests. The model sees the tool, the call is logged, and nothing runs.
+
+## Every mistake becomes a check
+
+That's the habit that makes all this grow. When something goes wrong, the fix isn't "be more careful next time". It's the smallest durable protection: a test, a check in a script, or a line in the right doc.
+
+A few from the last weeks:
+
+- A music button crashed the panel only when a real finger pressed it. Now a test rejects that config before it's built.
+- A gate once passed on the old firmware after the new one had crashed and rolled back. Now the build ID is checked after every gate.
+- Two agents changed the same file at the same time. Now there's a script that lets each agent commit only its own changes, and a lock around the workspace.
+
+The panel knows more about its own failure modes than I do. That's the point.
+
+## Reusable, and free
+
+None of this runs in paid CI. My Mac compiles, the panel on the shelf is the test bench, and the Pi checks its health around the clock and pings my phone if it crashes. Everything is plain scripts behind one command, so Claude Code and Codex use exactly the same tools. A skill file holds the board's known pitfalls, so no agent has to find them again. The scripts are in the [open source repo](https://github.com/joelhagvall/jarvis-panel) too.
+
+Agents can work on it in parallel. One lock covers the workspace and one covers the device. A device lease runs out after five minutes, so a crashed agent can't leave the panel stuck in a test.
+
+## What I actually do
+
+I decide what the panel should do. I look at the screen when something new lands. And when an agent gets something wrong, I make sure the next one can't.
+
+The typing is done by something else. The trust is built by the gates.
+
+---
+
+<!-- Source: https://joelhagvall.com/blog/off-my-high-horse -->
+
+# Off My High Horse
+
+> I've stopped trying to compete with AI. It's a relief.
+
+- Author: Joel Hägvall
+- Published: 2026-10-25
+- Tags: thoughts, ai
+
+It's such a relief to finally admit it: I'm mostly an agent orchestrator now.
+
+I don't write most of my code anymore. I describe what I want, split it into pieces, hand them to agents, review what comes back and decide what ships. My job is direction and judgement. The typing is done by something else.
+
+## The starting assumption
+
+I go into everything with one assumption: AI will be able to do everything we humans do on computers. Not some of it. All of it.
+
+That means jobs will disappear. Mine included. In [Automate Everything Possible](/blog/automate-everything) I wrote that nobody is safe. I meant it, and that includes me.
+
+## I will never outperform it
+
+I like this work. I like building, and I like the moment when something finally clicks. But I'm never going to outperform an agent. Not on speed, not on breadth, not at three in the morning.
+
+Once you accept that, the stress goes away. There's no race to lose if you stop running it.
+
+## Unhooking my identity
+
+So I've disconnected my identity from my profession. I used to be "a developer". Now I'm someone who likes to build, for as long as building needs me.
+
+If it doesn't, I'll find something else to do. Farming, maybe. Something with my hands, outside, where the feedback loop is a season instead of a build. And I'm fine with that.
+
+## Rust where it shines
+
+I like DHH, the creator of Ruby on Rails. At Rails World this year he said Rust is amazing if you never, ever, ever have to look at it yourself. That's the person who built a whole framework around developer happiness, telling you to use a language he doesn't want to read.
+
+And he's right. You can think Rust is ugly. You can barely understand it. It doesn't matter anymore. Agents love it, the compiler catches their mistakes, and the performance is insane. So why not use it where it shines?
+
+That thinking has to be applied everywhere. Pick the right tool for the job, not the one you happen to know. That's how we get so much further, and how we stop holding on to "I only know Java".
+
+Because what a boring world that would be to live in.
+
+## Off the high horse
+
+For a long time there was a quiet pride in being the person who could make the computer do things. The one people called when nothing worked. That's the high horse, and I've climbed down from it.
+
+It's calmer down here. I don't need to defend a title or a skill set. I use the best tools there are, I build what's worth building, and when the tools don't need me anymore, I'll go grow something.
+
+---
+
+<!-- Source: https://joelhagvall.com/blog/automate-everything -->
+
+# Automate Everything Possible
+
+> You have no excuses anymore. Not with AI. Not with anything.
+
+- Author: Joel Hägvall
+- Published: 2026-08-17
+- Tags: thoughts, ai, automation
+
+I can walk past an office where I live, look in through the window and see people working. Spreadsheets on every screen. Someone copying numbers from one tab into another. Someone waiting for a file from someone else before they can do their part.
+
+And my first thought is always the same: let me in. Give me a week with your processes and your APIs, let me wire it up with something like the Vercel AI SDK, and I will automate the whole thing to pieces.
+
+That's how I work. Find every blocker. Remove it. Everything should just work. Tell me what doesn't, and we go.
+
+## No excuses
+
+I think more things should be this straightforward.
+
+Most of the friction in a normal workday isn't hard problems. It's glue. Moving data between systems that don't talk to each other. Reformatting. Checking. Waiting. Reminding. None of it needs a human anymore.
+
+A few years ago you could argue it was too expensive, too technical, or that nobody had time. Today you have no excuses. With AI, you have no excuses at all. The tools are there. The cost of trying is close to zero. If something in your process is annoying, repetitive or slow, that's not a fact of life. That's a task.
+
+## Hierarchies are going to blur
+
+The other thing I keep thinking about is what this does to how we organize work.
+
+I believe hierarchies and titles are going to matter less and less. What you're going to get instead is builders. People who can do a bit of everything. Not experts in one narrow thing waiting for handoffs, but people who can talk to the customer, design the flow, write the code, ship it and fix it.
+
+You don't have to know everything deeply. You need to know a little about a lot, and be willing to build. That's the big shift. One person with good tools now covers what used to take a team, three meetings and a ticket queue.
+
+And I don't think people have realised this yet. It's a bit annoying and honestly very interesting that it isn't talked about more. We're still holding on to outdated systems, outdated processes and outdated hierarchies, as if the last few years didn't happen.
+
+## Nobody is safe
+
+One thing that genuinely annoys me: every time AI and jobs come up, the conversation is about juniors. Junior developers won't get hired. Entry-level roles will disappear. As if the threat politely stops there.
+
+It doesn't. The senior whose value is knowing one legacy system by heart. The mid-level who is good at a process rather than a problem. The manager whose day is mostly moving information between people. That's glue, and glue is exactly what gets automated first. Nobody is safe. Pretending otherwise is just comfortable.
+
+And it goes deeper than roles. A lot of people have built their identity on a language or a way of working. "I'm a Java developer." "This is how we've always done things." That identity is going to be threatened too, because languages and workflows are exactly what the tools are eating. The part that holds up is the builder part: understanding the problem, and shipping something that solves it.
+
+## Why the pessimism?
+
+We keep saying a six-hour work week is impossible. Meanwhile we're spending the hours we do have doing things a script could do.
+
+I find it strange that we don't look at this with more optimism. It's an opportunity. For companies to get out of their own way, and for anyone who likes to build to start something of their own. Every broken process is a gap. Every gap is a business.
+
+So: automate everything possible. Remove every blocker. Then look at what's left and ask why it's still there.
+
+---
+
+<!-- Source: https://joelhagvall.com/blog/noise -->
+
+# Stripping Away the Noise
+
+> Cutting through what doesn't hold.
+
+- Author: Joel Hägvall
+- Published: 2026-01-05
+- Tags: thoughts
+
+Hey everybody.
+
+## What is this
+
+Not entirely sure yet. But I do know what I'm trying to get rid of...
+
+There's a lot of noise in tech and in how we build things. Centralized systems that demand trust, too much noise and narratives that sound good but don't survive reality.
+
+I'm increasingly interested in stripping things back. Building with systems that assume failure, that expose mistakes, fraud, and inconsistencies instead of hiding them.
+
+## What I'm interested in right now
+
+- **Voting systems** - Digital voting that's verifiable, auditable, and doesn't require trust in a central authority. How do we build systems where you can prove your vote counted without revealing how you voted?
+
+- **Money and banking** - The current system is built on layers of trust and opacity. What happens when you rebuild financial infrastructure with transparency by default?
+
+- **Decentralized energy** - Peer-to-peer energy trading, microgrids, and systems where your solar panels can sell directly to your neighbor. The grid doesn't have to be a monopoly.
+
+- **Trust and verification** - Systems that expose fraud instead of hiding it. Cryptographic proofs, zero-knowledge systems...
+
+## The point
+
+Decentralized networks and tokenization aren't magic fixes, but they force honesty in a way many centralized setups don't.
+
+This blog is a place where I'll think out loud and write about things I'm building or questioning.
+
+That's it, that's the first post.
+
+---
+
+<!-- Source: https://joelhagvall.com/contact -->
+
+# Contact Joel Hägvall
+
+> The fastest way to reach me is email. I'm based in Stockholm, Sweden (CET/CEST), and I usually reply within one or two business days.
+
+## Channels
+
+- **Email:** work@joelhagvall.com. Best for project inquiries, collaboration and anything that needs a real answer. Include a short description of what you're building and I'll get back to you.
+- **GitHub:** https://github.com/joelhagvall. For issues, pull requests and discussions about my open-source projects.
+- **LinkedIn:** https://www.linkedin.com/in/joel-h%C3%A4gvall-810601147/. For professional networking and recruiter contact.
+
+## Want to automate a system or workflow?
+
+Have a look at the [Work with me](https://joelhagvall.com/work-with-me) page first. It explains how I connect legacy systems and closed portals through Hägvall Labs AB, starting with a 3-5 day technical feasibility study.
+
+## Reporting a security issue?
+
+Please follow the responsible disclosure guidelines in the [security policy](https://joelhagvall.com/security-policy).
+
+---
+
+<!-- Source: https://joelhagvall.com/privacy -->
+
+# Privacy Policy
+
+> Last updated: December 2026
+
+## What is collected
+
+The site runs no client-side analytics scripts and sets no cookies. Cloudflare provides aggregate, server-side request metrics (such as request counts, status codes and country-level traffic) without tracking individual visitors or storing personally identifiable information.
+
+## What is never collected
+
+There are no accounts, no forms that store your data, no advertising trackers, no third-party marketing pixels and no cross-site tracking cookies. The site does not sell, share or monetize visitor data in any way. If you email me, your message stays in my inbox and is used only to reply to you.
+
+## Third-party services
+
+The site is hosted on Cloudflare Workers, which processes standard network request metadata (IP address, user agent) to route traffic, serve content and prevent abuse, per Cloudflare's privacy policy. Fonts are self-hosted. The GitHub contribution graph on the homepage fetches public data from a GitHub contributions API.
+
+## Your rights and contact
+
+Since the site stores no personal data about visitors, there is nothing to request, correct or delete. If you have any questions about this policy, email work@joelhagvall.com.
+
+---
+
+<!-- Source: https://joelhagvall.com/security-policy -->
+
+# Security Policy
+
+> I appreciate security researchers who help me maintain the security and privacy of my website visitors. If you discover a security vulnerability, I encourage you to report it to me responsibly.
+
+## What to report:
+
+- Cross-site scripting (XSS)
+- Data exposure
+- Any other security-related issues
+
+## How to Report
+
+1. **Email me directly**: Send your report to: work@joelhagvall.com
+2. **Include detailed information**: Provide a clear description of the vulnerability, steps to reproduce, and potential impact.
+
+## What to Expect
+
+- **48 hours:** Initial acknowledgment of your report
+- **1-2 weeks:** Assessment and validation of the vulnerability
+- **2-4 weeks:** Fix development and testing
+- **Upon fix:** Public disclosure and acknowledgment
+
+## Guidelines
+
+- Do not disrupt the site or run automated tools that degrade availability.
+- Do not disclose a vulnerability publicly before it has been fixed.
+- Ask for permission before running intrusive tests.
+
+---
+
+Part of [Joel Hägvall](https://joelhagvall.com/) · [All pages](https://joelhagvall.com/llms.txt) · Contact: work@joelhagvall.com

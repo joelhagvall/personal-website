@@ -9,13 +9,24 @@ import {
   PublicationsCard,
   GitHubCalendarCard,
 } from "@/components/home";
+import { publications } from "@/data/publications";
 import { getFeaturedPost } from "@/lib/blog";
+import { createScholarlyArticleJsonLd } from "@/lib/seo";
+
+const publicationSchemas = publications.map(createScholarlyArticleJsonLd);
 
 export default function Home() {
   const featuredPost = getFeaturedPost();
 
   return (
     <div className="min-h-screen">
+      {publicationSchemas.map((schema) => (
+        <script
+          key={schema.identifier}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <HeroSection />
       <div className="p-8 md:p-12">
         <div className="max-w-7xl mx-auto">

@@ -3,15 +3,11 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { BackgroundStars } from "@/components/BackgroundStars";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { PAGE_METADATA } from "@/data/seo-metadata";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-
-const isVercelDeployment = process.env["VERCEL"] === "1";
 
 export const metadata: Metadata = PAGE_METADATA.home;
 
@@ -27,7 +23,7 @@ export default function RootLayout({
       style={{ colorScheme: "dark" }}
     >
       <head>
-        {/* Security headers live in vercel.json; scripts/add-csp.ts adds the hashed script CSP. */}
+        {/* Security headers live in scripts/site-http.ts; scripts/add-csp.ts adds the hashed script CSP. */}
         <link rel="manifest" href="/manifest.json" />
         <link
           rel="alternate"
@@ -35,6 +31,8 @@ export default function RootLayout({
           title="Joel Hägvall - Blog"
           href="/feed.xml"
         />
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
+        <link rel="describedby" type="text/markdown" href="/llms-full.txt" />
       </head>
       <body className="font-sans">
         <script
@@ -58,12 +56,6 @@ export default function RootLayout({
         <Navbar />
         <main id="main-content" className="relative z-10">
           {children}
-          {isVercelDeployment ? (
-            <>
-              <Analytics />
-              <SpeedInsights />
-            </>
-          ) : null}
         </main>
       </body>
     </html>

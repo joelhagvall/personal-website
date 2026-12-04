@@ -1,12 +1,19 @@
 import { FREELANCE } from "@/data/freelance";
+import { publications } from "@/data/publications";
 import { PERSON, SITE, SOCIAL } from "@/data/site";
 import {
+  MASKERA_URL,
+  ORGANIZATION_ID,
   PERSON_ID,
   blogPostingJsonLd,
+  countMarkdownWords,
   createBreadcrumbsJsonLd,
   createProjectJsonLd,
+  createProjectsCollectionJsonLd,
+  createScholarlyArticleJsonLd,
   personJsonLd,
   profilePageJsonLd,
+  resumePageJsonLd,
   createFaqPageJsonLd,
   freelanceServiceJsonLd,
 } from "./seo";
@@ -100,11 +107,21 @@ describe("createBreadcrumbsJsonLd", () => {
 });
 
 describe("Person entity", () => {
-  it("is one linked entity across the sitewide block and the profile page", () => {
+  it("is one linked entity across the sitewide block, profile page, and resume page", () => {
     expect(personJsonLd["@id"]).toBe(PERSON_ID);
     expect(profilePageJsonLd.mainEntity["@id"]).toBe(PERSON_ID);
+    expect(resumePageJsonLd.mainEntity["@id"]).toBe(PERSON_ID);
     expect(personJsonLd.email).toBe(`mailto:${SOCIAL.email}`);
     expect(personJsonLd.address.addressCountry).toBe("SE");
+    expect(personJsonLd.sameAs).toContain(FREELANCE.company.url);
+    expect(personJsonLd.sameAs).toContain(MASKERA_URL);
+    expect(personJsonLd.worksFor).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ "@id": ORGANIZATION_ID, url: FREELANCE.company.url }),
+      ])
+    );
+    expect(personJsonLd.knowsLanguage).toEqual(["en", "sv"]);
+    expect(personJsonLd.knowsAbout).toContain("Model Context Protocol (MCP)");
   });
 });
 
@@ -114,17 +131,55 @@ describe("blogPostingJsonLd", () => {
     title: "Example",
     description: "An example post.",
     date: "2026-08-17",
-    tags: ["ai"],
+    tags: ["ai", "automation"],
   };
 
   it("falls back to the publish date when the post was never updated", () => {
     expect(blogPostingJsonLd(post).dateModified).toBe("2026-08-17");
   });
 
-  it("uses the updated date and links the author to the site's Person", () => {
-    const result = blogPostingJsonLd({ ...post, updated: "2026-08-22" });
+  it("uses the updated date, computes wordCount and timeRequired, and links the author", () => {
+    const body = Array.from({ length: 440 }, () => "word").join(" ");
+    const result = blogPostingJsonLd({ ...post, updated: "2026-08-22", content: body });
     expect(result.dateModified).toBe("2026-08-22");
     expect(result.author["@id"]).toBe(PERSON_ID);
+    expect(result.wordCount).toBe(440);
+    expect(result.timeRequired).toBe("PT2M");
+    expect(result.articleSection).toBe("ai");
+    expect(result.about).toEqual([
+      { "@type": "Thing", name: "ai" },
+      { "@type": "Thing", name: "automation" },
+    ]);
+    expect(countMarkdownWords("```ts\nconst x = 1;\n```\nHello [world](https://example.com)")).toBe(2);
+  });
+});
+
+describe("createScholarlyArticleJsonLd & createProjectsCollectionJsonLd", () => {
+  it("models the published bachelor thesis as a ScholarlyArticle linked to the Person", () => {
+    const pub = publications[0]!;
+    const schema = createScholarlyArticleJsonLd(pub);
+    expect(schema).toMatchObject({
+      "@type": "ScholarlyArticle",
+      headline: pub.title,
+      identifier: pub.urn,
+      sameAs: pub.urnUrl,
+      datePublished: String(pub.year),
+      author: { "@id": PERSON_ID },
+      encoding: {
+        "@type": "MediaObject",
+        encodingFormat: "application/pdf",
+      },
+    });
+  });
+
+  it("wraps projects in a CollectionPage ItemList", () => {
+    const schema = createProjectsCollectionJsonLd([
+      { name: "Maskera", url: MASKERA_URL },
+    ]);
+    expect(schema["@type"]).toBe("CollectionPage");
+    expect(schema.mainEntity.itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "Maskera", url: MASKERA_URL },
+    ]);
   });
 });
 

@@ -219,12 +219,12 @@ export const CONTACT_CONTENT = {
 // ============================================
 export const PRIVACY_CONTENT = {
   pageTitle: "Privacy Policy",
-  updated: "Last updated: August 2026",
+  updated: "Last updated: December 2026",
   sections: [
     {
       heading: "What is collected",
       paragraphs: [
-        "The site uses Vercel Analytics and Vercel Speed Insights to understand aggregate traffic and performance. These collect anonymized, aggregated data such as page views, referrers, country-level location, device type and Core Web Vitals. They do not use cookies and do not track you across sites. No personally identifiable information is stored.",
+        "The site runs no client-side analytics scripts and sets no cookies. Cloudflare provides aggregate, server-side request metrics (such as request counts, status codes and country-level traffic) without tracking individual visitors or storing personally identifiable information.",
       ],
     },
     {
@@ -236,7 +236,7 @@ export const PRIVACY_CONTENT = {
     {
       heading: "Third-party services",
       paragraphs: [
-        "The site is hosted on Vercel, which processes standard server logs (IP address, user agent) to serve requests and prevent abuse, per Vercel's own privacy policy. Fonts are self-hosted or loaded from Google Fonts. The GitHub contribution graph on the homepage fetches public data from a GitHub contributions API.",
+        "The site is hosted on Cloudflare Workers, which processes standard network request metadata (IP address, user agent) to route traffic, serve content and prevent abuse, per Cloudflare's privacy policy. Fonts are self-hosted. The GitHub contribution graph on the homepage fetches public data from a GitHub contributions API.",
       ],
     },
     {
