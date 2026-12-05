@@ -99,7 +99,7 @@ export function EmailPopover({
             aria-labelledby="email-dialog-title"
             aria-modal="false"
             className={cn(
-              "absolute z-50 mt-2 rounded-md border shadow-md outline-hidden animate-in fade-in-0 zoom-in-95 top-full",
+              "absolute z-50 mt-2 rounded-md border shadow-md animate-in fade-in-0 zoom-in-95 top-full",
               mailMode === "open"
                 ? "w-80 bg-black/50 backdrop-blur-xl border-white/10 -left-32"
                 : "w-auto p-3 bg-popover border-border right-0"

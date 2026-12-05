@@ -159,13 +159,13 @@ function ProofSourceIcon({
         />
       );
     case "reddit":
-      return <RedditIcon className={`${iconClassName} text-[#FF4500]`} />;
+      return <RedditIcon className={`${iconClassName} text-brand-reddit`} />;
     case "npm":
-      return <NpmIcon className={`${iconClassName} text-[#CB3837]`} />;
+      return <NpmIcon className={`${iconClassName} text-brand-npm`} />;
     case "linkedin":
       return (
         <LinkedInLogoIcon
-          className={`${iconClassName} text-[#0A66C2]`}
+          className={`${iconClassName} text-brand-linkedin`}
           aria-hidden="true"
         />
       );
@@ -178,7 +178,7 @@ function ProofSourceIcon({
       );
     case "website":
       return (
-        <Globe className={`${iconClassName} text-gray-800`} aria-hidden="true" />
+        <Globe className={`${iconClassName} text-primary-foreground`} aria-hidden="true" />
       );
   }
 }

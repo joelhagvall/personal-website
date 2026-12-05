@@ -4,16 +4,38 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import { readFileSync } from 'node:fs';
 import { uiPatterns } from './scripts/ui-patterns.mjs';
+import { designClasses, siteCopy } from './scripts/design-rules.mjs';
 
 const uiBaseline = JSON.parse(readFileSync(new URL('./scripts/ui-pattern-baseline.json', import.meta.url), 'utf8'));
+const localPlugin = {
+  rules: {
+    'ui-patterns': uiPatterns(uiBaseline),
+    'design-classes': designClasses,
+    'site-copy': siteCopy,
+  },
+};
 
 export default [
   { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
   {
+    files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}', 'lib/**/*.{ts,tsx}', 'data/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx'],
+    plugins: { local: localPlugin },
+  },
+  {
     files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
     ignores: ['**/*.test.ts', '**/*.test.tsx'],
-    plugins: { local: { rules: { 'ui-patterns': uiPatterns(uiBaseline) } } },
     rules: { 'local/ui-patterns': 'error' },
+  },
+  {
+    files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}', 'lib/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx'],
+    rules: { 'local/design-classes': 'error' },
+  },
+  {
+    files: ['components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}', 'data/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx'],
+    rules: { 'local/site-copy': 'error' },
   },
   {
     ignores: ['node_modules', '.next', '.vercel', '.wrangler', 'dist', 'build', 'out', '**/*.config.*'],

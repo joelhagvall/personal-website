@@ -57,6 +57,10 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
 
+  --color-brand-reddit: #ff4500;
+  --color-brand-npm: #cb3837;
+  --color-brand-linkedin: #0a66c2;
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
