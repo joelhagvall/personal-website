@@ -8,8 +8,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
   "routes": [
-    { "pattern": "joelhagvall.com", "custom_domain": true },
-    { "pattern": "www.joelhagvall.com", "custom_domain": true }
+    { "pattern": "joelhagvall.com/*", "zone_name": "joelhagvall.com" },
+    { "pattern": "www.joelhagvall.com/*", "zone_name": "joelhagvall.com" }
   ],
   "workers_dev": true,
   "preview_urls": true,

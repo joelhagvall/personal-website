@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
   acceptsHtml,
   CONTENT_SIGNAL,
@@ -463,5 +465,21 @@ describe("site-http security fuzz invariants", () => {
     expect(hasUnsafePath("/./about")).toBe(true);
     expect(hasUnsafePath("/%2e/about")).toBe(true);
     expect(hasUnsafePath("/.well-known/security.txt")).toBe(false);
+  });
+
+  it("keeps wrangler.jsonc on Workers Routes (never custom_domain) so Universal SSL Let's Encrypt YE2 stays active", () => {
+    const raw = readFileSync(path.join(process.cwd(), "wrangler.jsonc"), "utf8");
+    const json = raw.replace(/^\s*\/\/.*$/gm, "");
+    const config = JSON.parse(json) as {
+      routes?: Array<{ pattern?: string; zone_name?: string; custom_domain?: boolean }>;
+    };
+    const routes = config.routes ?? [];
+
+    expect(routes).toHaveLength(2);
+    expect(routes.every((route) => route.custom_domain !== true)).toBe(true);
+    expect(routes).toEqual([
+      { pattern: "joelhagvall.com/*", zone_name: "joelhagvall.com" },
+      { pattern: "www.joelhagvall.com/*", zone_name: "joelhagvall.com" },
+    ]);
   });
 });
