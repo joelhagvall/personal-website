@@ -83,9 +83,27 @@ The panel knows more about its own failure modes than I do. That's the point.
 
 ## Reusable, and free
 
-None of this runs in paid CI. My Mac compiles, the panel on the shelf is the test bench, and the Pi checks its health around the clock and pings my phone if it crashes. Everything is plain scripts behind one command, so Claude Code and Codex use exactly the same tools. A skill file holds the board's known pitfalls, so no agent has to find them again. The scripts are in the [open source repo](https://github.com/joelhagvall/jarvis-panel) too.
+None of this runs in paid CI. My Mac or the Raspberry Pi compiles, the panel on the shelf is the test bench, and the Pi checks its health around the clock and pings my phone if it crashes. Everything is plain scripts behind one command, so Claude Code, Codex and Antigravity use exactly the same tools. A skill file holds the board's known pitfalls, so no agent has to find them again. The scripts are in the [open source repo](https://github.com/joelhagvall/jarvis-panel) too.
 
 Agents can work on it in parallel. One lock covers the workspace and one covers the device. A device lease runs out after five minutes, so a crashed agent can't leave the panel stuck in a test.
+
+## Update: shipping by voice
+
+Since I wrote this, the panel has crossed 250 commits and nearly 2,000 tests, and the loop now starts from the bookshelf itself.
+
+I can walk up to the screen and say something like "Hey Jarvis, add a Windows 95 theme toggle in settings with classic gray title bars and borders, do it with Gemini" (or Neon, or Codex). Jarvis replies "Certainly, sir.", opens a GitHub issue, clones a clean working copy on the Pi, and hands the task to the chosen subscription CLI: Antigravity (`agy` with Gemini 4 Neon) or Codex. No API keys, no paid per-token calls.
+
+Every run loads three of my shared agent skills into the job:
+
+- **agent-ready-code**: fix root causes through code, types and tests instead of workarounds, and fuzz new parsers and state machines up front.
+- **be-delusional**: push past the timid tweak with a hard invariant and an objective proof bar, running autonomously instead of stopping to ask.
+- **harness-retro**: turn any mistake or assumption caught during the job into a durable test or guard in the same diff.
+
+Once the agent finishes, the host checks that it never committed on its own and never touched restricted build, CI or security-gate files. It runs offline tests inside an isolated bubblewrap sandbox, pushes the branch and opens a draft PR.
+
+From there, guarded auto-merge takes over when enabled (or asks me on the panel first). It verifies the exact tested commit SHA, checks that no restricted path was touched, merges to `main`, and starts the Pi's ARM64 firmware release service. The Pi compiles the new firmware, uploads it over Wi-Fi, and runs the same five gates on the real screen.
+
+Every stage, from queued and coding to sandbox tests, PR ready, merging, flashing and shipped, writes a small receipt file that updates both a live five-step checklist card on the panel itself and the Voice releases view under Automations in my Jarvis dashboard, with the Gemini or Codex badge, the active skills, changed files, the PR link and the verified commit.
 
 ## What I actually do
 

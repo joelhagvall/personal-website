@@ -51,6 +51,11 @@ export const PROJECTS: Project[] = [
               url: "https://maskera.dev/whitepaper.pdf",
               iconName: "website",
             },
+            {
+              label: messages.projects.linkLabels.maskeraEvalPost,
+              url: "/blog/autonomous-ner-eval-loop",
+              iconName: "website",
+            },
           ],
         },
         {

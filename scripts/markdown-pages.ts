@@ -152,16 +152,17 @@ ${otherInterests.map((t) => `- ${t}`).join("\n")}`
       if (p.demoUrl) lines.push(`- Live: ${p.demoUrl}`);
       if (p.owner && p.repo)
         lines.push(`- Source: https://github.com/${p.owner}/${p.repo}`);
+      const toAbsoluteUrl = (url: string) => (url.startsWith("/") ? `${SITE.url}${url}` : url);
       if (p.caseStudy) {
         lines.push("", `**Problem:** ${p.caseStudy.problem}`, "", "**Built:**", "");
         for (const item of p.caseStudy.built) {
-          const links = (item.sources ?? []).map((s) => ` [${s.label}](${s.url})`).join("");
+          const links = (item.sources ?? []).map((s) => ` [${s.label}](${toAbsoluteUrl(s.url)})`).join("");
           lines.push(`- ${item.text}${links}`);
         }
         if (p.caseStudy.proof.length > 0) {
           lines.push("", "**Proof:**", "");
           for (const item of p.caseStudy.proof) {
-            const links = (item.sources ?? []).map((s) => ` [${s.label}](${s.url})`).join("");
+            const links = (item.sources ?? []).map((s) => ` [${s.label}](${toAbsoluteUrl(s.url)})`).join("");
             lines.push(`- ${item.text}${links}`);
           }
         }

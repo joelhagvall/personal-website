@@ -184,12 +184,16 @@ function ProofSourceIcon({
 }
 
 function ProofSourceChip({ source }: { source: ProjectProofSource }) {
+  const isInternal = source.url.startsWith("/");
   return (
     <Link
       href={source.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Source: ${source.label} (opens in new tab)`}
+      {...(isInternal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+      aria-label={
+        isInternal
+          ? `Source: ${source.label}`
+          : `Source: ${source.label} (opens in new tab)`
+      }
       className="group inline-flex -translate-y-px items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/6 py-0.5 pl-1 pr-2 align-middle text-xs font-medium text-foreground/80 transition-colors hover:border-white/20 hover:bg-white/12 hover:text-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/90">

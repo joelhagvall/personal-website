@@ -57,6 +57,8 @@ describe("buildPages", () => {
     expect(pages["about.md"]).toContain("https://hagvall-labs.com/en");
     expect(pages["projects.md"]).toContain("https://maskera.dev/en");
     expect(pages["projects.md"]).toContain("https://maskera.dev/en/services");
+    expect(pages["projects.md"]).toContain(`${SITE.url}/blog/autonomous-ner-eval-loop`);
+    expect(pages["projects.md"]).not.toContain("](/blog/");
     expect(pages["projects.md"]).toContain("https://hagvall-labs.com/en");
     expect(pages["resume.md"]).toContain("https://maskera.dev/en");
     expect(pages["resume.md"]).toContain("Hägvall Labs AB");

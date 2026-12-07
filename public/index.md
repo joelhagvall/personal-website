@@ -18,6 +18,7 @@ Through Hägvall Labs AB, I connect legacy business systems, closed customer por
 
 ## Latest from the blog
 
+- [How I Train and Verify a 68 MB Swedish NER Model Without Cheating](https://joelhagvall.com/blog/autonomous-ner-eval-loop) (2026-12-07): Four tiers of locked holdouts, 270+ logged experiments, cryptographic release contracts, and the hypotheses that got falsified along the way.
 - [Letting Agents Ship Firmware](https://joelhagvall.com/blog/agents-ship-firmware) (2026-11-10): How I let AI agents build, flash and test a touch panel in my bookshelf without me watching.
 - [Off My High Horse](https://joelhagvall.com/blog/off-my-high-horse) (2026-10-25): I've stopped trying to compete with AI. It's a relief.
 - [Automate Everything Possible](https://joelhagvall.com/blog/automate-everything) (2026-08-17): You have no excuses anymore. Not with AI. Not with anything.
