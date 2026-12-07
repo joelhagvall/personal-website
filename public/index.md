@@ -26,7 +26,7 @@ Through Hägvall Labs AB, I connect legacy business systems, closed customer por
 
 ## Tech stack
 
-Java, Blockchain, Web Development, Python, React, Next.js, Swift, SwiftUI, PHP, MySQL, Firebase, Flutter, Dart, TypeScript, JavaScript, C#, .NET, PySimpleGUI, PostgreSQL, Supabase, TanStack Query, TanStack Form
+Python, TypeScript, C#, .NET, Java, SQL, PostgreSQL, MySQL, Docker, PyTorch, ONNX, React, Next.js, JavaScript, Swift, SwiftUI, Supabase, TanStack Query, TanStack Form
 
 ## Pages
 

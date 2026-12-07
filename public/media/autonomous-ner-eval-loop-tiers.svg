@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 634" width="420" height="634" role="img" aria-labelledby="t d">
+  <title id="t">Maskera synthetic attestation and four-tier evaluation funnel</title>
+  <desc id="d">Five verification stages in a row: synthetic data with SHA-256 privacy attestation, Tier 1 internal release gates, Tier 2 primary independent benchmark with 23,980 texts, Tier 3 locked sealed holdout with 15,427 texts, and Tier 4 one-shot virgin blind holdout with 36,066 texts. Passing all five ships the model and locks benchmark-release.json in CI.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#a3a3a3"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .box { fill: #ffffff; fill-opacity: .05; stroke: #ffffff; stroke-opacity: .14; }
+    .h { fill: #fafafa; font-size: 16px; font-weight: 600; }
+    .s { fill: #a3a3a3; font-size: 13.5px; }
+    .f { fill: #f87171; font-size: 13px; }
+    .arrow { stroke: #a3a3a3; stroke-width: 1.5; marker-end: url(#a); }
+  </style>
+
+  <rect class="box" x="10" y="10" width="400" height="86" rx="14"/>
+  <text class="h" x="28" y="39">1. Synthetic data + SHA-256 attestation</text>
+  <text class="s" x="28" y="61">100% synthetic splits, zero public NER text</text>
+  <text class="f" x="28" y="83">Fails: real identifier or hash drift stops build</text>
+  <line class="arrow" x1="210" y1="97" x2="210" y2="117"/>
+
+  <rect class="box" x="10" y="120" width="400" height="86" rx="14"/>
+  <text class="h" x="28" y="149">2. Tier 1: internal release gates</text>
+  <text class="s" x="28" y="171">Rare surnames, homographs, addresses, clinical</text>
+  <text class="f" x="28" y="193">Fails: candidate dropped before full eval</text>
+  <line class="arrow" x1="210" y1="207" x2="210" y2="227"/>
+
+  <rect class="box" x="10" y="230" width="400" height="86" rx="14"/>
+  <text class="h" x="28" y="259">3. Tier 2: primary independent (23,980 texts)</text>
+  <text class="s" x="28" y="281">SUC 3.0, SIC2, MultiCoNER v2, ai4privacy</text>
+  <text class="f" x="28" y="303">Rule: aggregate error shapes only, never raw rows</text>
+  <line class="arrow" x1="210" y1="317" x2="210" y2="337"/>
+
+  <rect class="box" x="10" y="340" width="400" height="86" rx="14"/>
+  <text class="h" x="28" y="369">4. Tier 3: locked sealed holdout (15,427 texts)</text>
+  <text class="s" x="28" y="391">UNER, WikiANN, 1177 medical, SweNER-1800</text>
+  <text class="f" x="28" y="413">Rule: raw rows and per-text errors off limits</text>
+  <line class="arrow" x1="210" y1="427" x2="210" y2="447"/>
+
+  <rect class="box" x="10" y="450" width="400" height="86" rx="14"/>
+  <text class="h" x="28" y="479">5. Tier 4: one-shot virgin blind (36,066 texts)</text>
+  <text class="s" x="28" y="501">0.00% overlap, chmod a-w, SHA-256 manifest</text>
+  <text class="f" x="28" y="523">Rule: evaluated once per release, then retired</text>
+  <line class="arrow" x1="210" y1="537" x2="210" y2="557"/>
+
+  <rect x="10" y="560" width="400" height="64" rx="14" fill="#22d3ee" fill-opacity=".08" stroke="#22d3ee" stroke-opacity=".6"/>
+  <text x="28" y="588" fill="#22d3ee" font-size="16" font-weight="600">Shipped + contract locked</text>
+  <text class="s" x="28" y="610">benchmark-release.json verified in CI and live</text>
+</svg>

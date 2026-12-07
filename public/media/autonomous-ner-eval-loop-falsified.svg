@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 308" width="640" height="308" role="img" aria-labelledby="t d">
+  <title id="t">Student falsification: 68 MB KB-BERT 12L vs 111 MB ModernBERT-base 22L</title>
+  <desc id="d">Horizontal bar comparison between KB-BERT 12L (68 MB q4, 150 s on SUC 3.0 CPU) and ModernBERT-base 22L (111 MB q4, 914 s on SUC 3.0 CPU). KB-BERT beats ModernBERT on Primary lowercase names (94.1% vs 84.0%), Sealed lowercase names (93.4% vs 76.9%), and Sealed ORG recall (72.4% vs 59.4%).</desc>
+  <style>
+    text { font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .card { fill: #ffffff; fill-opacity: .04; stroke: #ffffff; stroke-opacity: .14; }
+    .title { fill: #fafafa; font-size: 15px; font-weight: 600; }
+    .sub { fill: #a3a3a3; font-size: 12.5px; }
+    .label { fill: #e5e5e5; font-size: 13px; font-weight: 500; }
+    .val-k { fill: #22d3ee; font-size: 13px; font-weight: 600; }
+    .val-m { fill: #a3a3a3; font-size: 13px; font-weight: 500; }
+    .track { fill: #ffffff; fill-opacity: .07; }
+    .bar-k { fill: #22d3ee; fill-opacity: .85; }
+    .bar-m { fill: #a3a3a3; fill-opacity: .42; }
+    .delta { fill: #f87171; font-size: 12px; font-weight: 500; }
+  </style>
+
+  <rect class="card" x="8" y="8" width="624" height="292" rx="14"/>
+
+  <text class="title" x="28" y="38">Why 68 MB KB-BERT stayed student over 111 MB ModernBERT-base</text>
+
+  <!-- Legend -->
+  <rect class="bar-k" x="28" y="54" width="12" height="10" rx="2"/>
+  <text class="sub" x="47" y="63">KB-BERT 12L (68 MB q4, 150 s CPU)</text>
+  <rect class="bar-m" x="292" y="54" width="12" height="10" rx="2"/>
+  <text class="sub" x="311" y="63">ModernBERT-base 22L (111 MB q4, 914 s CPU)</text>
+
+  <!-- Row 1: Primary lowercase names -->
+  <text class="label" x="28" y="102">Primary lowercase names</text>
+  <text class="delta" x="612" y="102" text-anchor="end">-10.1 pp</text>
+
+  <rect class="track" x="28" y="112" width="526" height="13" rx="4"/>
+  <rect class="bar-k" x="28" y="112" width="495.0" height="13" rx="4"/>
+  <text class="val-k" x="612" y="123" text-anchor="end">94.1%</text>
+
+  <rect class="track" x="28" y="131" width="526" height="13" rx="4"/>
+  <rect class="bar-m" x="28" y="131" width="441.8" height="13" rx="4"/>
+  <text class="val-m" x="612" y="142" text-anchor="end">84.0%</text>
+
+  <!-- Row 2: Sealed lowercase names -->
+  <text class="label" x="28" y="174">Sealed lowercase names</text>
+  <text class="delta" x="612" y="174" text-anchor="end">-16.5 pp</text>
+
+  <rect class="track" x="28" y="184" width="526" height="13" rx="4"/>
+  <rect class="bar-k" x="28" y="184" width="491.3" height="13" rx="4"/>
+  <text class="val-k" x="612" y="195" text-anchor="end">93.4%</text>
+
+  <rect class="track" x="28" y="203" width="526" height="13" rx="4"/>
+  <rect class="bar-m" x="28" y="203" width="404.5" height="13" rx="4"/>
+  <text class="val-m" x="612" y="214" text-anchor="end">76.9%</text>
+
+  <!-- Row 3: Sealed ORG recall -->
+  <text class="label" x="28" y="246">Sealed organisations (ORG)</text>
+  <text class="delta" x="612" y="246" text-anchor="end">-13.0 pp</text>
+
+  <rect class="track" x="28" y="256" width="526" height="13" rx="4"/>
+  <rect class="bar-k" x="28" y="256" width="380.8" height="13" rx="4"/>
+  <text class="val-k" x="612" y="267" text-anchor="end">72.4%</text>
+
+  <rect class="track" x="28" y="275" width="526" height="13" rx="4"/>
+  <rect class="bar-m" x="28" y="275" width="312.4" height="13" rx="4"/>
+  <text class="val-m" x="612" y="286" text-anchor="end">59.4%</text>
+</svg>

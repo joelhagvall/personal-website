@@ -149,7 +149,7 @@ export const RESUME_CONTENT = {
       url: "https://maskera.dev/en",
       urlLabel: "maskera.dev",
       description:
-        "Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot.",
+        "Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot. Backed by a 100% synthetic SHA-256-attested training pipeline, a 4-tier locked holdout harness (up to 36k virgin blind texts), 270+ logged experiments and CI-enforced benchmark contracts.",
     },
     {
       role: "Sole Software Engineer",
