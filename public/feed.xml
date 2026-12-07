@@ -5,7 +5,7 @@
     <link>https://joelhagvall.com/blog</link>
     <description>Posts by Joel Hägvall on automation, AI, firmware and building software.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 20:15:05 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 20:21:24 GMT</lastBuildDate>
     <atom:link href="https://joelhagvall.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>How I Train and Verify a 68 MB Swedish NER Model Without Cheating</title>
