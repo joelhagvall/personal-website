@@ -25,6 +25,25 @@ Local redaction of Swedish personal data before it reaches an LLM, with reversib
 - Independent benchmarks across four public Swedish corpora (SUC 3.0, SIC2, MultiCoNER v2, ai4privacy): 97.1% recall on names (93.6% lowercase), 97.6% on places and 95.6% on addresses, vs 72.3% names and 47.0% addresses for Presidio + Swedish spaCy. [Benchmarks](https://github.com/joelhagvall/maskera/blob/main/docs/BENCHMARKS.md) [Whitepaper](https://maskera.dev/whitepaper.pdf) [Training & eval loop](https://joelhagvall.com/blog/autonomous-ner-eval-loop)
 - Open source since August 2026, built through Hägvall Labs AB, with a live web demo, browser extension (Maskera Pro and Team), npm packages, Hugging Face model and technical whitepaper. [maskera.dev](https://maskera.dev/en) [Browser extension](https://maskera.dev/en/services) [npm](https://www.npmjs.com/package/maskera) [Hugging Face](https://huggingface.co/joelhagvall/maskera-sv-ner) [Hägvall Labs AB](https://hagvall-labs.com/en)
 
+## Rundvy
+
+Interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments.
+
+- Status: Live · Commercial product
+- Technologies: TypeScript, Three.js, WebGL, Vite, Cloudflare Pages
+- Live: https://rundvy.com/en/
+
+**Problem:** Static photos rarely show how a cabin, sauna, pier or new residential quarter actually sits in its terrain, and 360 scans require on-site photography of finished buildings.
+
+**Built:**
+
+- Real-time WebGL and Three.js scenes built from existing photos or architectural drawings, including unbuilt projects.
+- Live Day, Sunset and Night lighting switches, clickable location hotspots and poster-first iframe embedding with zero visitor cookies.
+
+**Proof:**
+
+- Live at rundvy.com with four public interactive 3D showcase environments, built through Hägvall Labs AB. [rundvy.com](https://rundvy.com/en/) [Hägvall Labs AB](https://hagvall-labs.com/en)
+
 ## Jarvis Panel
 
 A 7-inch touch screen in my bookshelf with its own voice assistant. Say "Hey Jarvis" and it books the laundry room, adds events to my iCloud calendar and plays music, and at a glance it shows the metro, the weather and what is going on at home.

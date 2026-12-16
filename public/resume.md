@@ -18,6 +18,14 @@ Building and maintaining internal .NET/C# microservices, TypeScript/React toolin
 
 Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot. Backed by a 100% synthetic SHA-256-attested training pipeline, a 4-tier locked holdout harness (up to 36k virgin blind texts), 270+ logged experiments and CI-enforced benchmark contracts.
 
+### Founder & Builder, Rundvy (Hägvall Labs AB)
+
+- Dec 2026 - Present
+- Live · Commercial product
+- [rundvy.com](https://rundvy.com/en/)
+
+Building interactive browser-native 3D property and venue tours (Three.js / WebGL) for boutique hotels, cabin resorts, modular sauna builders and new real-estate developments, embedded with poster-first loading and zero visitor cookies.
+
 ### Sole Software Engineer, ResiliaAI
 
 - 2025 - Present

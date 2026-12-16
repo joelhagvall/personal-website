@@ -11,6 +11,7 @@ export const PERSON_ID = `${SITE.url}/#person`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
 export const ORGANIZATION_ID = "https://hagvall-labs.com/#organization";
 export const MASKERA_URL = "https://maskera.dev/en";
+export const RUNDVY_URL = "https://rundvy.com/en/";
 
 /**
  * Serializes a JSON-LD object safely for embedding inside <script type="application/ld+json">.
@@ -64,6 +65,7 @@ const personEntity = {
     SOCIAL.huggingface.url,
     FREELANCE.company.url,
     MASKERA_URL,
+    RUNDVY_URL,
   ],
   address: {
     "@type": "PostalAddress",

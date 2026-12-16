@@ -5,6 +5,7 @@ import {
   MASKERA_URL,
   ORGANIZATION_ID,
   PERSON_ID,
+  RUNDVY_URL,
   blogPostingJsonLd,
   countMarkdownWords,
   createBreadcrumbsJsonLd,
@@ -116,6 +117,7 @@ describe("Person entity", () => {
     expect(personJsonLd.address.addressCountry).toBe("SE");
     expect(personJsonLd.sameAs).toContain(FREELANCE.company.url);
     expect(personJsonLd.sameAs).toContain(MASKERA_URL);
+    expect(personJsonLd.sameAs).toContain(RUNDVY_URL);
     expect(personJsonLd.worksFor).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ "@id": ORGANIZATION_ID, url: FREELANCE.company.url }),

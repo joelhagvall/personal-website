@@ -29,6 +29,7 @@
       "npm": "npm",
       "huggingFace": "Hugging Face",
       "maskeraDemo": "maskera.dev",
+      "rundvySite": "rundvy.com",
       "maskeraExtension": "Browser extension",
       "maskeraBenchmarks": "Benchmarks",
       "maskeraWhitepaper": "Whitepaper",
@@ -54,6 +55,19 @@
         "proof": [
           "Sole engineer, from product decisions to implementation and release preparation."
         ]
+      },
+      "rundvy": {
+        "title": "Rundvy",
+        "summary": "Interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments.",
+        "status": "Live · Commercial product",
+        "problem": "Static photos rarely show how a cabin, sauna, pier or new residential quarter actually sits in its terrain, and 360 scans require on-site photography of finished buildings.",
+        "built": [
+          "Real-time WebGL and Three.js scenes built from existing photos or architectural drawings, including unbuilt projects.",
+          "Live Day, Sunset and Night lighting switches, clickable location hotspots and poster-first iframe embedding with zero visitor cookies."
+        ],
+        "proof": {
+          "live": "Live at rundvy.com with four public interactive 3D showcase environments, built through Hägvall Labs AB."
+        }
       },
       "maskera": {
         "title": "Maskera",

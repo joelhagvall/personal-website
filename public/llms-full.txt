@@ -61,6 +61,8 @@ I also care a lot about privacy. Automating with AI means sending data somewhere
 
 Next to my full-time job I'm the sole engineer at ResiliaAI, a pre-launch venture, and I build Maskera and take on client automation and AI SaaS work through my company [Hägvall Labs AB](https://hagvall-labs.com/en).
 
+Through Hägvall Labs AB I also build Rundvy, interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments at [rundvy.com](https://rundvy.com/en/).
+
 I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.
 
 ## Where I live
@@ -104,6 +106,14 @@ Building and maintaining internal .NET/C# microservices, TypeScript/React toolin
 - [maskera.dev](https://maskera.dev/en)
 
 Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot. Backed by a 100% synthetic SHA-256-attested training pipeline, a 4-tier locked holdout harness (up to 36k virgin blind texts), 270+ logged experiments and CI-enforced benchmark contracts.
+
+### Founder & Builder, Rundvy (Hägvall Labs AB)
+
+- Dec 2026 - Present
+- Live · Commercial product
+- [rundvy.com](https://rundvy.com/en/)
+
+Building interactive browser-native 3D property and venue tours (Three.js / WebGL) for boutique hotels, cabin resorts, modular sauna builders and new real-estate developments, embedded with poster-first loading and zero visitor cookies.
 
 ### Sole Software Engineer, ResiliaAI
 
@@ -212,6 +222,25 @@ Local redaction of Swedish personal data before it reaches an LLM, with reversib
 
 - Independent benchmarks across four public Swedish corpora (SUC 3.0, SIC2, MultiCoNER v2, ai4privacy): 97.1% recall on names (93.6% lowercase), 97.6% on places and 95.6% on addresses, vs 72.3% names and 47.0% addresses for Presidio + Swedish spaCy. [Benchmarks](https://github.com/joelhagvall/maskera/blob/main/docs/BENCHMARKS.md) [Whitepaper](https://maskera.dev/whitepaper.pdf) [Training & eval loop](https://joelhagvall.com/blog/autonomous-ner-eval-loop)
 - Open source since August 2026, built through Hägvall Labs AB, with a live web demo, browser extension (Maskera Pro and Team), npm packages, Hugging Face model and technical whitepaper. [maskera.dev](https://maskera.dev/en) [Browser extension](https://maskera.dev/en/services) [npm](https://www.npmjs.com/package/maskera) [Hugging Face](https://huggingface.co/joelhagvall/maskera-sv-ner) [Hägvall Labs AB](https://hagvall-labs.com/en)
+
+## Rundvy
+
+Interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments.
+
+- Status: Live · Commercial product
+- Technologies: TypeScript, Three.js, WebGL, Vite, Cloudflare Pages
+- Live: https://rundvy.com/en/
+
+**Problem:** Static photos rarely show how a cabin, sauna, pier or new residential quarter actually sits in its terrain, and 360 scans require on-site photography of finished buildings.
+
+**Built:**
+
+- Real-time WebGL and Three.js scenes built from existing photos or architectural drawings, including unbuilt projects.
+- Live Day, Sunset and Night lighting switches, clickable location hotspots and poster-first iframe embedding with zero visitor cookies.
+
+**Proof:**
+
+- Live at rundvy.com with four public interactive 3D showcase environments, built through Hägvall Labs AB. [rundvy.com](https://rundvy.com/en/) [Hägvall Labs AB](https://hagvall-labs.com/en)
 
 ## Jarvis Panel
 

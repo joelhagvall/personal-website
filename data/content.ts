@@ -111,6 +111,10 @@ export const ABOUT_CONTENT = {
       link: { label: "Hägvall Labs AB", href: "https://hagvall-labs.com/en" },
     },
     {
+      text: "Through Hägvall Labs AB I also build Rundvy, interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments at",
+      link: { label: "rundvy.com", href: "https://rundvy.com/en/" },
+    },
+    {
       text: "I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.",
     },
   ],
@@ -150,6 +154,16 @@ export const RESUME_CONTENT = {
       urlLabel: "maskera.dev",
       description:
         "Building local Swedish PII redaction through Hägvall Labs AB: open-source npm packages, a 68 MB on-device NER model, a local MCP server and CLI for documents and prompts, and a browser extension (Maskera Pro and Team) for ChatGPT, Claude, Gemini and Copilot. Backed by a 100% synthetic SHA-256-attested training pipeline, a 4-tier locked holdout harness (up to 36k virgin blind texts), 270+ logged experiments and CI-enforced benchmark contracts.",
+    },
+    {
+      role: "Founder & Builder",
+      organization: "Rundvy (Hägvall Labs AB)",
+      period: "Dec 2026 - Present",
+      status: "Live · Commercial product",
+      url: "https://rundvy.com/en/",
+      urlLabel: "rundvy.com",
+      description:
+        "Building interactive browser-native 3D property and venue tours (Three.js / WebGL) for boutique hotels, cabin resorts, modular sauna builders and new real-estate developments, embedded with poster-first loading and zero visitor cookies.",
     },
     {
       role: "Sole Software Engineer",

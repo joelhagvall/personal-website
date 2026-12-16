@@ -10,6 +10,8 @@ I also care a lot about privacy. Automating with AI means sending data somewhere
 
 Next to my full-time job I'm the sole engineer at ResiliaAI, a pre-launch venture, and I build Maskera and take on client automation and AI SaaS work through my company [Hägvall Labs AB](https://hagvall-labs.com/en).
 
+Through Hägvall Labs AB I also build Rundvy, interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments at [rundvy.com](https://rundvy.com/en/).
+
 I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.
 
 ## Where I live

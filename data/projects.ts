@@ -96,6 +96,36 @@ export const PROJECTS: Project[] = [
     image: "/media/maskera-demo.webp",
   },
   {
+    title: projectCopy.rundvy.title,
+    description: projectCopy.rundvy.summary,
+    technologies: ["TypeScript", "Three.js", "WebGL", "Vite", "Cloudflare Pages"],
+    iconName: "code",
+    status: projectCopy.rundvy.status,
+    prominence: "supporting",
+    caseStudy: {
+      problem: projectCopy.rundvy.problem,
+      built: points(projectCopy.rundvy.built),
+      proof: [
+        {
+          text: projectCopy.rundvy.proof.live,
+          sources: [
+            {
+              label: messages.projects.linkLabels.rundvySite,
+              url: "https://rundvy.com/en/",
+              iconName: "website",
+            },
+            {
+              label: messages.projects.linkLabels.hagvallLabs,
+              url: "https://hagvall-labs.com/en",
+              iconName: "website",
+            },
+          ],
+        },
+      ],
+    },
+    demoUrl: "https://rundvy.com/en/",
+  },
+  {
     title: projectCopy.jarvisPanel.title,
     description: projectCopy.jarvisPanel.summary,
     owner: "joelhagvall",

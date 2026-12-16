@@ -1,6 +1,6 @@
 # Joel Hägvall
 
-> Personal website of Joel Hägvall, a software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at Scania and founder of Hägvall Labs AB (https://hagvall-labs.com/en), building Maskera (https://maskera.dev/en) and custom integrations for systems without APIs.
+> Personal website of Joel Hägvall, a software engineer based in Stockholm, Sweden, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at Scania and founder of Hägvall Labs AB (https://hagvall-labs.com/en), building Maskera (https://maskera.dev/en), Rundvy (https://rundvy.com/en/) and custom integrations for systems without APIs.
 
 This is a personal portfolio and blog site. All content is in English.
 
@@ -53,3 +53,4 @@ Every page is also available as markdown: request any URL with the `Accept: text
 - LinkedIn: https://www.linkedin.com/in/joel-h%C3%A4gvall-810601147/
 - Hugging Face: https://huggingface.co/joelhagvall
 - Company: https://hagvall-labs.com/en
+- Rundvy: https://rundvy.com/en/

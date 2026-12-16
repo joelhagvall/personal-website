@@ -336,7 +336,7 @@ ${SECURITY_CONTENT.guidelines.items.map((i) => `- ${i}`).join("\n")}`
 
   pages["llms.txt"] = `# ${PERSON.name}
 
-> Personal website of ${PERSON.name}, a software engineer based in ${PERSON.location.city}, ${PERSON.location.country}, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at ${PERSON.employer} and founder of Hägvall Labs AB (${FREELANCE.company.url}), building Maskera (https://maskera.dev/en) and custom integrations for systems without APIs.
+> Personal website of ${PERSON.name}, a software engineer based in ${PERSON.location.city}, ${PERSON.location.country}, working across TypeScript, React, .NET/C#, developer tooling, workflow automation and AI products. Software developer at ${PERSON.employer} and founder of Hägvall Labs AB (${FREELANCE.company.url}), building Maskera (https://maskera.dev/en), Rundvy (https://rundvy.com/en/) and custom integrations for systems without APIs.
 
 This is a personal portfolio and blog site. All content is in English.
 
@@ -385,6 +385,7 @@ ${posts.map((p) => `- [${p.title}](${SITE.url}/blog/${p.slug}) (${p.date}): ${p.
 - LinkedIn: ${SOCIAL.linkedin.url}
 - Hugging Face: ${SOCIAL.huggingface.url}
 - Company: ${FREELANCE.company.url}
+- Rundvy: https://rundvy.com/en/
 `;
 
   const stripFooter = (md: string) => md.replace(`\n\n${footer}\n`, "").trim();
