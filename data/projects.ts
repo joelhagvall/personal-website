@@ -96,6 +96,55 @@ export const PROJECTS: Project[] = [
     image: "/media/maskera-demo.webp",
   },
   {
+    title: projectCopy.macUse.title,
+    description: projectCopy.macUse.summary,
+    technologies: [
+      "C",
+      "Objective-C",
+      "Swift",
+      "Chrome CDP",
+      "MCP",
+      "macOS Accessibility",
+      "Vision OCR",
+    ],
+    owner: "joelhagvall",
+    repo: "mac-use",
+    iconName: "code",
+    status: projectCopy.macUse.status,
+    prominence: "featured",
+    caseStudy: {
+      problem: projectCopy.macUse.problem,
+      built: points(projectCopy.macUse.built),
+      proof: [
+        {
+          text: projectCopy.macUse.proof.agentBench,
+          sources: [
+            {
+              label: messages.projects.linkLabels.macUseBenchmarks,
+              url: "https://github.com/joelhagvall/mac-use/blob/main/BENCHMARKS.md",
+              iconName: "github",
+            },
+            {
+              label: messages.projects.linkLabels.macAgentBenchPr,
+              url: "https://github.com/PrithviSeran/mac-agent-bench/pull/1",
+              iconName: "github",
+            },
+          ],
+        },
+        {
+          text: projectCopy.macUse.proof.browserBench,
+          sources: [
+            {
+              label: messages.projects.linkLabels.github,
+              url: getGitHubUrl("joelhagvall", "mac-use"),
+              iconName: "github",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     title: projectCopy.rundvy.title,
     description: projectCopy.rundvy.summary,
     technologies: ["TypeScript", "Three.js", "WebGL", "Vite", "Cloudflare Pages"],

@@ -32,6 +32,8 @@
       "rundvySite": "rundvy.com",
       "maskeraExtension": "Browser extension",
       "maskeraBenchmarks": "Benchmarks",
+      "macUseBenchmarks": "Benchmarks",
+      "macAgentBenchPr": "mac-agent-bench PR",
       "maskeraWhitepaper": "Whitepaper",
       "maskeraEvalPost": "Training & eval loop",
       "hagvallLabs": "Hägvall Labs AB",
@@ -67,6 +69,20 @@
         ],
         "proof": {
           "live": "Live at rundvy.com with four public interactive 3D showcase environments, built through Hägvall Labs AB."
+        }
+      },
+      "macUse": {
+        "title": "mac-use",
+        "summary": "Sub-millisecond browser and desktop automation for AI agents on macOS, written in C, Objective-C, and Swift with no Python or Node runtime.",
+        "status": "Live · Open source · MIT",
+        "problem": "Existing browser and desktop tools for AI agents steal window focus, move the cursor, pull in heavy Python or Node stacks, and dump thousands of tool-schema tokens into context.",
+        "built": [
+          "Native C, Objective-C, and Swift CLIs for Chrome CDP (0.46 ms React snapshots, 0.68 ms click-and-diff), background logged-in Safari tabs via pipelined AppleEvents, and macOS Accessibility diffs, Vision OCR, and focus-free window tiling.",
+          "A 6-tool stdio MCP server (mac-use-mcp) at 738 tokens in tools/list, with built-in safety guards blocking form submits, payments, and deletes unless --allow-submit is passed."
+        ],
+        "proof": {
+          "agentBench": "189 same-Mac head-to-head trials in mac-agent-bench (Claude Sonnet, Quartz cursor tracking, 11 non-destructive tasks): 78/78 passed with 0 focus switches and 0 cursor moves, 47% lower total cost than Hunch (both 45/45), and 1.93x-4.33x faster than Godspeed and Faster Mac Use on the shared 18/18 slice.",
+          "browserBench": "8x faster than Playwright and 9x faster than Puppeteer on React snapshots, 59x faster than Playwright on toggle-and-diff, 87x faster than agent-browser on 4-tab snapshots, and 56-96% fewer output tokens than Chrome DevTools MCP."
         }
       },
       "maskera": {

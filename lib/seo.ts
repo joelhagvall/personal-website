@@ -12,6 +12,7 @@ export const WEBSITE_ID = `${SITE.url}/#website`;
 export const ORGANIZATION_ID = "https://hagvall-labs.com/#organization";
 export const MASKERA_URL = "https://maskera.dev/en";
 export const RUNDVY_URL = "https://rundvy.com/en/";
+export const MAC_USE_URL = "https://github.com/joelhagvall/mac-use";
 
 /**
  * Serializes a JSON-LD object safely for embedding inside <script type="application/ld+json">.
@@ -66,6 +67,7 @@ const personEntity = {
     FREELANCE.company.url,
     MASKERA_URL,
     RUNDVY_URL,
+    MAC_USE_URL,
   ],
   address: {
     "@type": "PostalAddress",
@@ -198,6 +200,8 @@ export function createBreadcrumbsJsonLd(
 
 // Actual languages; everything else in a project's stack goes in keywords
 const PROGRAMMING_LANGUAGES = new Set([
+  "C",
+  "Objective-C",
   "TypeScript",
   "JavaScript",
   "Python",

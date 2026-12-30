@@ -12,6 +12,8 @@ Next to my full-time job I'm the sole engineer at ResiliaAI, a pre-launch ventur
 
 Through Hägvall Labs AB I also build Rundvy, interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments at [rundvy.com](https://rundvy.com/en/).
 
+I also built mac-use, an open-source set of native C, Objective-C, and Swift CLIs plus a 738-token MCP server for sub-millisecond macOS browser and app automation with zero focus steals, at [github.com/joelhagvall/mac-use](https://github.com/joelhagvall/mac-use).
+
 I think the next few years belong to builders. People who can talk to the customer, design the flow, write the code, ship it and fix it. That's what I'm going for.
 
 ## Where I live

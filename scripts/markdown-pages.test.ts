@@ -56,9 +56,13 @@ describe("buildPages", () => {
     expect(pages["about.md"]).toContain("https://maskera.dev/en");
     expect(pages["about.md"]).toContain("https://hagvall-labs.com/en");
     expect(pages["about.md"]).toContain("https://rundvy.com/en/");
+    expect(pages["about.md"]).toContain("https://github.com/joelhagvall/mac-use");
     expect(pages["projects.md"]).toContain("https://rundvy.com/en/");
+    expect(pages["projects.md"]).toContain("https://github.com/joelhagvall/mac-use");
     expect(pages["resume.md"]).toContain("https://rundvy.com/en/");
+    expect(pages["resume.md"]).toContain("https://github.com/joelhagvall/mac-use");
     expect(pages["llms.txt"]).toContain("https://rundvy.com/en/");
+    expect(pages["llms.txt"]).toContain("https://github.com/joelhagvall/mac-use");
     expect(pages["projects.md"]).toContain("https://maskera.dev/en");
     expect(pages["projects.md"]).toContain("https://maskera.dev/en/services");
     expect(pages["projects.md"]).toContain(`${SITE.url}/blog/autonomous-ner-eval-loop`);

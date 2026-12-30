@@ -2,6 +2,7 @@ import { FREELANCE } from "@/data/freelance";
 import { publications } from "@/data/publications";
 import { PERSON, SITE, SOCIAL } from "@/data/site";
 import {
+  MAC_USE_URL,
   MASKERA_URL,
   ORGANIZATION_ID,
   PERSON_ID,
@@ -118,6 +119,7 @@ describe("Person entity", () => {
     expect(personJsonLd.sameAs).toContain(FREELANCE.company.url);
     expect(personJsonLd.sameAs).toContain(MASKERA_URL);
     expect(personJsonLd.sameAs).toContain(RUNDVY_URL);
+    expect(personJsonLd.sameAs).toContain(MAC_USE_URL);
     expect(personJsonLd.worksFor).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ "@id": ORGANIZATION_ID, url: FREELANCE.company.url }),

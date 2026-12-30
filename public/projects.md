@@ -25,6 +25,26 @@ Local redaction of Swedish personal data before it reaches an LLM, with reversib
 - Independent benchmarks across four public Swedish corpora (SUC 3.0, SIC2, MultiCoNER v2, ai4privacy): 97.1% recall on names (93.6% lowercase), 97.6% on places and 95.6% on addresses, vs 72.3% names and 47.0% addresses for Presidio + Swedish spaCy. [Benchmarks](https://github.com/joelhagvall/maskera/blob/main/docs/BENCHMARKS.md) [Whitepaper](https://maskera.dev/whitepaper.pdf) [Training & eval loop](https://joelhagvall.com/blog/autonomous-ner-eval-loop)
 - Open source since August 2026, built through Hägvall Labs AB, with a live web demo, browser extension (Maskera Pro and Team), npm packages, Hugging Face model and technical whitepaper. [maskera.dev](https://maskera.dev/en) [Browser extension](https://maskera.dev/en/services) [npm](https://www.npmjs.com/package/maskera) [Hugging Face](https://huggingface.co/joelhagvall/maskera-sv-ner) [Hägvall Labs AB](https://hagvall-labs.com/en)
 
+## mac-use
+
+Sub-millisecond browser and desktop automation for AI agents on macOS, written in C, Objective-C, and Swift with no Python or Node runtime.
+
+- Status: Live · Open source · MIT
+- Technologies: C, Objective-C, Swift, Chrome CDP, MCP, macOS Accessibility, Vision OCR
+- Source: https://github.com/joelhagvall/mac-use
+
+**Problem:** Existing browser and desktop tools for AI agents steal window focus, move the cursor, pull in heavy Python or Node stacks, and dump thousands of tool-schema tokens into context.
+
+**Built:**
+
+- Native C, Objective-C, and Swift CLIs for Chrome CDP (0.46 ms React snapshots, 0.68 ms click-and-diff), background logged-in Safari tabs via pipelined AppleEvents, and macOS Accessibility diffs, Vision OCR, and focus-free window tiling.
+- A 6-tool stdio MCP server (mac-use-mcp) at 738 tokens in tools/list, with built-in safety guards blocking form submits, payments, and deletes unless --allow-submit is passed.
+
+**Proof:**
+
+- 189 same-Mac head-to-head trials in mac-agent-bench (Claude Sonnet, Quartz cursor tracking, 11 non-destructive tasks): 78/78 passed with 0 focus switches and 0 cursor moves, 47% lower total cost than Hunch (both 45/45), and 1.93x-4.33x faster than Godspeed and Faster Mac Use on the shared 18/18 slice. [Benchmarks](https://github.com/joelhagvall/mac-use/blob/main/BENCHMARKS.md) [mac-agent-bench PR](https://github.com/PrithviSeran/mac-agent-bench/pull/1)
+- 8x faster than Playwright and 9x faster than Puppeteer on React snapshots, 59x faster than Playwright on toggle-and-diff, 87x faster than agent-browser on 4-tab snapshots, and 56-96% fewer output tokens than Chrome DevTools MCP. [GitHub](https://github.com/joelhagvall/mac-use)
+
 ## Rundvy
 
 Interactive browser-native 3D property and venue tours for hotels, cabins, saunas and new real-estate developments.
