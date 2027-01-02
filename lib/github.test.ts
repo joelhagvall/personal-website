@@ -11,27 +11,15 @@ import type { GitHubContributionCalendar, GitHubRepo } from './github';
 // Mock global fetch
 const mockFetch = jest.fn();
 global.fetch = mockFetch;
-const originalGitHubToken = process.env["GITHUB_TOKEN"];
-
-// Assigning undefined to process.env stores the string "undefined", so delete instead.
-function restoreGitHubToken() {
-  if (originalGitHubToken === undefined) delete process.env["GITHUB_TOKEN"];
-  else process.env["GITHUB_TOKEN"] = originalGitHubToken;
-}
 
 // Suppress console.error in tests
 beforeEach(() => {
   jest.spyOn(console, 'error').mockImplementation(() => {});
   mockFetch.mockReset();
-  restoreGitHubToken();
 });
 
 afterEach(() => {
   jest.restoreAllMocks();
-});
-
-afterAll(() => {
-  restoreGitHubToken();
 });
 
 describe('getGitHubRepo', () => {
@@ -65,7 +53,6 @@ describe('getGitHubRepo', () => {
   });
 
   it('calls GitHub API with correct URL and headers', async () => {
-    delete process.env["GITHUB_TOKEN"];
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: async () => mockRepoData,
@@ -77,23 +64,6 @@ describe('getGitHubRepo', () => {
       'https://api.github.com/repos/octocat/hello-world',
       expect.objectContaining({
         headers: { Accept: 'application/vnd.github.v3+json' },
-      })
-    );
-  });
-
-  it('sends the GitHub token when one is set', async () => {
-    process.env["GITHUB_TOKEN"] = 'test-token';
-    mockFetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockRepoData,
-    });
-
-    await getGitHubRepo('octocat', 'with-token');
-
-    expect(mockFetch).toHaveBeenCalledWith(
-      'https://api.github.com/repos/octocat/with-token',
-      expect.objectContaining({
-        headers: { Accept: 'application/vnd.github.v3+json', Authorization: 'Bearer test-token' },
       })
     );
   });
@@ -148,113 +118,49 @@ describe('getGitHubRepo', () => {
 });
 
 describe('getGitHubContributionCalendar', () => {
-  const mockCalendarData = {
-    data: {
-      user: {
-        contributionsCollection: {
-          contributionCalendar: {
-            totalContributions: 123,
-            weeks: [
-              {
-                firstDay: '2026-03-01',
-                contributionDays: [
-                  {
-                    contributionCount: 0,
-                    date: '2026-03-01',
-                    weekday: 0,
-                  },
-                  {
-                    contributionCount: 4,
-                    date: '2026-03-02',
-                    weekday: 1,
-                  },
-                ],
-              },
-            ],
-          },
-        },
-      },
-    },
-  };
-
-  it('returns null without a GitHub token', async () => {
-    delete process.env["GITHUB_TOKEN"];
-
-    const result = await getGitHubContributionCalendar('missing-token-user');
-
-    expect(result).toBeNull();
-    expect(mockFetch).not.toHaveBeenCalled();
-  });
-
-  it('returns contribution calendar data on successful fetch', async () => {
-    process.env["GITHUB_TOKEN"] = 'test-token';
+  it('reads the public API once, without credentials', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      json: async () => mockCalendarData,
+      json: async () => ({
+        total: { lastYear: 4 },
+        contributions: [
+          { date: '2026-03-01', count: 0, level: 0 },
+          { date: '2026-03-02', count: 4, level: 2 },
+        ],
+      }),
     });
 
-    const result = await getGitHubContributionCalendar('calendar-success-user');
+    const result = await getGitHubContributionCalendar('public-user');
 
     expect(result).toEqual<GitHubContributionCalendar>({
-      totalContributions: 123,
+      totalContributions: 4,
       weeks: [
         {
           firstDay: '2026-03-01',
           contributionDays: [
-            {
-              contributionCount: 0,
-              date: '2026-03-01',
-              weekday: 0,
-            },
-            {
-              contributionCount: 4,
-              date: '2026-03-02',
-              weekday: 1,
-            },
+            { contributionCount: 0, date: '2026-03-01', weekday: 0 },
+            { contributionCount: 4, date: '2026-03-02', weekday: 1 },
           ],
         },
       ],
     });
-  });
-
-  it('calls the GraphQL API with authorization and variables', async () => {
-    process.env["GITHUB_TOKEN"] = 'test-token';
-    mockFetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockCalendarData,
-    });
-
-    await getGitHubContributionCalendar('graphql-request-user');
-
-    expect(mockFetch).toHaveBeenCalledWith(
-      'https://api.github.com/graphql',
-      expect.objectContaining({
-        method: 'POST',
-        headers: expect.objectContaining({
-          Authorization: 'Bearer test-token',
-          'Content-Type': 'application/json',
-        }),
-        body: expect.stringContaining('"username":"graphql-request-user"'),
-      })
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe(
+      'https://github-contributions-api.jogruber.de/v4/public-user?y=last'
     );
+    expect(init.headers).toBeUndefined();
   });
 
-  it('returns null when GitHub responds with GraphQL errors', async () => {
-    process.env["GITHUB_TOKEN"] = 'test-token';
-    mockFetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
-        data: null,
-        errors: [{ message: 'Something went wrong' }],
-      }),
-    });
+  it.each([
+    ['an HTTP error', { ok: false, status: 503 }],
+    ['a malformed payload', { ok: true, json: async () => ({ contributions: 'x' }) }],
+  ])('returns null and logs on %s', async (_name, response) => {
+    mockFetch.mockResolvedValueOnce(response);
 
-    const result = await getGitHubContributionCalendar('graphql-error-user');
-
-    expect(result).toBeNull();
+    expect(await getGitHubContributionCalendar('broken-user')).toBeNull();
     expect(console.error).toHaveBeenCalledWith(
-      'Failed to parse contribution calendar for graphql-error-user:',
-      [{ message: 'Something went wrong' }]
+      'Failed to fetch contribution calendar for broken-user'
     );
   });
 });

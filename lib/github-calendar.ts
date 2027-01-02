@@ -1,5 +1,5 @@
 // Pure, client-safe GitHub contribution calendar helpers and runtime validator.
-// Server-only GitHub API fetchers (reading GITHUB_TOKEN) live in lib/github.ts
+// Build-time GitHub fetchers live in lib/github.ts
 // so client bundles never include server-only code or env references.
 
 export interface GitHubContributionDay {
@@ -116,6 +116,22 @@ export function parsePublicContributionsResponse(
   }
 
   return contributionsToCalendar(days, validatedTotal);
+}
+
+// Public read-only API for GitHub contribution data (same source as react-github-calendar).
+const CONTRIBUTIONS_API = "https://github-contributions-api.jogruber.de/v4";
+
+export async function fetchPublicCalendar(
+  username: string,
+  init?: Parameters<typeof fetch>[1]
+): Promise<GitHubContributionCalendar | null> {
+  const response = await fetch(
+    `${CONTRIBUTIONS_API}/${encodeURIComponent(username)}?y=last`,
+    init
+  );
+  return response.ok
+    ? parsePublicContributionsResponse(await response.json())
+    : null;
 }
 
 export function contributionsToCalendar(

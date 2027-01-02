@@ -4,15 +4,10 @@ import { useEffect, useState } from "react";
 import { HOME_CONTENT } from "@/data/content";
 import {
   expandCalendar,
-  parsePublicContributionsResponse,
+  fetchPublicCalendar,
   type CompactContributionCalendar,
   type GitHubContributionCalendar,
 } from "@/lib/github-calendar";
-
-// Public read-only API for GitHub contribution data (same source as
-// react-github-calendar) — lets the graph refresh on page load instead of
-// being frozen at build time. The build-time calendar is kept as fallback.
-const CONTRIBUTIONS_API = "https://github-contributions-api.jogruber.de/v4";
 
 const MONTH_FORMATTER = new Intl.DateTimeFormat("en-US", { month: "short" });
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
@@ -124,17 +119,15 @@ export function GitHubCalendarLive({
         ? AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
         : controller.signal;
 
-    fetch(`${CONTRIBUTIONS_API}/${encodeURIComponent(username)}?y=last`, {
+    // Refresh on page load; the build-time calendar stays as fallback.
+    fetchPublicCalendar(username, {
       credentials: "omit",
       referrerPolicy: "no-referrer",
       signal,
     })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: unknown) => {
-        if (cancelled) return;
-        const parsed = parsePublicContributionsResponse(data);
-        if (parsed) {
-          setCalendar(parsed);
+      .then((latest) => {
+        if (latest && !cancelled) {
+          setCalendar(latest);
         }
       })
       .catch(() => {

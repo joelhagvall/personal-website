@@ -29,7 +29,7 @@ bun run dev
 
 Then open [localhost:3000](http://localhost:3000)
 
-The GitHub contribution graph on the home page uses the GitHub API. Set `GITHUB_TOKEN` in `.env.local` to raise the rate limit (works without it too).
+The GitHub contribution graph and star counts use public APIs. No token is needed.
 
 ## Scripts
 
