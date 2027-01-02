@@ -39,11 +39,12 @@ describe("GitHubCalendarLive", () => {
     expect(html.length / days.length).toBeLessThan(160);
   });
 
-  it("shows the total and the fallback when there is no data", () => {
+  it("shows the total, and no error text while the first load is pending", () => {
     expect(html).toContain("2746");
     const empty = renderToStaticMarkup(
       createElement(GitHubCalendarLive, { initial: null, username: "x" })
     );
-    expect(empty).toContain("unavailable");
+    expect(empty).toContain('aria-busy="true"');
+    expect(empty).not.toContain("unavailable");
   });
 });

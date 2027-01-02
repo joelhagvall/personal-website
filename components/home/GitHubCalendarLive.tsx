@@ -108,6 +108,7 @@ export function GitHubCalendarLive({
   const [calendar, setCalendar] = useState<GitHubContributionCalendar | null>(
     () => (initial ? expandCalendar(initial) : null)
   );
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -126,12 +127,13 @@ export function GitHubCalendarLive({
       signal,
     })
       .then((latest) => {
-        if (latest && !cancelled) {
-          setCalendar(latest);
-        }
+        if (cancelled) return;
+        if (latest) setCalendar(latest);
+        else setFailed(true);
       })
       .catch(() => {
         // Keep the build-time fallback on network/API failure
+        if (!cancelled) setFailed(true);
       });
 
     return () => {
@@ -139,6 +141,11 @@ export function GitHubCalendarLive({
       controller.abort();
     };
   }, [username]);
+
+  if (!calendar && !failed) {
+    // Hold the graph's height while loading, so nothing jumps or reads as an error.
+    return <div aria-busy="true" className="min-h-59.25 sm:min-h-74.75 md:min-h-59.5" />;
+  }
 
   if (!calendar) {
     return (
